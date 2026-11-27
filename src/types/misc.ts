@@ -1,0 +1,17 @@
+import type { ChalkInstance } from 'chalk';
+
+declare global {
+  export interface Console {
+    discord: (message: string) => void;
+    scripts: (message: string) => void;
+    other: (message: string) => void;
+  }
+}
+
+export interface LogData {
+  level: string;
+  background: ChalkInstance;
+  color: ChalkInstance;
+}
+
+export type TemplatePrimitive = string | number | boolean | null | undefined;

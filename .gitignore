@@ -1,7 +1,10 @@
-.env
-data/config/
-node_modules/
-logs/
-build/
-translations/missing/
-minecraft-auth-cache/
+/node_modules/
+/build/
+/data/
+/testData/
+/config.json
+/config.test.json
+/nohup.out
+/pidfile
+
+.DS_Store

@@ -1,65 +1,45 @@
-/* eslint-disable */
 import globals from 'globals';
 import importPlugin from 'eslint-plugin-import';
+import plugin from './scripts/eslint/plugin.js';
 import prettier from 'eslint-config-prettier';
 import sortImports from '@j4cobi/eslint-plugin-sort-imports';
-import ts from 'typescript-eslint';
-import plugin from './eslint/plugin.js';
-import json from '@eslint/json';
 import stylistic from '@stylistic/eslint-plugin';
+import { configs } from 'typescript-eslint';
 import { globalIgnores } from 'eslint/config';
 
+// eslint-disable-next-line import/no-anonymous-default-export
 export default [
-  ...ts.configs.recommended,
+  ...configs.recommended,
   importPlugin.flatConfigs.recommended,
   importPlugin.flatConfigs.typescript,
   prettier,
   globalIgnores(['./build/']),
   {
-    ignores: [
-      'data/config/*.json',
-      'data/*.schema.json',
-      'translations/missing/*.json',
-      'minecraft-auth-cache/*',
-      'package.json'
-    ],
-    files: ['**/*.json'],
-    plugins: { json },
-    language: 'json/json',
-    rules: {
-      'json/no-duplicate-keys': 'error',
-      'json/no-empty-keys': 'error',
-      'json/no-unnormalized-keys': 'error',
-      'json/no-unsafe-values': 'error',
-      'json/sort-keys': 'error'
-    }
-  },
-  {
-    ignores: ['**/*.test.ts', 'build/*'],
+    ignores: ['build/*'],
     files: ['**/*.ts', '**/*.js'],
     languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: { ...globals.es2022, ...globals.node } },
-    plugins: { '@stylistic': stylistic, 'sort-imports': sortImports, 'hypixelDiscordGuildChatBridge': plugin },
+    plugins: { '@stylistic': stylistic, 'sort-imports': sortImports, 'HypixelDiscordGuildChatBridge': plugin },
     settings: { 'import/resolver': { typescript: true, node: true } },
     rules: {
       'sort-imports/sort-imports': [
-        'error',
+        'warn',
         { ignoreCase: false, ignoreMemberSort: false, memberSyntaxSortOrder: ['all', 'single', 'multiple', 'none'] }
       ],
       '@stylistic/max-len': [
-        'error',
+        'warn',
         { code: 120, tabWidth: 2, ignoreComments: true, ignoreUrls: true, ignoreRegExpLiterals: true }
       ],
       '@stylistic/space-before-function-paren': ['error', { anonymous: 'never', named: 'never', catch: 'always' }],
       '@stylistic/function-call-argument-newline': ['error', 'consistent'],
+      '@stylistic/line-comment-position': ['warn', { position: 'above' }],
+      'import/extensions': ['warn', 'always', { ignorePackages: true }],
       '@typescript-eslint/no-unused-vars': ['error', { args: 'none' }],
       '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
-      'hypixelDiscordGuildChatBridge/enforce-no-console-log': 'error',
-      'hypixelDiscordGuildChatBridge/enforce-config-naming': 'error',
+      'HypixelDiscordGuildChatBridge/enforce-embed-helper': 'warn',
       '@stylistic/array-bracket-newline': ['error', 'consistent'],
       '@stylistic/array-element-newline': ['warn', 'consistent'],
       'no-constant-condition': ['error', { checkLoops: false }],
       'import/enforce-node-protocol-usage': ['error', 'always'],
-      'hypixelDiscordGuildChatBridge/enforce-translate': 'warn',
       'no-extend-native': ['warn', { exceptions: ['Object'] }],
       '@stylistic/nonblock-statement-body-position': 'error',
       '@stylistic/object-curly-spacing': ['error', 'always'],
@@ -79,8 +59,8 @@ export default [
       '@stylistic/member-delimiter-style': 'error',
       '@stylistic/template-curly-spacing': 'error',
       'import/no-extraneous-dependencies': 'error',
+      '@stylistic/multiline-comment-style': 'warn',
       '@typescript-eslint/no-explicit-any': 'off',
-      '@stylistic/line-comment-position': 'error',
       '@stylistic/object-curly-newline': 'error',
       '@stylistic/array-bracket-spacing': 'warn',
       'import/no-useless-path-segments': 'error',
@@ -91,15 +71,15 @@ export default [
       '@stylistic/space-before-blocks': 'error',
       '@stylistic/no-trailing-spaces': 'error',
       '@stylistic/no-confusing-arrow': 'error',
-      'import/prefer-default-export': 'error',
+      'import/prefer-default-export': 'warn',
       'logical-assignment-operators': 'warn',
       'no-template-curly-in-string': 'error',
+      'quote-props': ['error', 'consistent'],
       '@stylistic/space-in-parens': 'error',
       '@stylistic/space-infix-ops': 'error',
       '@stylistic/no-multi-spaces': 'error',
       '@stylistic/keyword-spacing': 'error',
       '@stylistic/linebreak-style': 'error',
-      'quote-props': ['error', 'as-needed'],
       'import/newline-after-import': 'warn',
       '@stylistic/spaced-comment': 'error',
       '@stylistic/no-extra-semi': 'error',
@@ -108,30 +88,31 @@ export default [
       '@stylistic/comma-spacing': 'error',
       '@stylistic/curly-newline': 'error',
       'import/no-dynamic-require': 'warn',
+      '@stylistic/spaced-comment': 'warn',
+      '@stylistic/spaced-comment': 'warn',
       '@stylistic/semi-spacing': 'error',
       '@stylistic/arrow-parens': 'error',
       'import/no-absolute-path': 'error',
       'import/no-named-default': 'error',
       '@stylistic/comma-dangle': 'error',
       '@stylistic/brace-style': 'error',
-      '@stylistic/indent': ['error', 2],
       '@stylistic/key-spacing': 'error',
       '@stylistic/comma-style': 'error',
       'no-useless-constructor': 'error',
+      'import/no-absolute-path': 'warn',
       '@stylistic/semi-style': 'error',
-      '@stylistic/wrap-regex': 'error',
       '@stylistic/new-parens': 'error',
       'no-useless-assignment': 'error',
       'no-inner-declarations': 'error',
       'import/no-self-import': 'error',
+      'import/no-unresolved': 'error',
       'no-implicit-coercion': 'error',
       'import/no-deprecated': 'error',
       '@stylistic/eol-last': 'error',
-      'import/no-namespace': 'error',
       'no-use-before-define': 'warn',
-      'no-underscore-dangle': 'warn',
       'no-unneeded-ternary': 'error',
       'import/exports-last': 'error',
+      'import/no-namespace': 'warn',
       '@stylistic/no-tabs': 'error',
       'default-param-last': 'error',
       'import/no-commonjs': 'error',
@@ -146,7 +127,6 @@ export default [
       '@stylistic/semi': 'error',
       'no-self-compare': 'error',
       'no-new-wrappers': 'error',
-      'yoda': ['error', 'never'],
       '@stylistic/semi': 'error',
       'no-lone-blocks': 'error',
       'no-undef-init': 'error',

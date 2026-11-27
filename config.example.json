@@ -1,0 +1,35 @@
+{
+  "$schema": "./docs/config.schema.json",
+  "configVersion": 1,
+  "discord": {
+    "token": "DICORD_TOKEN",
+    "serverId": "DISCORD_SERVER_ID",
+    "roles": {
+      "staff": "DISCORD_ROLE_ID"
+    },
+    "channels": {
+      "errorLog": null
+    },
+    "embeds": {
+      "colors": {
+        "Blue": "#266FDD",
+        "Gray": "#2D3943",
+        "Green": "#3CAF77",
+        "Pink": "#F5C2E7",
+        "Red": "#F2545A",
+        "Yellow": "#FFCB47"
+      }
+    }
+  },
+  "logger": {
+    "saveToFiles": true,
+    "location": "./data/logs/{timestamp}"
+  },
+  "other": {
+    "configBackups": {
+      "enabled": true,
+      "location": "./data/backup/config/config_{timestamp}.json"
+    },
+    "sqlitedb": "./data/db.sqlite3"
+  }
+}

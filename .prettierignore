@@ -1,9 +1,7 @@
-/.env
-/data/config/
 /node_modules/
-/logs/
 /build/
-/translations/missing.json
-/minecraft-auth-cache/
+/data/
+/config.json
+/config.example.json
 /pnpm-lock.yaml
-/src/Web/Public/output.css
+/skills/

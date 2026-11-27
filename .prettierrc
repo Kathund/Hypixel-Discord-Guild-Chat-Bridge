@@ -1,5 +1,4 @@
 {
-  "plugins": ["prettier-plugin-tailwindcss"],
   "quoteProps": "consistent",
   "objectWrap": "collapse",
   "bracketSameLine": true,

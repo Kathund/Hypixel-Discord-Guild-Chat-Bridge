@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string", "description": "!IMPORTANT DO NOT TOUCH\nConfig schema format path" },
+    "configVersion": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "description": "!IMPORTANT DO NOT TOUCH\nConfig format version number"
+    },
+    "discord": {
+      "type": "object",
+      "properties": {
+        "token": { "type": "string", "description": "The Discord bot token used to authenticate" },
+        "serverId": { "type": "string", "description": "The Discord server (guild) ID" },
+        "roles": {
+          "type": "object",
+          "properties": { "staff": { "type": "string", "description": "Discord role id" } },
+          "required": ["staff"],
+          "additionalProperties": false,
+          "description": "Configuration options the discord roles"
+        },
+        "channels": {
+          "type": "object",
+          "properties": {
+            "errorLog": {
+              "description": "Discord channel id. If null, an auto-generated channel will be used",
+              "type": ["string", "null"]
+            }
+          },
+          "required": ["errorLog"],
+          "additionalProperties": false,
+          "description": "Configuration options the discord channels"
+        },
+        "embeds": {
+          "type": "object",
+          "properties": {
+            "colors": {
+              "type": "object",
+              "propertyNames": { "type": "string", "enum": ["Blue", "Gray", "Green", "Pink", "Red", "Yellow"] },
+              "additionalProperties": { "type": "string" },
+              "required": ["Blue", "Gray", "Green", "Pink", "Red", "Yellow"],
+              "description": "The default colors for embeds"
+            }
+          },
+          "required": ["colors"],
+          "additionalProperties": false,
+          "description": "Configuration options for embeds. Note that embeds aren't normally used in this project but the colors are used still"
+        }
+      },
+      "required": ["token", "serverId", "roles", "channels", "embeds"],
+      "additionalProperties": false,
+      "description": "Configuration options for discord related stuff"
+    },
+    "logger": {
+      "type": "object",
+      "properties": {
+        "saveToFiles": { "type": "boolean", "description": "Whether log output should be written to files" },
+        "location": { "type": "string", "description": "The location of where these files should be saved" }
+      },
+      "required": ["saveToFiles", "location"],
+      "additionalProperties": false,
+      "description": "Configuration options for the logger"
+    },
+    "other": {
+      "type": "object",
+      "properties": {
+        "configBackups": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean", "description": "Should config backups be made" },
+            "location": { "type": "string", "description": "The location of where these files should be saved" }
+          },
+          "required": ["enabled", "location"],
+          "additionalProperties": false,
+          "description": "Configuration options for config backup system"
+        },
+        "sqlitedb": { "type": "string", "description": "Path to the sqlite database" }
+      },
+      "required": ["configBackups", "sqlitedb"],
+      "additionalProperties": false,
+      "description": "Configuration options for misc/other stuff or things that don't have a good location"
+    }
+  },
+  "required": ["$schema", "configVersion", "discord", "logger", "other"],
+  "additionalProperties": false
+}

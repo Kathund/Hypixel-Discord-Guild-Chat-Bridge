@@ -1,30 +1,148 @@
-import ConfigManager from './Config/ConfigManager.js';
-import DiscordManager from './Discord/DiscordManager.js';
-import MinecraftManager from './Minecraft/MinecraftManager.js';
-import WebManager from './Web/WebManager.js';
+import CacheHandler from './private/CacheHandler.ts';
+import DatabaseManager from './database/DatabaseManager.ts';
+import DiscordManager from './discord/DiscordManager.ts';
+import HypixelDiscordGuildChatBridgeError from './private/error.ts';
+import ScriptManager from './scripts/ScriptManager.ts';
+import axios, { AxiosHeaders, type AxiosRequestConfig, type AxiosResponse } from 'axios';
+import packageJson from '../package.json' with { type: 'json' };
+import { CommonDevs } from './private/constants.ts';
+import { canSendMessages } from './utils/discordUtils.ts';
+import { execSync } from 'node:child_process';
+import { getErrorTypeName, getFullErrorEmbed } from './utils/errorUtils.ts';
+import type { Config } from './types/config.ts';
+import type { EmbedHelperField } from './types/discord.ts';
+import type { Lifecycle, LifecycleState } from './private/Lifecycle.ts';
+import type { MaintainerDevData, RuntimeInformation, ValidErrors } from './types/application.ts';
 
-class Application {
-  readonly config: ConfigManager;
+class Application implements Lifecycle {
+  static readonly package: typeof packageJson = packageJson;
+  static readonly runtimeInformation = Object.freeze({ commit: this.getGitCommit(), dirty: this.getGitDirty() });
+  private state: LifecycleState = 'idle';
+  private extensionsLoaded: boolean = false;
+  readonly database: DatabaseManager;
   readonly discord: DiscordManager;
-  readonly minecraft: MinecraftManager;
-  readonly web: WebManager;
-  constructor() {
-    this.config = new ConfigManager();
+  readonly scripts: ScriptManager;
+  static readonly cache: CacheHandler = new CacheHandler();
+  constructor(readonly config: Config) {
+    this.database = new DatabaseManager(this);
     this.discord = new DiscordManager(this);
-    this.minecraft = new MinecraftManager(this);
-    this.web = new WebManager(this);
+    this.scripts = new ScriptManager(this);
   }
 
-  connect(): void {
-    this.discord.connect();
-    this.minecraft.connect();
-    this.web.connect();
+  async start(): Promise<void> {
+    if (this.state === 'running' || this.state === 'starting') return;
+    if (this.state === 'stopping') throw new Error('Application is still stopping');
+    this.state = 'starting';
+    try {
+      if (!this.extensionsLoaded) {
+        await Promise.all([
+          this.discord.buttonHandler.loadElements(),
+          this.discord.contextMenuHandler.loadElements(),
+          this.discord.commandHandler.loadElements(),
+          this.discord.modalHandler.loadElements(),
+          this.discord.stringSelectMenuHandler.loadElements(),
+          this.discord.userSelectMenuHandler.loadElements()
+        ]);
+        this.extensionsLoaded = true;
+      }
+      await this.discord.start();
+      await this.scripts.start();
+      this.state = 'running';
+    } catch (error: unknown) {
+      try {
+        await this.stop();
+      } catch (shutdownError: unknown) {
+        console.error(shutdownError);
+      }
+      throw error;
+    }
   }
 
   async stop(): Promise<void> {
-    if (this.discord.isDiscordOnline()) await this.discord.client.destroy();
-    if (this.minecraft.isBotOnline()) this.minecraft.bot.end('Shutting Down');
-    this.web.disconnect();
+    if (this.state === 'stopping' || this.state === 'idle') return;
+    this.state = 'stopping';
+    const errors: unknown[] = [];
+    for (const stop of [() => this.scripts.stop(), () => this.discord.stop(), () => this.database.stop()]) {
+      try {
+        await stop();
+      } catch (error: unknown) {
+        errors.push(error);
+      }
+    }
+    this.state = 'idle';
+    if (errors.length > 0) throw new AggregateError(errors, 'Application shutdown failed.');
+  }
+
+  static async cachedRequest<T>(key: string, load: () => Promise<T>): Promise<T> {
+    const hit = this.cache.get<{ value: T }>(key);
+    if (hit) return hit.value;
+    const value = await load();
+    this.cache.set(key, { value });
+    return value;
+  }
+
+  static async request<T>(url: string, config: AxiosRequestConfig = {}): Promise<AxiosResponse<T>> {
+    const headers = new AxiosHeaders(config.headers as AxiosHeaders | undefined);
+    if (!headers.has('User-Agent')) headers.set('User-Agent', this.getUserAgent());
+    return await axios.request<T>({ ...config, url, method: config.method ?? 'GET', headers });
+  }
+
+  async logError(error: ValidErrors, extraData: EmbedHelperField[] = []) {
+    console.error(error);
+    if (!this.discord.isClientOnline()) return;
+
+    try {
+      const channel = await this.discord.getChannel('errorLog');
+      if (channel === null || !channel.isSendable()) {
+        throw new HypixelDiscordGuildChatBridgeError('Error logs channel could not be found');
+      }
+      const hasPermission = await canSendMessages(channel);
+      if (!hasPermission) return;
+      await channel.send({
+        content:
+          getErrorTypeName(error) === 'Generic Error'
+            ? Object.values(CommonDevs)
+                .filter((dev): dev is MaintainerDevData => dev.type === 'Maintainer')
+                .map(({ discord }) => `<@${discord.id}>`)
+                .join('')
+            : '',
+        embeds: [getFullErrorEmbed(error, extraData)]
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  private static getGitCommit(): RuntimeInformation['commit'] {
+    try {
+      return process.env.GIT_COMMIT ?? execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim();
+    } catch (error) {
+      console.error(error);
+      return 'UNKNOWN';
+    }
+  }
+
+  private static getGitDirty(): RuntimeInformation['dirty'] {
+    try {
+      return process.env.GIT_DIRTY !== undefined
+        ? process.env.GIT_DIRTY === 'true'
+        : execSync('git status --porcelain', { encoding: 'utf8' }).trim().length > 0;
+    } catch (error) {
+      console.error(error);
+      return false;
+    }
+  }
+
+  static get startTime(): RuntimeInformation['startTime'] {
+    return Math.floor(Date.now() / 1000) - Math.floor(process.uptime());
+  }
+
+  static getRuntimeInformation(): RuntimeInformation {
+    return { commit: this.runtimeInformation.commit, dirty: this.runtimeInformation.dirty, startTime: this.startTime };
+  }
+
+  static getUserAgent() {
+    return `${this.package.name}/git:${this.runtimeInformation.commit} (github:Kathund/Hypixel-Discord-Guild-Chat-Bridge)`;
   }
 }
 
