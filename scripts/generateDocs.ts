@@ -1,9 +1,9 @@
 import { initMarkdownFile, saveMarkdownFile } from './utils.ts';
-import { readdir } from 'node:fs/promises';
+import { readdirSafe } from '../src/utils/miscUtils.ts';
 import '../src/private/logger.ts';
 
 process.env.UNIX_TIMESTAMP ||= Date.now().toString();
-const scripts = await readdir('./scripts/docs', { recursive: true, encoding: 'utf-8' }).then((files) =>
+const scripts = await readdirSafe('./scripts/docs', { recursive: true, encoding: 'utf-8' }).then((files) =>
   files.filter((file) => file.endsWith('.ts'))
 );
 console.other(`Found ${scripts.length} script(s). Running them all`);

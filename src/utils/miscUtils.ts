@@ -3,6 +3,22 @@ import { readdir, stat, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { DevData } from '../types/application.ts';
 import type { HexColorString, RGBTuple } from 'discord.js';
+import type { ObjectEncodingOptions, PathLike } from 'node:fs';
+
+export async function readdirSafe(
+  path: PathLike,
+  options?:
+    | (ObjectEncodingOptions & { withFileTypes?: false | undefined; recursive?: boolean | undefined })
+    | BufferEncoding
+    | null
+): Promise<string[]> {
+  try {
+    return await readdir(path, options);
+  } catch (error: any) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
 
 export async function deleteExpiredFiles(
   directory: string,

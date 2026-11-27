@@ -1,5 +1,6 @@
 import { lowerFirst } from '../src/utils/stringUtils.ts';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
+import { readdirSafe } from '../src/utils/miscUtils.ts';
 import { saveFile } from './utils.ts';
 import '../src/private/logger.ts';
 
@@ -21,7 +22,7 @@ function getScriptName(name: string): string {
 
 const docgen: string[] = [];
 fixedScripts.docgen = 'a';
-const docGenScripts = await readdir('./scripts/', { encoding: 'utf-8' }).then((files) =>
+const docGenScripts = await readdirSafe('./scripts/', { encoding: 'utf-8' }).then((files) =>
   files
     .filter((file) => file.startsWith('generate') && file.endsWith('.ts'))
     .filter((file) => !['generateConfig.ts'].includes(file))
@@ -32,7 +33,7 @@ for (const file of docGenScripts) {
   docgen.push(lowerFirst(file));
 }
 
-const docsScripts = await readdir('./scripts/docs', { recursive: true, encoding: 'utf-8' }).then((files) =>
+const docsScripts = await readdirSafe('./scripts/docs', { recursive: true, encoding: 'utf-8' }).then((files) =>
   files.filter((file) => file.endsWith('.ts')).map((file) => file.replaceAll('.ts', ''))
 );
 for (const file of docsScripts) {
@@ -43,7 +44,7 @@ fixedScripts.docgen = docgen.map((script) => `pnpm docgen:${script}`).join(' && 
 
 const validate: string[] = [];
 fixedScripts.validate = 'a';
-const validateScripts = await readdir('./scripts/validate', { encoding: 'utf-8' }).then((files) =>
+const validateScripts = await readdirSafe('./scripts/validate', { encoding: 'utf-8' }).then((files) =>
   files.filter((file) => file.endsWith('.ts')).map((file) => file.replaceAll('.ts', ''))
 );
 for (const file of validateScripts) {

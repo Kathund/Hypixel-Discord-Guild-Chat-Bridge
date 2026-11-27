@@ -1,5 +1,5 @@
 import HypixelDiscordGuildChatBridgeError from '../error.ts';
-import { readdir } from 'node:fs/promises';
+import { readdirSafe } from '../../utils/miscUtils.ts';
 
 export type ExtensionConstructor<Extension, Context> = new (context: Context) => Extension;
 export type ExtensionModuleFilter = (relativePath: string) => boolean;
@@ -17,7 +17,7 @@ export async function loadExtensionModules<Extension, Context>(
   context: Context,
   include: ExtensionModuleFilter = () => true
 ): Promise<readonly { extension: Extension; source: string }[]> {
-  const files = await readdir(directory, { recursive: true, encoding: 'utf-8' });
+  const files = await readdirSafe(directory, { recursive: true, encoding: 'utf-8' });
   const extension = import.meta.filename.endsWith('.ts') ? '.ts' : '.js';
   const modules: { extension: Extension; source: string }[] = [];
 

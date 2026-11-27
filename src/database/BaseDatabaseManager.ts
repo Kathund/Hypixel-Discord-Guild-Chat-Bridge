@@ -1,5 +1,6 @@
 import Database from 'better-sqlite3';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
+import { readdirSafe } from '../utils/miscUtils.ts';
 import type { DatabaseMigrationFile, DatabaseSearchFilters, MetadataEntry } from '../types/database.ts';
 import type { Lifecycle, LifecycleState } from '../private/Lifecycle.ts';
 
@@ -61,7 +62,7 @@ abstract class BaseDatabaseManager implements Lifecycle {
 
   private async getMigrationFiles(): Promise<Map<number, DatabaseMigrationFile>> {
     const regex = /^(?<start>[0-9]+)-(?<end>[0-9]+)\.sql$/;
-    const rawMigrationFiles = await readdir(this.databaseMigrationsPath, { encoding: 'utf-8' });
+    const rawMigrationFiles = await readdirSafe(this.databaseMigrationsPath, { encoding: 'utf-8' });
     const migrations = new Map<number, DatabaseMigrationFile>();
     for (const file of rawMigrationFiles) {
       const match = file.match(regex);
