@@ -43,6 +43,27 @@ export const ConfigDiscordChannelIdGenerateThread = zod
   .nullable()
   .meta({ description: 'Discord channel id. If null, an auto-generated thread will be used' });
 
+export const ConfigAPIHypixel = zod
+  .object({
+    key: zod.string().meta({ description: 'The Hypixel API key itself' }),
+    baseURL: zod
+      .url()
+      .nullable()
+      .meta({ description: 'The base URL for the Hypixel API. If null, the default Hypixel API URL will be used' })
+  })
+  .meta({ description: 'Configuration for the Hypixel API' });
+export const ConfigAPIMowojang = zod
+  .object({
+    baseURL: zod
+      .url()
+      .nullable()
+      .meta({ description: 'The base URL for the Mowojang API. If null, the default Mowojang API URL will be used' })
+  })
+  .meta({ description: 'Configuration for the Mowojang API' });
+export const ConfigAPI = zod
+  .object({ hypixel: ConfigAPIHypixel, mowojang: ConfigAPIMowojang })
+  .meta({ description: "Configuration options for API's used inside of the bot" });
+
 export const ConfigDiscordEmbedsColors = zod.enum(['Blue', 'Gray', 'Green', 'Pink', 'Red', 'Yellow']);
 export type ConfigDiscordEmbedsColors = zod.infer<typeof ConfigDiscordEmbedsColors>;
 export const ConfigDiscordRoles = zod
@@ -89,6 +110,18 @@ export const ConfigOther = zod
   })
   .meta({ description: "Configuration options for misc/other stuff or things that don't have a good location" });
 
+export const ConfigMinecraftBot = zod
+  .object({
+    server: zod.string().meta({ description: 'The Minecraft server address to connect to' }),
+    port: zod.number().positive().max(65535).min(1).meta({ description: 'The Minecraft server port to connect to' }),
+    version: zod.string().meta({ description: 'The Minecraft version' }),
+    accountsLocation: zod.string().meta({ description: 'The file path to Minecraft account credentials' })
+  })
+  .meta({ description: 'Configuration for the minecraft bot connection' });
+export const ConfigMinecraft = zod
+  .object({ bot: ConfigMinecraftBot })
+  .meta({ description: 'Configuration options for minecraft related stuff' });
+
 export const Config = zod.object({
   $schema: zod.string().meta({ description: '!IMPORTANT DO NOT TOUCH\nConfig schema format path' }),
   configVersion: zod
@@ -96,7 +129,9 @@ export const Config = zod.object({
     .int()
     .positive()
     .meta({ description: '!IMPORTANT DO NOT TOUCH\nConfig format version number' }),
+  API: ConfigAPI,
   discord: ConfigDiscord,
+  minecraft: ConfigMinecraft,
   logger: ConfigLogger,
   other: ConfigOther
 });

@@ -1,6 +1,15 @@
 {
   "$schema": "./docs/config.schema.json",
   "configVersion": 1,
+  "API": {
+    "hypixel": {
+      "key": "HYPIXEL_API_KEY",
+      "baseURL": null
+    },
+    "mowojang": {
+      "baseURL": null
+    }
+  },
   "discord": {
     "token": "DICORD_TOKEN",
     "serverId": "DISCORD_SERVER_ID",
@@ -19,6 +28,14 @@
         "Red": "#F2545A",
         "Yellow": "#FFCB47"
       }
+    }
+  },
+  "minecraft": {
+    "bot": {
+      "server": "mc.hypixel.net",
+      "port": 25565,
+      "version": "26.1.2",
+      "accountsLocation": "./data/auth-cache"
     }
   },
   "logger": {

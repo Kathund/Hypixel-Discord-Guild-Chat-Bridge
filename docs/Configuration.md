@@ -8,9 +8,31 @@ This document is generated from the Zod config schema in [`src/types/config.ts`]
 | --------------- | -------- | ------------------------------------------------------------------------------------ |
 | `$schema`       | `string` | !IMPORTANT DO NOT TOUCH Config schema format path                                    |
 | `configVersion` | `number` | !IMPORTANT DO NOT TOUCH Config format version number                                 |
+| `API`           | `object` | Configuration options for API's used inside of the bot                               |
 | `discord`       | `object` | Configuration options for discord related stuff                                      |
+| `minecraft`     | `object` | Configuration options for minecraft related stuff                                    |
 | `logger`        | `object` | Configuration options for the logger                                                 |
 | `other`         | `object` | Configuration options for misc/other stuff or things that don't have a good location |
+
+## API
+
+| Key        | Type     | Description                        |
+| ---------- | -------- | ---------------------------------- |
+| `hypixel`  | `object` | Configuration for the Hypixel API  |
+| `mowojang` | `object` | Configuration for the Mowojang API |
+
+### hypixel
+
+| Key       | Type             | Description                                                                         |
+| --------- | ---------------- | ----------------------------------------------------------------------------------- |
+| `key`     | `string`         | The Hypixel API key itself                                                          |
+| `baseURL` | `string OR null` | The base URL for the Hypixel API. If null, the default Hypixel API URL will be used |
+
+### mowojang
+
+| Key       | Type             | Description                                                                           |
+| --------- | ---------------- | ------------------------------------------------------------------------------------- |
+| `baseURL` | `string OR null` | The base URL for the Mowojang API. If null, the default Mowojang API URL will be used |
 
 ## discord
 
@@ -40,6 +62,21 @@ This document is generated from the Zod config schema in [`src/types/config.ts`]
 | -------- | ------------------------ | ----------------------------- |
 | `colors` | `record<string, string>` | The default colors for embeds |
 
+## minecraft
+
+| Key   | Type     | Description                                    |
+| ----- | -------- | ---------------------------------------------- |
+| `bot` | `object` | Configuration for the minecraft bot connection |
+
+### bot
+
+| Key                | Type     | Description                                    |
+| ------------------ | -------- | ---------------------------------------------- |
+| `server`           | `string` | The Minecraft server address to connect to     |
+| `port`             | `number` | The Minecraft server port to connect to        |
+| `version`          | `string` | The Minecraft version                          |
+| `accountsLocation` | `string` | The file path to Minecraft account credentials |
+
 ## logger
 
 | Key           | Type      | Description                                       |
@@ -64,7 +101,7 @@ This document is generated from the Zod config schema in [`src/types/config.ts`]
 ---
 
 This document is [auto generated](/scripts/docs/Configuration.ts) and was last updated on
-`Fri, 27 Nov 2026 07:41:14 GMT` (`1795765274364`)
+`Fri, 27 Nov 2026 10:21:45 GMT` (`1795774905125`)
 
 To update this document please run `pnpm docgen` or contact a maintainer and ask them to update it.
 

@@ -9,6 +9,39 @@
       "maximum": 9007199254740991,
       "description": "!IMPORTANT DO NOT TOUCH\nConfig format version number"
     },
+    "API": {
+      "type": "object",
+      "properties": {
+        "hypixel": {
+          "type": "object",
+          "properties": {
+            "key": { "type": "string", "description": "The Hypixel API key itself" },
+            "baseURL": {
+              "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }],
+              "description": "The base URL for the Hypixel API. If null, the default Hypixel API URL will be used"
+            }
+          },
+          "required": ["key", "baseURL"],
+          "additionalProperties": false,
+          "description": "Configuration for the Hypixel API"
+        },
+        "mowojang": {
+          "type": "object",
+          "properties": {
+            "baseURL": {
+              "anyOf": [{ "type": "string", "format": "uri" }, { "type": "null" }],
+              "description": "The base URL for the Mowojang API. If null, the default Mowojang API URL will be used"
+            }
+          },
+          "required": ["baseURL"],
+          "additionalProperties": false,
+          "description": "Configuration for the Mowojang API"
+        }
+      },
+      "required": ["hypixel", "mowojang"],
+      "additionalProperties": false,
+      "description": "Configuration options for API's used inside of the bot"
+    },
     "discord": {
       "type": "object",
       "properties": {
@@ -53,6 +86,31 @@
       "additionalProperties": false,
       "description": "Configuration options for discord related stuff"
     },
+    "minecraft": {
+      "type": "object",
+      "properties": {
+        "bot": {
+          "type": "object",
+          "properties": {
+            "server": { "type": "string", "description": "The Minecraft server address to connect to" },
+            "port": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 65535,
+              "description": "The Minecraft server port to connect to"
+            },
+            "version": { "type": "string", "description": "The Minecraft version" },
+            "accountsLocation": { "type": "string", "description": "The file path to Minecraft account credentials" }
+          },
+          "required": ["server", "port", "version", "accountsLocation"],
+          "additionalProperties": false,
+          "description": "Configuration for the minecraft bot connection"
+        }
+      },
+      "required": ["bot"],
+      "additionalProperties": false,
+      "description": "Configuration options for minecraft related stuff"
+    },
     "logger": {
       "type": "object",
       "properties": {
@@ -83,6 +141,6 @@
       "description": "Configuration options for misc/other stuff or things that don't have a good location"
     }
   },
-  "required": ["$schema", "configVersion", "discord", "logger", "other"],
+  "required": ["$schema", "configVersion", "API", "discord", "minecraft", "logger", "other"],
   "additionalProperties": false
 }

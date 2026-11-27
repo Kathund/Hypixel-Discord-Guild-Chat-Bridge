@@ -3,6 +3,7 @@ import type { ChalkInstance } from 'chalk';
 declare global {
   export interface Console {
     discord: (message: string) => void;
+    minecraft: (message: string) => void;
     scripts: (message: string) => void;
     other: (message: string) => void;
   }

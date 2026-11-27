@@ -11,6 +11,7 @@ import type { LogData } from '../types/misc.ts';
 const otherLog = { level: 'other', background: chalk.bgCyan.black, color: chalk.reset.cyan };
 const logs: LogData[] = [
   { level: 'discord', background: chalk.bgMagenta.black, color: chalk.reset.magenta },
+  { level: 'minecraft', background: chalk.bgGreen.black, color: chalk.reset.green },
   { level: 'scripts', background: chalk.bgBlue.black, color: chalk.reset.blue },
   otherLog,
   { level: 'warn', background: chalk.bgYellow.black, color: chalk.reset.yellow },
@@ -69,6 +70,13 @@ logs.forEach((log) => {
 
 console.discord = (message: string): void => {
   const log = logs.find((log) => log.level === 'discord') || otherLog;
+  logSomething(message, log);
+  const logger = loggers[log.level];
+  if (logger) logger.log(log.level, message);
+};
+
+console.minecraft = (message: string): void => {
+  const log = logs.find((log) => log.level === 'minecraft') || otherLog;
   logSomething(message, log);
   const logger = loggers[log.level];
   if (logger) logger.log(log.level, message);

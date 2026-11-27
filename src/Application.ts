@@ -2,30 +2,41 @@ import CacheHandler from './private/CacheHandler.ts';
 import DatabaseManager from './database/DatabaseManager.ts';
 import DiscordManager from './discord/DiscordManager.ts';
 import HypixelDiscordGuildChatBridgeError from './private/error.ts';
+import MinecraftManager from './minecraft/MinecraftManager.ts';
+import MowojangAPI from './private/MowojangAPI.ts';
 import ScriptManager from './scripts/ScriptManager.ts';
 import axios, { AxiosHeaders, type AxiosRequestConfig, type AxiosResponse } from 'axios';
+import messages from './messages.json' with { type: 'json' };
 import packageJson from '../package.json' with { type: 'json' };
 import { CommonDevs } from './private/constants.ts';
 import { canSendMessages } from './utils/discordUtils.ts';
 import { execSync } from 'node:child_process';
 import { getErrorTypeName, getFullErrorEmbed } from './utils/errorUtils.ts';
+import { getGuild } from './utils/hypixelUtils.ts';
 import type { Config } from './types/config.ts';
 import type { EmbedHelperField } from './types/discord.ts';
+import type { Guild } from 'hypixel-api-reborn';
 import type { Lifecycle, LifecycleState } from './private/Lifecycle.ts';
 import type { MaintainerDevData, RuntimeInformation, ValidErrors } from './types/application.ts';
+import type { MowojangProfile } from 'mowojang';
 
 class Application implements Lifecycle {
   static readonly package: typeof packageJson = packageJson;
+  static readonly messages: typeof messages;
   static readonly runtimeInformation = Object.freeze({ commit: this.getGitCommit(), dirty: this.getGitDirty() });
   private state: LifecycleState = 'idle';
   private extensionsLoaded: boolean = false;
   readonly database: DatabaseManager;
   readonly discord: DiscordManager;
+  readonly minecraft: MinecraftManager;
   readonly scripts: ScriptManager;
   static readonly cache: CacheHandler = new CacheHandler();
+  botGuild?: Guild;
+  botGuildMembers?: MowojangProfile[];
   constructor(readonly config: Config) {
     this.database = new DatabaseManager(this);
     this.discord = new DiscordManager(this);
+    this.minecraft = new MinecraftManager(this);
     this.scripts = new ScriptManager(this);
   }
 
@@ -46,6 +57,7 @@ class Application implements Lifecycle {
         this.extensionsLoaded = true;
       }
       await this.discord.start();
+      await this.minecraft.start();
       await this.scripts.start();
       this.state = 'running';
     } catch (error: unknown) {
@@ -62,7 +74,12 @@ class Application implements Lifecycle {
     if (this.state === 'stopping' || this.state === 'idle') return;
     this.state = 'stopping';
     const errors: unknown[] = [];
-    for (const stop of [() => this.scripts.stop(), () => this.discord.stop(), () => this.database.stop()]) {
+    for (const stop of [
+      () => this.scripts.stop(),
+      () => this.discord.stop(),
+      () => this.minecraft.stop(),
+      () => this.database.stop()
+    ]) {
       try {
         await stop();
       } catch (error: unknown) {
@@ -143,6 +160,23 @@ class Application implements Lifecycle {
 
   static getUserAgent() {
     return `${this.package.name}/git:${this.runtimeInformation.commit} (github:Kathund/Hypixel-Discord-Guild-Chat-Bridge)`;
+  }
+
+  async getBotGuild(): Promise<Guild> {
+    if (!this.minecraft.hasBot()) {
+      throw new HypixelDiscordGuildChatBridgeError(Application.messages.minecraftBotOffline);
+    }
+    this.botGuild = await getGuild('player', this.minecraft.bot.username).then((guild) => {
+      if (guild === null) throw new HypixelDiscordGuildChatBridgeError('In game Hypixel Guild not found.');
+      return guild;
+    });
+    this.botGuildMembers = await MowojangAPI.getProfiles(this.botGuild.members.map((member) => member.uuid)).then(
+      (data) => {
+        if (data.data === null) return undefined;
+        return data.data;
+      }
+    );
+    return this.botGuild;
   }
 }
 
