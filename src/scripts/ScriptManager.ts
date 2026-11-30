@@ -1,15 +1,17 @@
+import BaseManager from '../private/BaseManager.ts';
 import ExtensionRegistry from '../private/extensions/ExtensionRegistry.ts';
 import { loadExtensionModules } from '../private/extensions/moduleLoader.ts';
 import type Application from '../Application.ts';
 import type BaseScript from './private/BaseScript.ts';
-import type { Lifecycle } from '../private/Lifecycle.ts';
 
-class ScriptManager implements Lifecycle {
+class ScriptManager extends BaseManager {
   readonly #scripts = new ExtensionRegistry<BaseScript>();
   private loaded: boolean = false;
-  constructor(readonly application: Application) {}
+  constructor(readonly application: Application) {
+    super();
+  }
 
-  async start(): Promise<void> {
+  override async start(): Promise<void> {
     if (!this.loaded) {
       const modules = await loadExtensionModules<BaseScript, ScriptManager>(
         new URL('./scripts/', import.meta.url),
@@ -22,7 +24,8 @@ class ScriptManager implements Lifecycle {
     console.scripts(`Successfully loaded ${this.#scripts.size} script(s).`);
   }
 
-  async stop(): Promise<void> {
+  override async stop(): Promise<void> {
+    this.stopEvents();
     await Promise.allSettled(this.#scripts.values().map((script) => script.stop()));
   }
 

@@ -1,3 +1,4 @@
+import BaseManager from '../private/BaseManager.ts';
 import ButtonHandler from './handlers/ButtonHandler.ts';
 import CommandHandler from './handlers/CommandHandler.ts';
 import ContextMenuHandler from './handlers/ContextMenuHandler.ts';
@@ -31,11 +32,9 @@ import type {
   EmbedHelperField,
   InteractionTypes
 } from '../types/discord.ts';
-import type { Lifecycle, LifecycleState } from '../private/Lifecycle.ts';
 import type { ValidErrors } from '../types/application.ts';
 
-class DiscordManager implements Lifecycle {
-  private state: LifecycleState = 'idle';
+class DiscordManager extends BaseManager {
   private startPromise?: Promise<void>;
   readonly buttonHandler: ButtonHandler;
   readonly commandHandler: CommandHandler;
@@ -47,6 +46,7 @@ class DiscordManager implements Lifecycle {
   client?: Client;
   guild?: Guild;
   constructor(readonly application: Application) {
+    super();
     this.buttonHandler = new ButtonHandler(this);
     this.commandHandler = new CommandHandler(this);
     this.contextMenuHandler = new ContextMenuHandler(this);
@@ -55,10 +55,11 @@ class DiscordManager implements Lifecycle {
     this.userSelectMenuHandler = new UserSelectMenuHandler(this);
   }
 
-  start(): Promise<void> {
+  override start(): Promise<void> {
     if (this.state === 'running') return Promise.resolve();
     if (this.startPromise) return this.startPromise;
     this.state = 'starting';
+    this.stopEvents();
 
     const client = new Client({
       intents: [
@@ -116,9 +117,10 @@ class DiscordManager implements Lifecycle {
     return this.startPromise;
   }
 
-  async stop(): Promise<void> {
+  override async stop(): Promise<void> {
     if (this.state === 'stopping' || this.state === 'idle') return;
     this.state = 'stopping';
+    this.stopEvents();
     const client = this.client;
     this.client = undefined;
     this.guild = undefined;

@@ -1,3 +1,4 @@
+import BaseManager from '../../private/BaseManager.ts';
 import ms from 'ms';
 import prettyMilliseconds from 'pretty-ms';
 import { type ScheduledTask, schedule } from 'node-cron';
@@ -10,16 +11,17 @@ import { runDetached } from '../../utils/runtimeUtils.ts';
 import { toError } from '../../utils/errorUtils.ts';
 import type ScriptManager from '../ScriptManager.ts';
 import type ScriptMetadata from './metadata/ScriptMetadata.ts';
-import type { Lifecycle } from '../../private/Lifecycle.ts';
 import type { StringValue } from 'ms';
 
-abstract class BaseScript implements Lifecycle {
+abstract class BaseScript extends BaseManager {
   abstract readonly metadata: ScriptMetadata;
   private interval?: NodeJS.Timeout;
   private cronTask?: ScheduledTask;
   private running: boolean = false;
   private abortController?: AbortController;
-  constructor(protected readonly scripts: ScriptManager) {}
+  constructor(protected readonly scripts: ScriptManager) {
+    super();
+  }
 
   abstract execute(signal: AbortSignal): Promise<void>;
 
@@ -27,7 +29,7 @@ abstract class BaseScript implements Lifecycle {
     return await this.runSafely();
   }
 
-  start(): Promise<void> {
+  override start(): Promise<void> {
     if (!this.metadata.enabled) {
       console.scripts(`Script \`${this.metadata.id}\` is disabled.`);
       return Promise.resolve();
@@ -52,7 +54,7 @@ abstract class BaseScript implements Lifecycle {
     return Promise.resolve();
   }
 
-  stop(): Promise<void> {
+  override stop(): Promise<void> {
     if (this.interval) clearInterval(this.interval);
     this.interval = undefined;
     this.cronTask?.stop();

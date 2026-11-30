@@ -16,3 +16,5 @@ export interface LogData {
 }
 
 export type TemplatePrimitive = string | number | boolean | null | undefined;
+
+export type LifecycleState = 'idle' | 'starting' | 'running' | 'stopping';

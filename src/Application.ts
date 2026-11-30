@@ -1,6 +1,7 @@
 import CacheHandler from './private/CacheHandler.ts';
 import DatabaseManager from './database/DatabaseManager.ts';
 import DiscordManager from './discord/DiscordManager.ts';
+import EventBus from './private/events/EventBus.ts';
 import HypixelDiscordGuildChatBridgeError from './private/error.ts';
 import MinecraftManager from './minecraft/MinecraftManager.ts';
 import MowojangAPI from './private/MowojangAPI.ts';
@@ -16,16 +17,17 @@ import { getGuild } from './utils/hypixelUtils.ts';
 import type { Config } from './types/config.ts';
 import type { EmbedHelperField } from './types/discord.ts';
 import type { Guild } from 'hypixel-api-reborn';
-import type { Lifecycle, LifecycleState } from './private/Lifecycle.ts';
+import type { LifecycleState } from './types/misc.ts';
 import type { MaintainerDevData, RuntimeInformation, ValidErrors } from './types/application.ts';
 import type { MowojangProfile } from 'mowojang';
 
-class Application implements Lifecycle {
+class Application {
   static readonly package: typeof packageJson = packageJson;
   static readonly messages: typeof messages;
   static readonly runtimeInformation = Object.freeze({ commit: this.getGitCommit(), dirty: this.getGitDirty() });
-  private state: LifecycleState = 'idle';
+  static readonly eventBus: EventBus = new EventBus();
   private extensionsLoaded: boolean = false;
+  private state: LifecycleState = 'idle';
   readonly database: DatabaseManager;
   readonly discord: DiscordManager;
   readonly minecraft: MinecraftManager;

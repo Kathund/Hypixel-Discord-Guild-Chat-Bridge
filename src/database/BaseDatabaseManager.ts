@@ -1,18 +1,18 @@
+import BaseManager from '../private/BaseManager.ts';
 import Database from 'better-sqlite3';
 import { readFile } from 'node:fs/promises';
 import { readdirSafe } from '../utils/miscUtils.ts';
 import type { DatabaseMigrationFile, DatabaseSearchFilters, MetadataEntry } from '../types/database.ts';
-import type { Lifecycle, LifecycleState } from '../private/Lifecycle.ts';
 
-abstract class BaseDatabaseManager implements Lifecycle {
+abstract class BaseDatabaseManager extends BaseManager {
   protected abstract readonly databaseMigrationsPath: string;
   protected db: Database.Database;
-  private state: LifecycleState = 'idle';
   constructor(private readonly databasePath: string) {
+    super();
     this.db = new Database(this.databasePath);
   }
 
-  async start(): Promise<void> {
+  override async start(): Promise<void> {
     if (this.state === 'running' || this.state === 'starting') return;
     if (this.state === 'stopping') throw new Error('Database is still stopping');
     this.state = 'starting';
@@ -27,9 +27,10 @@ abstract class BaseDatabaseManager implements Lifecycle {
     }
   }
 
-  stop(): Promise<void> {
+  override stop(): Promise<void> {
     if (this.state === 'stopping' || this.state === 'idle') return Promise.resolve();
     this.state = 'stopping';
+    this.stopEvents();
     try {
       if (this.db.open) this.db.close();
       this.state = 'idle';

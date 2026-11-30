@@ -1,3 +1,5 @@
+import BaseManager from '../private/BaseManager.ts';
+import MessageHandler from './handlers/messages/MessageHandler.ts';
 import MinecraftData from 'minecraft-data';
 import PrismarineChat from 'prismarine-chat';
 import PrismarineRegistry, { type RegistryPc } from 'prismarine-registry';
@@ -7,34 +9,36 @@ import { type MinecraftManagerWithBot, ResourcePackResult } from '../types/minec
 import { runDetached } from '../utils/runtimeUtils.ts';
 import { toError } from '../utils/errorUtils.ts';
 import type Application from '../Application.ts';
-import type { Lifecycle, LifecycleState } from '../private/Lifecycle.ts';
 import type { NBT } from 'prismarine-nbt';
 import type { PrismarineChatFormatter } from 'prismarine-chat';
 
-class MinecraftManager implements Lifecycle {
+class MinecraftManager extends BaseManager {
+  readonly messageHandler: MessageHandler;
   readonly stateHandler: StateHandler;
   readonly prismarineRegistry: RegistryPc;
   readonly prismarineChat: PrismarineChatFormatter;
   private readonly indexedData;
   private readonly intentionallyClosedClients = new WeakSet<Client>();
-  private state: LifecycleState = 'idle';
   private reconnectTimer?: NodeJS.Timeout;
   private startPromise?: Promise<void>;
   private resolveStart?: () => void;
   private rejectStart?: (error: Error) => void;
   bot?: Client;
   constructor(readonly application: Application) {
+    super();
+    this.messageHandler = new MessageHandler(this);
     this.stateHandler = new StateHandler(this);
     this.prismarineRegistry = PrismarineRegistry(this.application.config.minecraft.bot.version) as RegistryPc;
     this.prismarineChat = PrismarineChat(this.prismarineRegistry);
     this.indexedData = MinecraftData(this.application.config.minecraft.bot.version);
   }
 
-  async start(): Promise<void> {
+  override async start(): Promise<void> {
     if (this.state === 'running') return;
     if (this.startPromise) return this.startPromise;
 
     this.state = 'starting';
+    this.stopEvents();
     const client = this.createBotConnection();
     this.bot = client;
     const startupPromise = new Promise<void>((resolve, reject) => {
@@ -46,6 +50,8 @@ class MinecraftManager implements Lifecycle {
     this.listenForRegistry(client);
     this.listenForSettings(client);
     this.listenForResourcePacks(client);
+    this.messageHandler.start();
+    this.messageHandler.registerEvents(client);
     this.stateHandler.registerEvents(client);
 
     try {
@@ -57,9 +63,10 @@ class MinecraftManager implements Lifecycle {
     }
   }
 
-  stop(): Promise<void> {
+  override stop(): Promise<void> {
     if (this.state === 'stopping') return Promise.resolve();
     this.state = 'stopping';
+    this.stopEvents();
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
     this.reconnectTimer = undefined;
 
@@ -70,6 +77,8 @@ class MinecraftManager implements Lifecycle {
       client.end('Application shutdown');
       client.removeAllListeners();
     }
+
+    this.messageHandler.stop();
 
     this.rejectStart?.(new Error('Minecraft startup was cancelled.'));
     this.finishStart();

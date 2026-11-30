@@ -27,7 +27,12 @@ export const CommonDevs = {
 } satisfies Record<string, DevData>;
 
 export const MiscCredits: CreditData[] = [
-  { name: 'discord.js', description: 'Handles the discord part of this project', link: 'discord.js.org' }
+  { name: 'discord.js', description: 'Handles the discord part of this project', link: 'discord.js.org' },
+  {
+    name: 'SkyblockAPI',
+    description: 'Uses a lot of the Regex elements from SkyblockAPI',
+    link: 'github.com/SkyblockAPI/SkyblockAPI'
+  }
 ];
 
 export function parseMiscCredit({ name, description, link }: CreditData): string {
