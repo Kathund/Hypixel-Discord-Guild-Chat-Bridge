@@ -8,6 +8,13 @@ import { toError } from '../../../utils/errorUtils.ts';
 import type MinecraftManager from '../../MinecraftManager.js';
 import type { ChatMessage } from 'prismarine-chat';
 import type { Client } from 'minecraft-protocol';
+import type {
+  GuildMemberRegexResult,
+  InvalidUsageRegexResult,
+  MinecraftEventMap,
+  MinecraftEventName,
+  MinecraftMessageEvent
+} from '../../../types/minecraft.ts';
 
 class MessageHandler extends BaseManager {
   private readonly minecraftData;
@@ -89,11 +96,82 @@ class MessageHandler extends BaseManager {
     await this.onMessage(resultMessage.toString(), resultMessage.toMotd());
   }
 
-  async onMessage(message: string, coloredMessage: string): Promise<void> {
+  async onMessage(fullMessage: string, coloredMessage: string): Promise<void> {
     if (!this.minecraft.isBotOnline()) return;
     // NOTE: fixes "100/100     100/100 Mana" spam
-    if (message.includes(' Mana') && message.includes('') && message.includes('/')) return;
-    await Application.eventBus.publish('minecraftMessage', { fullMessage: message, coloredMessage });
+    if (fullMessage.includes(' Mana') && fullMessage.includes('') && fullMessage.includes('/')) return;
+
+    const publish = async <Event extends MinecraftEventName>(
+      eventName: Event,
+      payload: Omit<MinecraftEventMap[Event], keyof MinecraftMessageEvent>
+    ): Promise<void> => {
+      return await Application.eventBus.publish(eventName, {
+        fullMessage,
+        coloredMessage,
+        ...payload
+      } as MinecraftEventMap[Event]);
+    };
+
+    await publish('minecraftMessage', {});
+
+    const isPlayerNotFoundMessage = this.isPlayerNotFoundMessage(fullMessage);
+    if (isPlayerNotFoundMessage) {
+      await publish('minecraftPlayerNotFoundMessage', isPlayerNotFoundMessage.groups);
+    }
+
+    const isInvalidUsageMessage = this.isInvalidUsageMessage(fullMessage);
+    if (isInvalidUsageMessage) {
+      await publish('minecraftInvalidUsageMessage', isInvalidUsageMessage.groups);
+    }
+
+    if (this.isNoPermissionMessage(fullMessage)) await publish('minecraftNoPermissionMessage', {});
+    if (this.isRepeatMessage(fullMessage)) await publish('minecraftRepeatMessage', {});
+  }
+
+  isPlayerNotFoundMessage(message: string): GuildMemberRegexResult | null {
+    const match = /^Can't find a player by the name of '(?<username>[a-zA-Z0-9_]+)'/.exec(message);
+
+    const groups = match?.groups;
+    if (!match || !groups || groups.username === undefined) {
+      return null;
+    }
+
+    const normalizedGroups: GuildMemberRegexResult['groups'] = { username: groups.username };
+    return Object.assign(match, { groups: normalizedGroups });
+  }
+
+  isInvalidUsageMessage(message: string): InvalidUsageRegexResult | null {
+    const match = /^Invalid usage! '(?<correct>.+)'/.exec(message);
+
+    const groups = match?.groups;
+    if (!match || !groups || groups.correct === undefined) {
+      return null;
+    }
+
+    const normalizedGroups: InvalidUsageRegexResult['groups'] = { correct: groups.correct };
+    return Object.assign(match, { groups: normalizedGroups });
+  }
+
+  isNoPermissionMessage(message: string): boolean {
+    return (
+      (message.includes('You must be the Guild Master to use that command!') ||
+        message.includes('You do not have permission to use this command!') ||
+        message.includes(
+          "I'm sorry, but you do not have permission to perform this command. Please contact the server administrators if you believe that this is in error."
+        ) ||
+        message.includes('You cannot mute a guild member with a higher guild rank!') ||
+        message.includes('You cannot kick this player!') ||
+        message.includes('You can only promote up to your own rank!') ||
+        message.includes('You cannot mute yourself from the guild!') ||
+        message.includes("is the guild master so can't be demoted!") ||
+        message.includes("is the guild master so can't be promoted anymore!") ||
+        message.includes('You do not have permission to kick people from the guild!')) &&
+      !message.includes(':')
+    );
+  }
+
+  isRepeatMessage(message: string): boolean {
+    return message === 'You cannot say the same message twice!';
   }
 
   private readonly reportError = (error: unknown): Promise<void> => this.minecraft.application.logError(toError(error));

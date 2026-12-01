@@ -28,17 +28,43 @@ export interface SelectedProfileData {
 
 export type GuildMemberRegexResult = Omit<RegExpExecArray, 'groups'> & { groups: { username: string } };
 
-export type GuildMessageRegexResult = GuildMemberRegexResult & {
-  groups: { channel: 'Guild' | 'Officer'; rank: string | null; guildRank: string | null; message: string };
+export type GuildMemberWithRankRegexResult = GuildMemberRegexResult & { groups: { rank: string | null } };
+
+export type GuildMessageRegexResult = GuildMemberWithRankRegexResult & {
+  groups: { channel: 'Guild' | 'Officer'; guildRank: string | null; message: string };
 };
 
 export type GuildMemberOnlineStateRegexResult = GuildMemberRegexResult & { groups: { action: 'Joined' | 'Left' } };
 
-export type GuildMemberKickedRegexResult = GuildMemberRegexResult & { groups: { kickedBy: string } };
+export type GuildMemberKickedRegexResult = GuildMemberWithRankRegexResult & { groups: { kickedBy: string } };
 
-export type GuildMemberRankChangeResult = GuildMemberRegexResult & {
-  groups: { rank: string | null; action: 'promoted' | 'demoted'; oldRank: string; newRank: string };
+export type GuildMemberRankChangeRegexResult = GuildMemberWithRankRegexResult & {
+  groups: { action: 'promoted' | 'demoted'; oldRank: string; newRank: string };
 };
+
+export type GuildChatMutedRegexResult = GuildMemberWithRankRegexResult & { groups: { duration: string } };
+
+export type GuildMemberMutedRegexResult = GuildChatMutedRegexResult & {
+  groups: { mutedRank: string | null; mutedUsername: string };
+};
+
+export type GuildMemberUnmutedRegexResult = Omit<GuildMemberMutedRegexResult, 'groups'> & {
+  groups: Omit<GuildMemberMutedRegexResult['groups'], 'duration'>;
+};
+
+export type GuildMasterTransferRegexResult = GuildMemberWithRankRegexResult & {
+  groups: { newRank: string | null; newUsername: string };
+};
+
+export type GuildRenameRegexResult = GuildMemberWithRankRegexResult & { groups: { name: string } };
+
+export type GuildMemberLowestHighestRankRegexResult = GuildMemberWithRankRegexResult & {
+  groups: { action: 'lowest' | 'highest' };
+};
+
+export type InvalidUsageRegexResult = Omit<RegExpExecArray, 'groups'> & { groups: { correct: string } };
+
+export type SetRankFailRegexResult = Omit<RegExpExecArray, 'groups'> & { groups: { rank: string } };
 
 export interface MinecraftMessageEvent {
   fullMessage: string;
@@ -49,9 +75,12 @@ export interface MinecraftMessageEventWithUsername extends MinecraftMessageEvent
   username: string;
 }
 
-export interface MinecraftGuildMessageEvent extends MinecraftMessageEventWithUsername {
-  channel: 'Guild';
+export interface MinecraftMessageEventWithRank extends MinecraftMessageEventWithUsername {
   rank: string | null;
+}
+
+export interface MinecraftGuildMessageEvent extends MinecraftMessageEventWithRank {
+  channel: 'Guild';
   guildRank: string | null;
   message: string;
 }
@@ -64,24 +93,80 @@ export interface MinecraftGuildMemberOnlineStateChangeEvent extends MinecraftMes
   action: 'Joined' | 'Left';
 }
 
-export interface MinecraftGuildMemberKickedEvent extends MinecraftMessageEventWithUsername {
+export interface MinecraftGuildMemberKickedEvent extends MinecraftMessageEventWithRank {
   kickedBy: string;
 }
 
-export interface MinecraftGuildMemberRankChangeEvent extends MinecraftMessageEventWithUsername {
-  rank: string | null;
+export interface MinecraftGuildMemberRankChangeEvent extends MinecraftMessageEventWithRank {
   action: 'promoted' | 'demoted';
   oldRank: string;
   newRank: string;
 }
 
+export interface MinecraftGuildChatMutedEvent extends MinecraftMessageEventWithRank {
+  duration: string;
+}
+
+export interface MinecraftGuildMemberMutedEvent extends MinecraftGuildChatMutedEvent {
+  mutedRank: string | null;
+  mutedUsername: string;
+}
+
+export type MinecraftGuildMemberUnmutedEvent = Omit<MinecraftGuildMemberMutedEvent, 'duration'>;
+
+export interface MinecraftGuildMasterTransferEvent extends MinecraftMessageEventWithRank {
+  newRank: string | null;
+  newUsername: string;
+}
+
+export interface MinecraftGuildRenameEvent extends MinecraftMessageEventWithRank {
+  name: string;
+}
+
+export interface MinecraftGuildMemberLowestHighestRankEvent extends MinecraftMessageEventWithRank {
+  action: 'lowest' | 'highest';
+}
+
+export interface MinecraftInvalidUsageMessageEvent extends MinecraftMessageEvent {
+  correct: string;
+}
+
+export interface MinecraftSetRankFailMessageEvent extends MinecraftMessageEvent {
+  rank: string;
+}
+
 export interface MinecraftEventMap {
   minecraftMessage: MinecraftMessageEvent;
+  minecraftNoPermissionMessage: MinecraftMessageEvent;
+  minecraftRepeatMessage: MinecraftMessageEvent;
+  minecraftPlayerNotFoundMessage: MinecraftMessageEventWithUsername;
+  minecraftInvalidUsageMessage: MinecraftInvalidUsageMessageEvent;
   minecraftGuildMessage: MinecraftGuildMessageEvent;
   minecraftOfficerMessage: MinecraftOfficerMessageEvent;
-  minecraftGuildMemberOnlineStateChange: MinecraftGuildMemberOnlineStateChangeEvent;
-  minecraftGuildMemberLeft: MinecraftMessageEventWithUsername;
-  minecraftGuildMemberKicked: MinecraftGuildMemberKickedEvent;
-  minecraftGuildMemberJoined: MinecraftMessageEventWithUsername;
-  minecraftGuildMemberRankChange: MinecraftGuildMemberRankChangeEvent;
+  minecraftGuildMemberOnlineStateChangeMessage: MinecraftGuildMemberOnlineStateChangeEvent;
+  minecraftGuildMemberLeftMessage: MinecraftMessageEventWithRank;
+  minecraftGuildMemberKickedMessage: MinecraftGuildMemberKickedEvent;
+  minecraftGuildMemberJoinedMessage: MinecraftMessageEventWithRank;
+  minecraftGuildMemberRankChangeMessage: MinecraftGuildMemberRankChangeEvent;
+  minecraftGuildChatMutedMessage: MinecraftGuildChatMutedEvent;
+  minecraftGuildChatUnmutedMessage: MinecraftMessageEventWithRank;
+  minecraftGuildMemberMutedMessage: MinecraftGuildMemberMutedEvent;
+  minecraftGuildMemberUnmutedMessage: MinecraftGuildMemberUnmutedEvent;
+  minecraftGuildMasterTransferMessage: MinecraftGuildMasterTransferEvent;
+  minecraftGuildMasterTransferRankTooLowMessage: MinecraftMessageEventWithUsername;
+  minecraftGuildRenameMessage: MinecraftGuildRenameEvent;
+  minecraftGuildDisbandMessage: MinecraftMessageEventWithRank;
+  minecraftGuildMemberLowestHighestRankMessage: MinecraftGuildMemberLowestHighestRankEvent;
+  minecraftPlayerNotInGuildMessage: MinecraftMessageEventWithRank;
+  minecraftSetRankFailMessage: MinecraftSetRankFailMessageEvent;
+  minecraftGuildMemberJoinRequestMessage: MinecraftMessageEventWithRank;
+  minecraftGuildMemberInviteMessage: MinecraftMessageEventWithRank;
+  minecraftOfflineGuildMemberInviteMessage: MinecraftMessageEventWithRank;
+  minecraftFailedGuildMemberInviteMessage: MinecraftMessageEvent;
+  minecraftGuildMuteTooLongMessage: MinecraftMessageEvent;
+  minecraftGuildMemberNotMutedMessage: MinecraftMessageEvent;
+  minecraftGuildMemberAlreadyHasrankMessage: MinecraftMessageEvent;
+  minecraftGuildMemberAlreadyMutedMessage: MinecraftMessageEvent;
+  minecraftGuildFullMessage: MinecraftMessageEvent;
 }
+export type MinecraftEventName = keyof MinecraftEventMap;
