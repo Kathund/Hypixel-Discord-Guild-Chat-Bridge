@@ -1,5 +1,6 @@
 import Application from '../../../Application.ts';
 import BaseManager from '../../../private/BaseManager.ts';
+import FriendMessageHandler from './FriendsMessageHandler.ts';
 import GetMinecraftData from 'minecraft-data';
 import GuildMessageHandler from './GuildMessageHandler.ts';
 import { parseChatComponent } from '../../../utils/minecraftUtils.ts';
@@ -9,8 +10,8 @@ import type MinecraftManager from '../../MinecraftManager.js';
 import type { ChatMessage } from 'prismarine-chat';
 import type { Client } from 'minecraft-protocol';
 import type {
-  GuildMemberRegexResult,
   InvalidUsageRegexResult,
+  MemberRegexResult,
   MinecraftEventMap,
   MinecraftEventName,
   MinecraftMessageEvent
@@ -18,6 +19,7 @@ import type {
 
 class MessageHandler extends BaseManager {
   private readonly minecraftData;
+  private readonly friend: FriendMessageHandler = new FriendMessageHandler();
   private readonly guild: GuildMessageHandler = new GuildMessageHandler();
   constructor(protected readonly minecraft: MinecraftManager) {
     super();
@@ -28,6 +30,7 @@ class MessageHandler extends BaseManager {
     if (this.state === 'running') return Promise.resolve();
     this.state = 'starting';
     this.stopEvents();
+    this.friend.start();
     this.guild.start();
     return Promise.resolve();
   }
@@ -36,6 +39,7 @@ class MessageHandler extends BaseManager {
     if (this.state === 'stopping' || this.state === 'idle') return Promise.resolve();
     this.state = 'stopping';
     this.guild.stop();
+    this.friend.stop();
     this.stopEvents();
     this.state = 'idle';
     return Promise.resolve();
@@ -128,7 +132,7 @@ class MessageHandler extends BaseManager {
     if (this.isRepeatMessage(fullMessage)) await publish('minecraftRepeatMessage', {});
   }
 
-  isPlayerNotFoundMessage(message: string): GuildMemberRegexResult | null {
+  isPlayerNotFoundMessage(message: string): MemberRegexResult | null {
     const match = /^Can't find a player by the name of '(?<username>[a-zA-Z0-9_]+)'/.exec(message);
 
     const groups = match?.groups;
@@ -136,7 +140,7 @@ class MessageHandler extends BaseManager {
       return null;
     }
 
-    const normalizedGroups: GuildMemberRegexResult['groups'] = { username: groups.username };
+    const normalizedGroups: MemberRegexResult['groups'] = { username: groups.username };
     return Object.assign(match, { groups: normalizedGroups });
   }
 

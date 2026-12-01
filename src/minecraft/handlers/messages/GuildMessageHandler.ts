@@ -6,13 +6,13 @@ import type {
   GuildMemberKickedRegexResult,
   GuildMemberLowestHighestRankRegexResult,
   GuildMemberMutedRegexResult,
-  GuildMemberOnlineStateRegexResult,
   GuildMemberRankChangeRegexResult,
-  GuildMemberRegexResult,
   GuildMemberUnmutedRegexResult,
-  GuildMemberWithRankRegexResult,
   GuildMessageRegexResult,
   GuildRenameRegexResult,
+  MemberOnlineStateChangeRegexResult,
+  MemberRegexResult,
+  MemberWithRankRegexResult,
   MinecraftEventMap,
   MinecraftEventName,
   MinecraftMessageEvent,
@@ -58,9 +58,9 @@ class GuildMessageHandler extends BaseManager {
       }
     }
 
-    const isGuildMemberOnlineStateMessage = this.isGuildMemberOnlineStateMessage(fullMessage);
-    if (isGuildMemberOnlineStateMessage) {
-      await publish('minecraftGuildMemberOnlineStateChangeMessage', isGuildMemberOnlineStateMessage.groups);
+    const isGuildMemberOnlineStateChangeMessage = this.isGuildMemberOnlineStateChangeMessage(fullMessage);
+    if (isGuildMemberOnlineStateChangeMessage) {
+      await publish('minecraftGuildMemberOnlineStateChangeMessage', isGuildMemberOnlineStateChangeMessage.groups);
     }
 
     const isGuildMemberLeftMessage = this.isGuildMemberLeftMessage(fullMessage);
@@ -212,26 +212,26 @@ class GuildMessageHandler extends BaseManager {
     return this.isGuildBasedMessage(message)?.groups.channel === 'Officer';
   }
 
-  isGuildMemberOnlineStateMessage(message: string): GuildMemberOnlineStateRegexResult | null {
-    const match = /^Guild > (?<username>\S+) (?<action>joined|left)/.exec(message);
+  isGuildMemberOnlineStateChangeMessage(message: string): MemberOnlineStateChangeRegexResult | null {
+    const match = /^Guild > (?<username>\S+) (?<action>joined|left)./.exec(message);
     const groups = match?.groups;
     const action = groups?.action;
-    if (!match || !groups || (action !== 'Joined' && action !== 'Left') || groups.username === undefined) {
+    if (!match || !groups || (action !== 'joined' && action !== 'left') || groups.username === undefined) {
       return null;
     }
 
-    const normalizedGroups: GuildMemberOnlineStateRegexResult['groups'] = { username: groups.username, action };
+    const normalizedGroups: MemberOnlineStateChangeRegexResult['groups'] = { username: groups.username, action };
     return Object.assign(match, { groups: normalizedGroups });
   }
 
-  isGuildMemberLeftMessage(message: string): GuildMemberWithRankRegexResult | null {
+  isGuildMemberLeftMessage(message: string): MemberWithRankRegexResult | null {
     const match = /^(?:\[(?<rank>.+)] )?(?<username>[a-zA-Z0-9_]+) left the guild!/.exec(message);
     const groups = match?.groups;
     if (!match || !groups || groups.username === undefined) {
       return null;
     }
 
-    const normalizedGroups: GuildMemberWithRankRegexResult['groups'] = {
+    const normalizedGroups: MemberWithRankRegexResult['groups'] = {
       rank: groups.rank || null,
       username: groups.username
     };
@@ -256,14 +256,14 @@ class GuildMessageHandler extends BaseManager {
     return Object.assign(match, { groups: normalizedGroups });
   }
 
-  isGuildMemberJoinedMessage(message: string): GuildMemberWithRankRegexResult | null {
+  isGuildMemberJoinedMessage(message: string): MemberWithRankRegexResult | null {
     const match = /^(?:\[(?<rank>.+)] )?(?<username>[a-zA-Z0-9_]+) joined the guild/.exec(message);
     const groups = match?.groups;
     if (!match || !groups || groups.username === undefined) {
       return null;
     }
 
-    const normalizedGroups: GuildMemberWithRankRegexResult['groups'] = {
+    const normalizedGroups: MemberWithRankRegexResult['groups'] = {
       rank: groups.rank || null,
       username: groups.username
     };
@@ -315,14 +315,14 @@ class GuildMessageHandler extends BaseManager {
     return Object.assign(match, { groups: normalizedGroups });
   }
 
-  isGuildChatUnmuteMessage(message: string): GuildMemberWithRankRegexResult | null {
+  isGuildChatUnmuteMessage(message: string): MemberWithRankRegexResult | null {
     const match = /^(?:\[(?<rank>.+)] )?(?<username>[a-zA-Z0-9_]+) has unmuted the guild chat!/.exec(message);
     const groups = match?.groups;
     if (!match || !groups || groups.username === undefined) {
       return null;
     }
 
-    const normalizedGroups: GuildMemberWithRankRegexResult['groups'] = {
+    const normalizedGroups: MemberWithRankRegexResult['groups'] = {
       rank: groups.rank || null,
       username: groups.username
     };
@@ -393,14 +393,14 @@ class GuildMessageHandler extends BaseManager {
     return Object.assign(match, { groups: normalizedGroups });
   }
 
-  isGuildMasterTransferRankTooLowMessage(message: string): GuildMemberRegexResult | null {
+  isGuildMasterTransferRankTooLowMessage(message: string): MemberRegexResult | null {
     const match = /^(?<username>[a-zA-Z0-9_]+) cannot be a Guild Master as they are not VIP+/.exec(message);
     const groups = match?.groups;
     if (!match || !groups || groups.username === undefined) {
       return null;
     }
 
-    const normalizedGroups: GuildMemberRegexResult['groups'] = { username: groups.username };
+    const normalizedGroups: MemberRegexResult['groups'] = { username: groups.username };
     return Object.assign(match, { groups: normalizedGroups });
   }
 
@@ -419,14 +419,14 @@ class GuildMessageHandler extends BaseManager {
     return Object.assign(match, { groups: normalizedGroups });
   }
 
-  isGuildDisbandMessage(message: string): GuildMemberWithRankRegexResult | null {
+  isGuildDisbandMessage(message: string): MemberWithRankRegexResult | null {
     const match = /^(?:\[(?<rank>.+)] )?(?<username>[a-zA-Z0-9_]+) disbanded the guild./.exec(message);
     const groups = match?.groups;
     if (!match || !groups || groups.username === undefined) {
       return null;
     }
 
-    const normalizedGroups: GuildMemberWithRankRegexResult['groups'] = {
+    const normalizedGroups: MemberWithRankRegexResult['groups'] = {
       rank: groups.rank || null,
       username: groups.username
     };
@@ -453,7 +453,7 @@ class GuildMessageHandler extends BaseManager {
     return Object.assign(match, { groups: normalizedGroups });
   }
 
-  isPlayerNotInGuildMessage(message: string): GuildMemberWithRankRegexResult | null {
+  isPlayerNotInGuildMessage(message: string): MemberWithRankRegexResult | null {
     const match = /^You invited (?:\[(?<rank>.+)] )?(?<username>[a-zA-Z0-9_]+) is not in your guild!/.exec(message);
 
     const groups = match?.groups;
@@ -461,7 +461,7 @@ class GuildMessageHandler extends BaseManager {
       return null;
     }
 
-    const normalizedGroups: GuildMemberWithRankRegexResult['groups'] = {
+    const normalizedGroups: MemberWithRankRegexResult['groups'] = {
       rank: groups.rank || null,
       username: groups.username
     };
@@ -480,7 +480,7 @@ class GuildMessageHandler extends BaseManager {
     return Object.assign(match, { groups: normalizedGroups });
   }
 
-  isGuildMemberJoinRequestMessage(message: string): GuildMemberWithRankRegexResult | null {
+  isGuildMemberJoinRequestMessage(message: string): MemberWithRankRegexResult | null {
     const match = /^(?:\[(?<rank>.+)] )?(?<username>[a-zA-Z0-9_]+) has requested to join the Guild!/.exec(message);
 
     const groups = match?.groups;
@@ -488,14 +488,14 @@ class GuildMessageHandler extends BaseManager {
       return null;
     }
 
-    const normalizedGroups: GuildMemberWithRankRegexResult['groups'] = {
+    const normalizedGroups: MemberWithRankRegexResult['groups'] = {
       rank: groups.rank || null,
       username: groups.username
     };
     return Object.assign(match, { groups: normalizedGroups });
   }
 
-  isGuildMemberInviteMessage(message: string): GuildMemberWithRankRegexResult | null {
+  isGuildMemberInviteMessage(message: string): MemberWithRankRegexResult | null {
     const match =
       /^You invited (?:\[(?<rank>.+)] )?(?<username>[a-zA-Z0-9_]+) to your guild. They have 5 minutes to accept./.exec(
         message
@@ -506,14 +506,14 @@ class GuildMessageHandler extends BaseManager {
       return null;
     }
 
-    const normalizedGroups: GuildMemberWithRankRegexResult['groups'] = {
+    const normalizedGroups: MemberWithRankRegexResult['groups'] = {
       rank: groups.rank || null,
       username: groups.username
     };
     return Object.assign(match, { groups: normalizedGroups });
   }
 
-  isOfflineGuildMemberInviteMessage(message: string): GuildMemberWithRankRegexResult | null {
+  isOfflineGuildMemberInviteMessage(message: string): MemberWithRankRegexResult | null {
     const match =
       /^You sent an offline invite to (?:\[(?<rank>.+)] )?(?<username>[a-zA-Z0-9_]+)! They will have 5 minutes to accept once they come online!/.exec(
         message
@@ -524,7 +524,7 @@ class GuildMessageHandler extends BaseManager {
       return null;
     }
 
-    const normalizedGroups: GuildMemberWithRankRegexResult['groups'] = {
+    const normalizedGroups: MemberWithRankRegexResult['groups'] = {
       rank: groups.rank || null,
       username: groups.username
     };

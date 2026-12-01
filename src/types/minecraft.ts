@@ -26,23 +26,23 @@ export interface SelectedProfileData {
   raw: RawRequestData<any>;
 }
 
-export type GuildMemberRegexResult = Omit<RegExpExecArray, 'groups'> & { groups: { username: string } };
+export type MemberRegexResult = Omit<RegExpExecArray, 'groups'> & { groups: { username: string } };
 
-export type GuildMemberWithRankRegexResult = GuildMemberRegexResult & { groups: { rank: string | null } };
+export type MemberWithRankRegexResult = MemberRegexResult & { groups: { rank: string | null } };
 
-export type GuildMessageRegexResult = GuildMemberWithRankRegexResult & {
+export type GuildMessageRegexResult = MemberWithRankRegexResult & {
   groups: { channel: 'Guild' | 'Officer'; guildRank: string | null; message: string };
 };
 
-export type GuildMemberOnlineStateRegexResult = GuildMemberRegexResult & { groups: { action: 'Joined' | 'Left' } };
+export type MemberOnlineStateChangeRegexResult = MemberRegexResult & { groups: { action: 'joined' | 'left' } };
 
-export type GuildMemberKickedRegexResult = GuildMemberWithRankRegexResult & { groups: { kickedBy: string } };
+export type GuildMemberKickedRegexResult = MemberWithRankRegexResult & { groups: { kickedBy: string } };
 
-export type GuildMemberRankChangeRegexResult = GuildMemberWithRankRegexResult & {
+export type GuildMemberRankChangeRegexResult = MemberWithRankRegexResult & {
   groups: { action: 'promoted' | 'demoted'; oldRank: string; newRank: string };
 };
 
-export type GuildChatMutedRegexResult = GuildMemberWithRankRegexResult & { groups: { duration: string } };
+export type GuildChatMutedRegexResult = MemberWithRankRegexResult & { groups: { duration: string } };
 
 export type GuildMemberMutedRegexResult = GuildChatMutedRegexResult & {
   groups: { mutedRank: string | null; mutedUsername: string };
@@ -52,13 +52,13 @@ export type GuildMemberUnmutedRegexResult = Omit<GuildMemberMutedRegexResult, 'g
   groups: Omit<GuildMemberMutedRegexResult['groups'], 'duration'>;
 };
 
-export type GuildMasterTransferRegexResult = GuildMemberWithRankRegexResult & {
+export type GuildMasterTransferRegexResult = MemberWithRankRegexResult & {
   groups: { newRank: string | null; newUsername: string };
 };
 
-export type GuildRenameRegexResult = GuildMemberWithRankRegexResult & { groups: { name: string } };
+export type GuildRenameRegexResult = MemberWithRankRegexResult & { groups: { name: string } };
 
-export type GuildMemberLowestHighestRankRegexResult = GuildMemberWithRankRegexResult & {
+export type GuildMemberLowestHighestRankRegexResult = MemberWithRankRegexResult & {
   groups: { action: 'lowest' | 'highest' };
 };
 
@@ -89,8 +89,8 @@ export interface MinecraftOfficerMessageEvent extends Omit<MinecraftGuildMessage
   channel: 'Officer';
 }
 
-export interface MinecraftGuildMemberOnlineStateChangeEvent extends MinecraftMessageEventWithUsername {
-  action: 'Joined' | 'Left';
+export interface MinecraftMemberOnlineStateChangeEvent extends MinecraftMessageEventWithUsername {
+  action: 'joined' | 'left';
 }
 
 export interface MinecraftGuildMemberKickedEvent extends MinecraftMessageEventWithRank {
@@ -135,6 +135,10 @@ export interface MinecraftSetRankFailMessageEvent extends MinecraftMessageEvent 
   rank: string;
 }
 
+export interface MinecraftFriendRemoveEvent extends MinecraftMessageEventWithRank {
+  self: boolean;
+}
+
 export interface MinecraftEventMap {
   minecraftMessage: MinecraftMessageEvent;
   minecraftNoPermissionMessage: MinecraftMessageEvent;
@@ -143,7 +147,7 @@ export interface MinecraftEventMap {
   minecraftInvalidUsageMessage: MinecraftInvalidUsageMessageEvent;
   minecraftGuildMessage: MinecraftGuildMessageEvent;
   minecraftOfficerMessage: MinecraftOfficerMessageEvent;
-  minecraftGuildMemberOnlineStateChangeMessage: MinecraftGuildMemberOnlineStateChangeEvent;
+  minecraftGuildMemberOnlineStateChangeMessage: MinecraftMemberOnlineStateChangeEvent;
   minecraftGuildMemberLeftMessage: MinecraftMessageEventWithRank;
   minecraftGuildMemberKickedMessage: MinecraftGuildMemberKickedEvent;
   minecraftGuildMemberJoinedMessage: MinecraftMessageEventWithRank;
@@ -168,5 +172,11 @@ export interface MinecraftEventMap {
   minecraftGuildMemberAlreadyHasrankMessage: MinecraftMessageEvent;
   minecraftGuildMemberAlreadyMutedMessage: MinecraftMessageEvent;
   minecraftGuildFullMessage: MinecraftMessageEvent;
+  minecraftIncommingFriendRequestMessage: MinecraftMessageEventWithRank;
+  minecraftFriendAcceptMessage: MinecraftMessageEventWithRank;
+  minecraftFriendRemoveMessage: MinecraftFriendRemoveEvent;
+  minecraftBestFriendAddedMessage: MinecraftMessageEventWithRank;
+  minecraftBestFriendRemovedMessage: MinecraftMessageEventWithRank;
+  minecraftFriendMemberOnlineStateChangeMessage: MinecraftMemberOnlineStateChangeEvent;
 }
 export type MinecraftEventName = keyof MinecraftEventMap;
