@@ -9,6 +9,7 @@ This document is generated from the Zod config schema in [`src/types/config.ts`]
 | `$schema`       | `string` | !IMPORTANT DO NOT TOUCH Config schema format path                                    |
 | `configVersion` | `number` | !IMPORTANT DO NOT TOUCH Config format version number                                 |
 | `API`           | `object` | Configuration options for API's used inside of the bot                               |
+| `bridge`        | `object` | Configuration options for the chat bridge                                            |
 | `discord`       | `object` | Configuration options for discord related stuff                                      |
 | `minecraft`     | `object` | Configuration options for minecraft related stuff                                    |
 | `logger`        | `object` | Configuration options for the logger                                                 |
@@ -33,6 +34,41 @@ This document is generated from the Zod config schema in [`src/types/config.ts`]
 | Key       | Type             | Description                                                                           |
 | --------- | ---------------- | ------------------------------------------------------------------------------------- |
 | `baseURL` | `string OR null` | The base URL for the Mowojang API. If null, the default Mowojang API URL will be used |
+
+## bridge
+
+| Key        | Type     | Description                                   |
+| ---------- | -------- | --------------------------------------------- |
+| `channels` | `object` | Configuration options for the bridge channels |
+
+### channels
+
+| Key       | Type     | Description |
+| --------- | -------- | ----------- |
+| `debug`   | `object` |             |
+| `guild`   | `object` |             |
+| `officer` | `object` |             |
+
+#### debug
+
+| Key       | Type             | Description                                                         |
+| --------- | ---------------- | ------------------------------------------------------------------- |
+| `channel` | `string OR null` | Discord channel id. If null, an auto-generated channel will be used |
+| `enabled` | `boolean`        |                                                                     |
+
+#### guild
+
+| Key       | Type             | Description                                                         |
+| --------- | ---------------- | ------------------------------------------------------------------- |
+| `channel` | `string OR null` | Discord channel id. If null, an auto-generated channel will be used |
+| `enabled` | `boolean`        |                                                                     |
+
+#### officer
+
+| Key       | Type             | Description                                                         |
+| --------- | ---------------- | ------------------------------------------------------------------- |
+| `channel` | `string OR null` | Discord channel id. If null, an auto-generated channel will be used |
+| `enabled` | `boolean`        |                                                                     |
 
 ## discord
 
@@ -79,10 +115,11 @@ This document is generated from the Zod config schema in [`src/types/config.ts`]
 
 ## logger
 
-| Key           | Type      | Description                                       |
-| ------------- | --------- | ------------------------------------------------- |
-| `saveToFiles` | `boolean` | Whether log output should be written to files     |
-| `location`    | `string`  | The location of where these files should be saved |
+| Key                      | Type      | Description                                         |
+| ------------------------ | --------- | --------------------------------------------------- |
+| `saveToFiles`            | `boolean` | Whether log output should be written to files       |
+| `location`               | `string`  | The location of where these files should be saved   |
+| `warnForDisabledChannel` | `boolean` | Whether the channel disabled warning should be sent |
 
 ## other
 
@@ -101,7 +138,7 @@ This document is generated from the Zod config schema in [`src/types/config.ts`]
 ---
 
 This document is [auto generated](/scripts/docs/Configuration.ts) and was last updated on
-`Fri, 27 Nov 2026 10:21:45 GMT` (`1795774905125`)
+`Tue, 01 Dec 2026 08:32:57 GMT` (`1796113977339`)
 
 To update this document please run `pnpm docgen` or contact a maintainer and ask them to update it.
 

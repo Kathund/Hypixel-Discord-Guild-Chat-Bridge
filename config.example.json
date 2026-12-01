@@ -10,6 +10,22 @@
       "baseURL": null
     }
   },
+  "bridge": {
+    "channels": {
+      "debug": {
+        "channel": null,
+        "enabled": true
+      },
+      "guild": {
+        "channel": null,
+        "enabled": true
+      },
+      "officer": {
+        "channel": null,
+        "enabled": true
+      }
+    }
+  },
   "discord": {
     "token": "DICORD_TOKEN",
     "serverId": "DISCORD_SERVER_ID",
@@ -40,7 +56,8 @@
   },
   "logger": {
     "saveToFiles": true,
-    "location": "./data/logs/{timestamp}"
+    "location": "./data/logs/{timestamp}",
+    "warnForDisabledChannel": true
   },
   "other": {
     "configBackups": {

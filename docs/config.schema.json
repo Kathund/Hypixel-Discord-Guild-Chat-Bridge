@@ -42,6 +42,58 @@
       "additionalProperties": false,
       "description": "Configuration options for API's used inside of the bot"
     },
+    "bridge": {
+      "type": "object",
+      "properties": {
+        "channels": {
+          "type": "object",
+          "properties": {
+            "debug": {
+              "type": "object",
+              "properties": {
+                "channel": {
+                  "description": "Discord channel id. If null, an auto-generated channel will be used",
+                  "type": ["string", "null"]
+                },
+                "enabled": { "type": "boolean" }
+              },
+              "required": ["channel", "enabled"],
+              "additionalProperties": false
+            },
+            "guild": {
+              "type": "object",
+              "properties": {
+                "channel": {
+                  "description": "Discord channel id. If null, an auto-generated channel will be used",
+                  "type": ["string", "null"]
+                },
+                "enabled": { "type": "boolean" }
+              },
+              "required": ["channel", "enabled"],
+              "additionalProperties": false
+            },
+            "officer": {
+              "type": "object",
+              "properties": {
+                "channel": {
+                  "description": "Discord channel id. If null, an auto-generated channel will be used",
+                  "type": ["string", "null"]
+                },
+                "enabled": { "type": "boolean" }
+              },
+              "required": ["channel", "enabled"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["debug", "guild", "officer"],
+          "additionalProperties": false,
+          "description": "Configuration options for the bridge channels"
+        }
+      },
+      "required": ["channels"],
+      "additionalProperties": false,
+      "description": "Configuration options for the chat bridge"
+    },
     "discord": {
       "type": "object",
       "properties": {
@@ -115,9 +167,13 @@
       "type": "object",
       "properties": {
         "saveToFiles": { "type": "boolean", "description": "Whether log output should be written to files" },
-        "location": { "type": "string", "description": "The location of where these files should be saved" }
+        "location": { "type": "string", "description": "The location of where these files should be saved" },
+        "warnForDisabledChannel": {
+          "type": "boolean",
+          "description": "Whether the channel disabled warning should be sent"
+        }
       },
-      "required": ["saveToFiles", "location"],
+      "required": ["saveToFiles", "location", "warnForDisabledChannel"],
       "additionalProperties": false,
       "description": "Configuration options for the logger"
     },
@@ -141,6 +197,6 @@
       "description": "Configuration options for misc/other stuff or things that don't have a good location"
     }
   },
-  "required": ["$schema", "configVersion", "API", "discord", "minecraft", "logger", "other"],
+  "required": ["$schema", "configVersion", "API", "bridge", "discord", "minecraft", "logger", "other"],
   "additionalProperties": false
 }
