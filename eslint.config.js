@@ -21,6 +21,14 @@ export default [
     plugins: { '@stylistic': stylistic, 'sort-imports': sortImports, 'HypixelDiscordGuildChatBridge': plugin },
     settings: { 'import/resolver': { typescript: true, node: true } },
     rules: {
+      'import/extensions': [
+        'warn',
+        'always',
+        {
+          ignorePackages: true,
+          pathGroupOverrides: [{ pattern: 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI', action: 'ignore' }]
+        }
+      ],
       'sort-imports/sort-imports': [
         'warn',
         { ignoreCase: false, ignoreMemberSort: false, memberSyntaxSortOrder: ['all', 'single', 'multiple', 'none'] }
@@ -30,9 +38,10 @@ export default [
         { code: 120, tabWidth: 2, ignoreComments: true, ignoreUrls: true, ignoreRegExpLiterals: true }
       ],
       '@stylistic/space-before-function-paren': ['error', { anonymous: 'never', named: 'never', catch: 'always' }],
+      'import/no-unresolved': ['error', { ignore: ['Hypixel-Discord-Guild-Chat-Bridge/PluginAPI'] }],
+      'HypixelDiscordGuildChatBridge/enforce-no-plugin-api-imports': 'error',
       '@stylistic/function-call-argument-newline': ['error', 'consistent'],
       '@stylistic/line-comment-position': ['warn', { position: 'above' }],
-      'import/extensions': ['warn', 'always', { ignorePackages: true }],
       '@typescript-eslint/no-unused-vars': ['error', { args: 'none' }],
       '@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
       'HypixelDiscordGuildChatBridge/enforce-embed-helper': 'warn',
@@ -88,8 +97,6 @@ export default [
       '@stylistic/comma-spacing': 'error',
       '@stylistic/curly-newline': 'error',
       'import/no-dynamic-require': 'warn',
-      '@stylistic/spaced-comment': 'warn',
-      '@stylistic/spaced-comment': 'warn',
       '@stylistic/semi-spacing': 'error',
       '@stylistic/arrow-parens': 'error',
       'import/no-absolute-path': 'error',
@@ -99,13 +106,11 @@ export default [
       '@stylistic/key-spacing': 'error',
       '@stylistic/comma-style': 'error',
       'no-useless-constructor': 'error',
-      'import/no-absolute-path': 'warn',
       '@stylistic/semi-style': 'error',
       '@stylistic/new-parens': 'error',
       'no-useless-assignment': 'error',
       'no-inner-declarations': 'error',
       'import/no-self-import': 'error',
-      'import/no-unresolved': 'error',
       'no-implicit-coercion': 'error',
       'import/no-deprecated': 'error',
       '@stylistic/eol-last': 'error',
@@ -127,7 +132,6 @@ export default [
       '@stylistic/semi': 'error',
       'no-self-compare': 'error',
       'no-new-wrappers': 'error',
-      '@stylistic/semi': 'error',
       'no-lone-blocks': 'error',
       'no-undef-init': 'error',
       'no-else-return': 'warn',
@@ -143,5 +147,13 @@ export default [
       'no-var': 'warn',
       'eqeqeq': 'warn'
     }
+  },
+  {
+    ignores: ['build/*'],
+    files: ['examples/plugins/**/*.ts', 'plugins/**/*.ts'],
+    languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: { ...globals.es2022, ...globals.node } },
+    plugins: { HypixelDiscordGuildChatBridge: plugin },
+    settings: { 'import/resolver': { typescript: true, node: true } },
+    rules: { 'HypixelDiscordGuildChatBridge/enforce-no-plugin-src-imports': 'error' }
   }
 ];

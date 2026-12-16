@@ -1,7 +1,8 @@
 import chalk from 'chalk';
+import { CommonDevs } from '../private/constants.ts';
 import { readdir, stat, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import type { DevData } from '../types/application.ts';
+import type { DevData, DevName } from '../types/application.ts';
 import type { HexColorString, RGBTuple } from 'discord.js';
 import type { ObjectEncodingOptions, PathLike } from 'node:fs';
 
@@ -78,4 +79,8 @@ export function convertDevDataToName({ discord, displayName }: DevData, includeM
     return `${discord !== undefined ? `${displayName} (@${discord.username} | <@${discord.id}>)` : displayName}`;
   }
   return `${discord !== undefined ? `${displayName} (@${discord.username})` : displayName}`;
+}
+
+export function getDevData(data: DevName | DevData): DevData {
+  return (typeof data === 'string' ? CommonDevs[data] : data) as DevData;
 }

@@ -5,6 +5,7 @@ declare global {
     discord: (message: string) => void;
     minecraft: (message: string) => void;
     scripts: (message: string) => void;
+    plugins: (message: string) => void;
     other: (message: string) => void;
   }
 }

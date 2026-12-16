@@ -13,13 +13,13 @@ import type ScriptManager from '../ScriptManager.ts';
 import type ScriptMetadata from './metadata/ScriptMetadata.ts';
 import type { StringValue } from 'ms';
 
-abstract class BaseScript extends BaseManager {
+abstract class BaseScript<Manager extends ScriptManager = ScriptManager> extends BaseManager {
   abstract readonly metadata: ScriptMetadata;
   private interval?: NodeJS.Timeout;
   private cronTask?: ScheduledTask;
   private running: boolean = false;
   private abortController?: AbortController;
-  constructor(protected readonly scripts: ScriptManager) {
+  constructor(protected readonly scripts: Manager) {
     super();
   }
 
@@ -55,6 +55,7 @@ abstract class BaseScript extends BaseManager {
   }
 
   override stop(): Promise<void> {
+    this.stopEvents();
     if (this.interval) clearInterval(this.interval);
     this.interval = undefined;
     this.cronTask?.stop();

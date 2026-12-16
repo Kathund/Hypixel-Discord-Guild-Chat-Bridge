@@ -1,5 +1,7 @@
-import HypixelDiscordGuildChatBridgeError from '../error.ts';
-import { readdirSafe } from '../../utils/miscUtils.ts';
+import ExtensionRegistrationError from '../private/extensions/ExtensionRegistrationError.ts';
+import HypixelDiscordGuildChatBridgeError from '../private/error.ts';
+import { readdirSafe } from './miscUtils.ts';
+import type BasePlugin from '../plugins/private/BasePlugin.ts';
 
 export type ExtensionConstructor<Extension, Context> = new (context: Context) => Extension;
 export type ExtensionModuleFilter = (relativePath: string) => boolean;
@@ -39,4 +41,33 @@ export async function loadExtensionModules<Extension, Context>(
   }
 
   return modules;
+}
+
+export function validateExtensionIsPlugin(extension: unknown, source: string): asserts extension is BasePlugin<any> {
+  try {
+    if (typeof extension !== 'object' || extension === null) throw new Error();
+    const metadata: unknown = Reflect.get(extension, 'metadata');
+    if (typeof metadata !== 'object' || metadata === null) throw new Error();
+    const name: unknown = Reflect.get(metadata, 'name');
+    const id: unknown = Reflect.get(metadata, 'id');
+    const toJSON: unknown = Reflect.get(metadata, 'toJSON');
+    if (
+      typeof name !== 'string' ||
+      name.trim().length === 0 ||
+      typeof id !== 'string' ||
+      id.trim().length === 0 ||
+      typeof toJSON !== 'function' ||
+      typeof Reflect.get(extension, 'registerExtensions') !== 'function' ||
+      typeof Reflect.get(extension, 'start') !== 'function' ||
+      typeof Reflect.get(extension, 'stop') !== 'function'
+    ) {
+      throw new Error();
+    }
+    Reflect.apply(toJSON, metadata, []);
+  } catch {
+    throw new ExtensionRegistrationError(
+      source,
+      'Default export must construct a valid plugin (metadata, registerExtensions, start, stop).'
+    );
+  }
 }

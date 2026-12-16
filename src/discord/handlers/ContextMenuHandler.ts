@@ -22,7 +22,7 @@ class ContextMenuHandler extends BaseInteractionHandler<
   }
 
   protected override loadElementsGenericRegister(
-    file: string,
+    _file: string,
     element: DiscordContextMenu<ContextMenuCommandInteraction<CacheType>>
   ): void {
     this.registerElement(`${element.metadata.toJSON().type}:${element.metadata.name}`, element);

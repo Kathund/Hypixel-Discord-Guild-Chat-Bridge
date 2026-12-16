@@ -6,9 +6,10 @@ import {
   type EmbedData,
   type RestOrArray
 } from 'discord.js';
-import { CommonDevs, EmbedStyles } from '../../private/constants.ts';
 import { ConfigDiscordEmbedsColors } from '../../types/config.ts';
+import { EmbedStyles } from '../../private/constants.ts';
 import { formatNumber } from '../../utils/stringUtils.ts';
+import { getDevData } from '../../utils/miscUtils.ts';
 import { readFileSync } from 'node:fs';
 import type { DevData, DevName } from '../../types/application.ts';
 import type { EmbedHelperField, EmbedStyleData, EmbedStyleName } from '../../types/discord.ts';
@@ -34,7 +35,7 @@ export default class EmbedHelper extends EmbedBuilder {
 
   setDevFooter(data: DevName | DevData | null, message: string = 'Consider checking out /about'): this {
     if (data === null) return this.setFooter(null);
-    const dev = (typeof data === 'string' ? CommonDevs[data] : data) as DevData;
+    const dev = getDevData(data);
     const { displayName, discord, avatarURL } = dev;
     const username = discord ? `@${discord.username}` : displayName;
     return this.setFooter({ text: `by ${username} | ${message}`, iconURL: avatarURL });

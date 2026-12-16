@@ -4,12 +4,13 @@ import DiscordCommandMetadata from '../private/interactions/commands/DiscordComm
 import {
   ActionRowBuilder,
   type BaseMessageOptions,
-  type ButtonBuilder,
+  ButtonBuilder,
+  ButtonStyle,
   type ChatInputCommandInteraction,
   MessageFlags,
   TextDisplayBuilder
 } from 'discord.js';
-import { PatchedContainerBuilder, ViewCreditsButton, ViewSourceCodeButton } from '../private/ComponentHelper.ts';
+import { PatchedContainerBuilder, ViewSourceCodeButton } from '../private/ComponentHelper.ts';
 import type { InteractionWithGuild } from '../../types/discord.ts';
 
 class InformationCommand extends DiscordCommand {
@@ -54,7 +55,13 @@ class InformationCommand extends DiscordCommand {
             ].join('\n')
           )
         ),
-      new ActionRowBuilder<ButtonBuilder>().addComponents(ViewCreditsButton(ownerId), ViewSourceCodeButton())
+      new ActionRowBuilder<ButtonBuilder>().addComponents(
+        new ButtonBuilder()
+          .setStyle(ButtonStyle.Secondary)
+          .setLabel('View Credits')
+          .setCustomId(`viewCredits:${ownerId}`),
+        ViewSourceCodeButton()
+      )
     ];
   }
 

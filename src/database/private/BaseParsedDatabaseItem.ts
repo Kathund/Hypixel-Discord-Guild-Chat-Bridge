@@ -1,9 +1,10 @@
 import EmbedHelper from '../../discord/private/EmbedHelper.ts';
 import HypixelDiscordGuildChatBridgeError from '../../private/error.ts';
-import { type BaseMessageOptions, type GuildMember, Role } from 'discord.js';
+import { ActionRowBuilder, type BaseMessageOptions, type ButtonBuilder, type GuildMember, Role } from 'discord.js';
+import { CreateRefreshDataButton, CreateViewJSONButton } from '../../discord/private/ComponentHelper.ts';
 import type DatabaseManager from '../DatabaseManager.ts';
 import type { AutocompleteOption } from '../../types/discord.ts';
-import type { BaseDatabaseItem } from '../../types/database.ts';
+import type { BaseDatabaseItem, DatabaseItemName } from '../../types/database.ts';
 
 abstract class BaseParsedDatabaseItem<DatabaseType> {
   readonly id: BaseDatabaseItem['id'];
@@ -53,6 +54,14 @@ abstract class BaseParsedDatabaseItem<DatabaseType> {
         { name: 'ID', value: this.id, format: 'Block' },
         { name: 'Last Updated', value: Math.floor(this.lastUpdated / 1000), format: 'Timestamp' }
       );
+  }
+
+  protected getGeneralButtons(type: DatabaseItemName): ButtonBuilder[] {
+    return [CreateRefreshDataButton(type, this.id), CreateViewJSONButton(type, this.id)];
+  }
+
+  protected getGeneralButtonsRow(type: DatabaseItemName): ActionRowBuilder<ButtonBuilder> {
+    return new ActionRowBuilder<ButtonBuilder>().setComponents(this.getGeneralButtons(type));
   }
 
   abstract toMessageData(): BaseMessageOptions | Promise<BaseMessageOptions>;

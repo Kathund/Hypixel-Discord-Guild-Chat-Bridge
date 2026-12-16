@@ -23,3 +23,14 @@ export type BaseDatabaseItem = zod.infer<typeof BaseDatabaseItem>;
 export const DatabaseBoolean = zod
   .union([zod.literal(0), zod.literal(1)])
   .meta({ description: "Boolean type isn't support by sql so we need to use 0 1 as a boolean" });
+
+export const DatabasePlugin = BaseDatabaseItem.extend({ enabled: DatabaseBoolean });
+export type DatabasePlugin = zod.infer<typeof DatabasePlugin>;
+
+export type DatabaseItem = DatabasePlugin;
+
+export const DatabaseItemNames = ['plugin'] as const;
+export type DatabaseItemName = (typeof DatabaseItemNames)[number];
+export function isDatabaseItemName(value: string): value is DatabaseItemName {
+  return (DatabaseItemNames as readonly string[]).includes(value);
+}

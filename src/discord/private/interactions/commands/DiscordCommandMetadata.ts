@@ -123,7 +123,7 @@ class DiscordCommandMetadata extends SlashCommandBuilder {
   }
 
   override toJSON(): RESTPostAPIChatInputApplicationCommandsJSONBody {
-    if (this.#shouldAddHiddenOption) {
+    if (this.#shouldAddHiddenOption && !this.options.some((option) => option.toJSON().name === 'hidden-response')) {
       this.addBooleanOption((option) =>
         option.setName('hidden-response').setDescription('Should the command response be hidden')
       );

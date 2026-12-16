@@ -1,0 +1,80 @@
+import HypixelDiscordGuildChatBridgeError from '../../private/error.ts';
+import { convertDevDataToName, getDevData } from '../../utils/miscUtils.ts';
+import { toCamelCase } from '../../utils/stringUtils.ts';
+import type { PluginMetadataJSON } from '../../types/plugins.ts';
+
+class PluginMetadata {
+  #name: PluginMetadataJSON['name'] | null = null;
+  #author: PluginMetadataJSON['author'] | null = null;
+  #description: PluginMetadataJSON['description'] = null;
+  #version: PluginMetadataJSON['version'] = null;
+  #link: PluginMetadataJSON['link'] = null;
+
+  setName(name: PluginMetadataJSON['name']): this {
+    this.#name = name;
+    return this;
+  }
+
+  get name(): PluginMetadataJSON['name'] {
+    if (this.#name === null) throw new HypixelDiscordGuildChatBridgeError('Missing Plugin Name');
+    return this.#name;
+  }
+
+  get id(): PluginMetadataJSON['id'] {
+    return toCamelCase(this.name);
+  }
+
+  setAuthor(author: PluginMetadataJSON['author']): this {
+    this.#author = author;
+    return this;
+  }
+
+  get author(): PluginMetadataJSON['author'] {
+    if (this.#author === null) throw new HypixelDiscordGuildChatBridgeError('Missing Plugin Author');
+    return this.#author;
+  }
+
+  get humanAuthorName(): string {
+    return convertDevDataToName(getDevData(this.author));
+  }
+
+  setDescription(description: PluginMetadataJSON['description']): this {
+    this.#description = description;
+    return this;
+  }
+
+  get description(): PluginMetadataJSON['description'] {
+    return this.#description;
+  }
+
+  setVersion(version: PluginMetadataJSON['version']): this {
+    this.#version = version;
+    return this;
+  }
+
+  get version(): PluginMetadataJSON['version'] {
+    return this.#version;
+  }
+
+  setlink(link: PluginMetadataJSON['link']): this {
+    this.#link = link;
+    return this;
+  }
+
+  get link(): PluginMetadataJSON['link'] {
+    return this.#link;
+  }
+
+  toJSON(): PluginMetadataJSON {
+    return {
+      name: this.name,
+      id: this.id,
+      author: this.author,
+      description: this.description,
+      version: this.version,
+      link: this.link
+    };
+  }
+}
+
+export default PluginMetadata;

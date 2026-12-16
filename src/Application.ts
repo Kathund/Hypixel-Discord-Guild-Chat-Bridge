@@ -1,10 +1,11 @@
 import CacheHandler from './private/CacheHandler.ts';
 import DatabaseManager from './database/DatabaseManager.ts';
 import DiscordManager from './discord/DiscordManager.ts';
-import EventBus from './private/events/EventBus.ts';
+import EventBus, { eventBus } from './private/events/EventBus.ts';
 import HypixelDiscordGuildChatBridgeError from './private/error.ts';
 import MinecraftManager from './minecraft/MinecraftManager.ts';
 import MowojangAPI from './private/MowojangAPI.ts';
+import PluginManager from './plugins/PluginManager.ts';
 import ScriptManager from './scripts/ScriptManager.ts';
 import axios, { AxiosHeaders, type AxiosRequestConfig, type AxiosResponse } from 'axios';
 import messages from './messages.json' with { type: 'json' };
@@ -25,12 +26,13 @@ class Application {
   static readonly package: typeof packageJson = packageJson;
   static readonly messages: typeof messages;
   static readonly runtimeInformation = Object.freeze({ commit: this.getGitCommit(), dirty: this.getGitDirty() });
-  static readonly eventBus: EventBus = new EventBus();
+  static readonly eventBus: EventBus = eventBus;
   private extensionsLoaded: boolean = false;
   private state: LifecycleState = 'idle';
   readonly database: DatabaseManager;
   readonly discord: DiscordManager;
   readonly minecraft: MinecraftManager;
+  readonly pluginManager: PluginManager;
   readonly scripts: ScriptManager;
   static readonly cache: CacheHandler = new CacheHandler();
   botGuild?: Guild;
@@ -39,6 +41,7 @@ class Application {
     this.database = new DatabaseManager(this);
     this.discord = new DiscordManager(this);
     this.minecraft = new MinecraftManager(this);
+    this.pluginManager = new PluginManager(this);
     this.scripts = new ScriptManager(this);
   }
 
@@ -47,6 +50,7 @@ class Application {
     if (this.state === 'stopping') throw new Error('Application is still stopping');
     this.state = 'starting';
     try {
+      await this.database.start();
       if (!this.extensionsLoaded) {
         await Promise.all([
           this.discord.buttonHandler.loadElements(),
@@ -54,13 +58,16 @@ class Application {
           this.discord.commandHandler.loadElements(),
           this.discord.modalHandler.loadElements(),
           this.discord.stringSelectMenuHandler.loadElements(),
-          this.discord.userSelectMenuHandler.loadElements()
+          this.discord.userSelectMenuHandler.loadElements(),
+          this.scripts.loadElements()
         ]);
+        await this.pluginManager.loadElements();
         this.extensionsLoaded = true;
       }
       await this.discord.start();
       await this.minecraft.start();
       await this.scripts.start();
+      await this.pluginManager.start();
       this.state = 'running';
     } catch (error: unknown) {
       try {
@@ -77,6 +84,7 @@ class Application {
     this.state = 'stopping';
     const errors: unknown[] = [];
     for (const stop of [
+      () => this.pluginManager.stop(),
       () => this.scripts.stop(),
       () => this.discord.stop(),
       () => this.minecraft.stop(),

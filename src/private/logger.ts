@@ -8,11 +8,12 @@ import { getErrorString } from '../utils/errorUtils.ts';
 import { getTimestamp, replaceVariables, titleCase } from '../utils/stringUtils.ts';
 import type { LogData } from '../types/misc.ts';
 
-const otherLog = { level: 'other', background: chalk.bgCyan.black, color: chalk.reset.cyan };
+const otherLog = { level: 'other', background: chalk.bgGray.black, color: chalk.reset.gray };
 const logs: LogData[] = [
   { level: 'discord', background: chalk.bgMagenta.black, color: chalk.reset.magenta },
   { level: 'minecraft', background: chalk.bgGreen.black, color: chalk.reset.green },
   { level: 'scripts', background: chalk.bgBlue.black, color: chalk.reset.blue },
+  { level: 'plugins', background: chalk.bgCyan.black, color: chalk.reset.cyan },
   otherLog,
   { level: 'warn', background: chalk.bgYellow.black, color: chalk.reset.yellow },
   { level: 'error', background: chalk.bgRedBright.black, color: chalk.reset.redBright },
@@ -84,6 +85,13 @@ console.minecraft = (message: string): void => {
 
 console.scripts = (message: string): void => {
   const log = logs.find((log) => log.level === 'scripts') || otherLog;
+  logSomething(message, log);
+  const logger = loggers[log.level];
+  if (logger) logger.log(log.level, message);
+};
+
+console.plugins = (message: string): void => {
+  const log = logs.find((log) => log.level === 'plugins') || otherLog;
   logSomething(message, log);
   const logger = loggers[log.level];
   if (logger) logger.log(log.level, message);

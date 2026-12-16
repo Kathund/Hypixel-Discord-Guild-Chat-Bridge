@@ -21,8 +21,7 @@ export const CommonDevs = {
     githubUsername: 'kathund',
     type: 'Maintainer',
     avatarURL: 'https://kathund.dev/kathund.png',
-    discord: { username: 'amber.rip', id: '1276524855445164098' },
-    note: ':purple_heart:'
+    discord: { username: 'amber.rip', id: '1276524855445164098' }
   }
 } satisfies Record<string, DevData>;
 

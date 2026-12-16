@@ -1,20 +1,22 @@
 import BasicInteractionMetadata from './BasicInteractionMetadata.ts';
 import HypixelDiscordGuildChatBridgeError from '../../../../private/error.ts';
+import type DiscordManager from '../../../DiscordManager.ts';
 import type { BaseInteraction } from 'discord.js';
 import type { CustomIdInteraction, DiscordManagerWithClient, InteractionWithGuild } from '../../../../types/discord.ts';
 
 abstract class BasicInteractionData<
   Interaction extends BaseInteraction,
+  Manager extends DiscordManager = DiscordManagerWithClient,
   Metadata extends object = BasicInteractionMetadata
 > {
   abstract readonly metadata: Metadata;
-  constructor(protected readonly discord: DiscordManagerWithClient) {}
+  constructor(protected readonly discord: Manager) {}
 
-  protected getRawId(interaction: CustomIdInteraction): string {
-    if (!(this.metadata instanceof BasicInteractionMetadata)) {
+  protected getRawId(input: CustomIdInteraction | string): string {
+    if (!BasicInteractionMetadata.is(this.metadata)) {
       throw new HypixelDiscordGuildChatBridgeError('Unsupported interaction data');
     }
-    const split = interaction.customId.split(':');
+    const split = (typeof input === 'string' ? input : input.customId).split(':');
     const id = split[0];
     if (!id) throw new HypixelDiscordGuildChatBridgeError('Could not get the args of this interaction');
     if (!this.metadata.ids.includes(id)) {
@@ -23,11 +25,11 @@ abstract class BasicInteractionData<
     return id;
   }
 
-  protected getArgs(interaction: CustomIdInteraction): string[] {
-    if (!(this.metadata instanceof BasicInteractionMetadata)) {
+  protected getArgs(input: CustomIdInteraction | string): string[] {
+    if (!BasicInteractionMetadata.is(this.metadata)) {
       throw new HypixelDiscordGuildChatBridgeError('Unsupported interaction data');
     }
-    const split = interaction.customId.split(':');
+    const split = (typeof input === 'string' ? input : input.customId).split(':');
     const id = split[0];
     if (!id) throw new HypixelDiscordGuildChatBridgeError('Could not get the args of this interaction');
     if (!this.metadata.ids.includes(id)) {

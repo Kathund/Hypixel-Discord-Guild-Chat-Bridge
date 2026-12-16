@@ -1,6 +1,6 @@
 import BaseManager from '../private/BaseManager.ts';
 import ExtensionRegistry from '../private/extensions/ExtensionRegistry.ts';
-import { loadExtensionModules } from '../private/extensions/moduleLoader.ts';
+import { loadExtensionModules } from '../utils/extensionUtils.ts';
 import type Application from '../Application.ts';
 import type BaseScript from './private/BaseScript.ts';
 
@@ -11,17 +11,21 @@ class ScriptManager extends BaseManager {
     super();
   }
 
-  override async start(): Promise<void> {
+  async loadElements(): Promise<void> {
     if (!this.loaded) {
       const modules = await loadExtensionModules<BaseScript, ScriptManager>(
         new URL('./scripts/', import.meta.url),
         this
       );
-      for (const { extension, source } of modules) this.#scripts.register(extension.metadata.id, extension, [], source);
+      for (const { extension, source } of modules) this.registerScript(extension, source);
       this.loaded = true;
     }
-    for (const script of this.#scripts.values()) await script.start();
     console.scripts(`Successfully loaded ${this.#scripts.size} script(s).`);
+  }
+
+  override async start(): Promise<void> {
+    for (const script of this.#scripts.values()) await script.start();
+    console.scripts(`Successfully started ${this.#scripts.size} script(s).`);
   }
 
   override async stop(): Promise<void> {
@@ -35,6 +39,27 @@ class ScriptManager extends BaseManager {
 
   getScript<Script = BaseScript>(id: string): Script | undefined {
     return this.#scripts.get(id) as Script | undefined;
+  }
+
+  registerScript(script: BaseScript, source: string = 'programmatic'): void {
+    this.#scripts.register(script.metadata.id, script, [], source);
+  }
+
+  async startScriptsFromSource(source: string): Promise<void> {
+    const scripts = this.#scripts
+      .entries()
+      .filter(([id]) => this.#scripts.sourceOf(id) === source)
+      .map(([, script]) => script);
+    for (const script of scripts) await script.start();
+  }
+
+  async unregisterScriptsFromSource(source: string): Promise<void> {
+    const scripts = this.#scripts
+      .entries()
+      .filter(([id]) => this.#scripts.sourceOf(id) === source)
+      .map(([, script]) => script);
+    await Promise.allSettled(scripts.map((script) => script.stop()));
+    this.#scripts.unregisterSource(source);
   }
 }
 

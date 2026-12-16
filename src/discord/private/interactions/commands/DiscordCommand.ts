@@ -1,10 +1,20 @@
 import BasicInteractionData from '../basic/BasicInteractionData.ts';
-import { type AutocompleteOption, InteractionResponse, type InteractionWithGuild } from '../../../../types/discord.ts';
+import {
+  type AutocompleteOption,
+  type DiscordManagerWithClient,
+  InteractionResponse,
+  type InteractionWithGuild
+} from '../../../../types/discord.ts';
 import { getReason } from '../../../../utils/stringUtils.ts';
 import type DiscordCommandMetadata from './DiscordCommandMetadata.ts';
+import type DiscordManager from '../../../DiscordManager.ts';
 import type { AutocompleteInteraction, ChatInputCommandInteraction } from 'discord.js';
 
-abstract class DiscordCommand extends BasicInteractionData<ChatInputCommandInteraction, DiscordCommandMetadata> {
+abstract class DiscordCommand<Manager extends DiscordManager = DiscordManagerWithClient> extends BasicInteractionData<
+  ChatInputCommandInteraction,
+  Manager,
+  DiscordCommandMetadata
+> {
   shouldEphemeral(interaction: ChatInputCommandInteraction): boolean {
     return (
       interaction.options.getBoolean('hidden-response') ?? this.metadata.response === InteractionResponse.Ephemeral
@@ -20,6 +30,11 @@ abstract class DiscordCommand extends BasicInteractionData<ChatInputCommandInter
     const focusedOption = interaction.options.getFocused(true);
 
     switch (focusedOption.name) {
+      case 'plugin-id':
+        return this.discord.application.pluginManager.plugins.map((plugin) => ({
+          name: plugin.metadata.name,
+          value: plugin.metadata.id
+        }));
       default:
         return [{ name: 'No Values Found', value: 'UNKNOWN' }];
     }

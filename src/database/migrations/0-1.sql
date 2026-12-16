@@ -1,0 +1,5 @@
+CREATE TABLE plugins (
+  id TEXT PRIMARY KEY,
+  lastUpdated INT NOT NULL DEFAULT 0,
+  enabled INT NOT NULL DEFAULT 0
+);

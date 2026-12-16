@@ -1,14 +1,24 @@
 import BasicInteractionData from './basic/BasicInteractionData.ts';
 import HypixelDiscordGuildChatBridgeError from '../../../private/error.ts';
+import type DiscordManager from '../../DiscordManager.ts';
+import type { DiscordManagerWithClient } from '../../../types/discord.ts';
 import type { ModalSubmitInteraction } from 'discord.js';
 
-abstract class DiscordModal extends BasicInteractionData<ModalSubmitInteraction> {
+abstract class DiscordModal<Manager extends DiscordManager = DiscordManagerWithClient> extends BasicInteractionData<
+  ModalSubmitInteraction,
+  Manager
+> {
   protected getTextInputValue(
     interaction: ModalSubmitInteraction,
     customId: string,
     required: false
   ): string | undefined;
   protected getTextInputValue(interaction: ModalSubmitInteraction, customId: string, required?: true): string;
+  protected getTextInputValue(
+    interaction: ModalSubmitInteraction,
+    customId: string,
+    required: boolean
+  ): string | undefined;
   protected getTextInputValue(
     interaction: ModalSubmitInteraction,
     customId: string,
@@ -25,6 +35,34 @@ abstract class DiscordModal extends BasicInteractionData<ModalSubmitInteraction>
       if (required) throw new HypixelDiscordGuildChatBridgeError(`Could not get the "${customId}" text input`);
       return undefined;
     }
+  }
+
+  protected getNumberTextInputValue(
+    interaction: ModalSubmitInteraction,
+    customId: string,
+    required: false
+  ): number | undefined;
+  protected getNumberTextInputValue(interaction: ModalSubmitInteraction, customId: string, required?: true): number;
+  protected getNumberTextInputValue(
+    interaction: ModalSubmitInteraction,
+    customId: string,
+    required: boolean
+  ): number | undefined;
+  protected getNumberTextInputValue(
+    interaction: ModalSubmitInteraction,
+    customId: string,
+    required: boolean = false
+  ): number | undefined {
+    const value = this.getTextInputValue(interaction, customId, required);
+    if (value === undefined) return undefined;
+    const number = Number(value);
+    if (Number.isFinite(number)) return number;
+    if (required) {
+      throw new HypixelDiscordGuildChatBridgeError(
+        `Could not get the "${customId}" text input. It was not a valid number`
+      );
+    }
+    return undefined;
   }
 
   protected getSelectedRoles(interaction: ModalSubmitInteraction, customId: string): string[] {

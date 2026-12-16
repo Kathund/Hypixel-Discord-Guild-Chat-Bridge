@@ -1,4 +1,4 @@
-import Application from '../Application.ts';
+import { eventBus } from './events/EventBus.ts';
 import type { EventListener, EventName } from '../types/events.ts';
 import type { LifecycleState } from '../types/misc.ts';
 
@@ -6,7 +6,7 @@ abstract class BaseManager {
   readonly #events: (() => void)[] = [];
 
   protected subscribe<Event extends EventName>(event: Event, listener: EventListener<Event>): () => void {
-    const sub = Application.eventBus.on(event, listener);
+    const sub = eventBus.on(event, listener);
     const unsubscribe = (): void => {
       sub();
       const index = this.#events.indexOf(unsubscribe);

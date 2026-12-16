@@ -45,7 +45,7 @@ export async function saveFile(path: string, data: string) {
   const prettierConfig = JSON.parse(prettierFile);
   const formatted = await format(data, { ...prettierConfig, filepath: path });
   await writeFile(path, formatted, 'utf-8');
-  console.other(`File Saved - ${path}`);
+  console.scripts(`File Saved - ${path}`);
 }
 
 export function getMarkdownFileId(path: string): string {

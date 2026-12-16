@@ -310,7 +310,7 @@ class DiscordManager extends BaseManager {
     const channel = await this.getChannel(type);
     if (channel === null) return;
     if (type === 'debug') {
-      await channel.send(event.coloredMessage);
+      await channel.send(event.coloredMessage || '_ _');
       return;
     }
     const channelMessage = event as MinecraftGuildMessageEvent | MinecraftOfficerMessageEvent;

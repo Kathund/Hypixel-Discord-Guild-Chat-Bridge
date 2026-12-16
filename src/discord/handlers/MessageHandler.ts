@@ -1,6 +1,6 @@
 import { type Message, MessageType } from 'discord.js';
-import type DiscordManager from '../DiscordManager.ts';
 import { getFullUserDisplayName } from '../../utils/discordUtils.ts';
+import type DiscordManager from '../DiscordManager.ts';
 
 class MessageHandler {
   constructor(private readonly discord: DiscordManager) {}

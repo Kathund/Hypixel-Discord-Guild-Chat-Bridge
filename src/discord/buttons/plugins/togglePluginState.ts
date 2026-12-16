@@ -1,0 +1,32 @@
+import BasicInteractionMetadata from '../../private/interactions/basic/BasicInteractionMetadata.ts';
+import DiscordButton from '../../private/interactions/DiscordButton.ts';
+import HypixelDiscordGuildChatBridgeError from '../../../private/error.ts';
+import { type ButtonInteraction, MessageFlags } from 'discord.js';
+import { InteractionResponse, type InteractionWithGuild } from '../../../types/discord.ts';
+import { SuccessEmbed } from '../../private/EmbedHelper.ts';
+
+class TogglePluginStateButton extends DiscordButton {
+  override readonly metadata = new BasicInteractionMetadata('togglePluginState')
+    .setResponse(InteractionResponse.Update)
+    .setFetchGuildMember(false);
+
+  override async execute(interaction: InteractionWithGuild<ButtonInteraction>) {
+    const [pluginId] = this.getArgs(interaction);
+    if (pluginId === undefined) throw new HypixelDiscordGuildChatBridgeError('Could not find this plugin?');
+    const plugin = this.discord.application.database.getPlugin(pluginId);
+    if (!plugin) throw new HypixelDiscordGuildChatBridgeError('Could not find this plugin?');
+    if (plugin.enabled) await this.discord.application.pluginManager.disablePlugin(plugin.id);
+    else await this.discord.application.pluginManager.enablePlugin(plugin.id);
+    await interaction.editReply(this.discord.application.database.getPlugin(pluginId).toMessageData());
+    await interaction.followUp({
+      embeds: [
+        new SuccessEmbed().setDescription(
+          `Successfully **${plugin.enabled ? 'Disabled' : 'Enabled'}** the ${plugin.plugin.metadata.name} plugin`
+        )
+      ],
+      flags: MessageFlags.Ephemeral
+    });
+  }
+}
+
+export default TogglePluginStateButton;

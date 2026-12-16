@@ -9,7 +9,7 @@ env:
 
 jobs:
   pnpm:
-    name: install dependencies (pnpm)
+    name: Install dependencies (pnpm)
     runs-on: ubuntu-latest
     steps:
       - name: Git checkout
@@ -24,7 +24,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
-      - name: Install node dependencies
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Generate Default Config
@@ -47,7 +47,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
-      - name: Install node dependencies
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Generate Default Config
@@ -73,7 +73,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
-      - name: Install node dependencies
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Generate Default Config
@@ -99,7 +99,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
-      - name: Install node dependencies
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Generate Default Config
@@ -133,7 +133,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
-      - name: Install node dependencies
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Generate Default Config
@@ -162,7 +162,7 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
-      - name: Install node dependencies
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Generate Default Config

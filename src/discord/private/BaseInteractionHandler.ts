@@ -1,7 +1,12 @@
 import BasicInteractionMetadata from './interactions/basic/BasicInteractionMetadata.ts';
 import ExtensionRegistry from '../../private/extensions/ExtensionRegistry.ts';
 import HypixelDiscordGuildChatBridgeError from '../../private/error.ts';
-import { InteractionFlag, InteractionPermission, type InteractionTypes } from '../../types/discord.ts';
+import {
+  type DiscordManagerWithClient,
+  InteractionFlag,
+  InteractionPermission,
+  type InteractionTypes
+} from '../../types/discord.ts';
 import {
   convertInteractionTypeToHuman,
   isAdminMember,
@@ -9,7 +14,7 @@ import {
   isInteractionInsideOfGuild,
   isStaffMember
 } from '../../utils/discordUtils.ts';
-import { loadExtensionModules } from '../../private/extensions/moduleLoader.ts';
+import { loadExtensionModules } from '../../utils/extensionUtils.ts';
 import { toError } from '../../utils/errorUtils.ts';
 import type BasicInteractionData from './interactions/basic/BasicInteractionData.ts';
 import type DiscordManager from '../DiscordManager.ts';
@@ -17,7 +22,7 @@ import type { BaseInteraction } from 'discord.js';
 
 abstract class BaseInteractionHandler<
   Interaction extends InteractionTypes,
-  ElementData extends BasicInteractionData<Interaction, any>
+  ElementData extends BasicInteractionData<Interaction, DiscordManagerWithClient, any>
 > {
   readonly #elements = new ExtensionRegistry<ElementData>();
   constructor(protected readonly discord: DiscordManager) {}
@@ -31,7 +36,7 @@ abstract class BaseInteractionHandler<
   abstract handleResponse(interaction: Interaction, element: ElementData): Promise<any>;
 
   // eslint-disable-next-line require-await
-  async beforeExectue(interaction: Interaction, element: ElementData): Promise<boolean> {
+  async beforeExectue(_interaction: Interaction, _element: ElementData): Promise<boolean> {
     return false;
   }
 
@@ -75,12 +80,19 @@ abstract class BaseInteractionHandler<
     this.#elements.register(id, extension, aliases, source);
   }
 
-  protected loadElementsGenericRegister(file: string, element: ElementData) {
-    if (!(element.metadata instanceof BasicInteractionMetadata)) {
-      console.warn(`Tried loading a generic element but it wasn\'t generic. ${file}`);
-      return;
+  loadElement(element: ElementData, source: string = 'programmatic'): void {
+    this.loadElementsGenericRegister(source, element, source);
+  }
+
+  unregisterSource(source: string): number {
+    return this.#elements.unregisterSource(source);
+  }
+
+  protected loadElementsGenericRegister(file: string, element: ElementData, source: string = 'programmatic') {
+    if (!BasicInteractionMetadata.is(element.metadata)) {
+      return console.warn(`Tried loading a generic element but it wasn\'t generic. ${file}`);
     }
-    element.metadata.ids.forEach((id) => this.registerElement(id, element));
+    element.metadata.ids.forEach((id) => this.registerElement(id, element, [], source));
   }
 
   protected async loadElementsGeneric(folder: string) {
@@ -119,7 +131,7 @@ abstract class BaseInteractionHandler<
     for (const [failed, message] of checks) if (failed) throw new HypixelDiscordGuildChatBridgeError(message);
   }
 
-  checkInteractionFlags(interaction: Interaction, flags: InteractionFlag[]) {
+  checkInteractionFlags(_interaction: Interaction, _flags: InteractionFlag[]) {
     const checks: Array<[boolean, string]> = [];
 
     for (const [failed, message] of checks) if (failed) throw new HypixelDiscordGuildChatBridgeError(message);

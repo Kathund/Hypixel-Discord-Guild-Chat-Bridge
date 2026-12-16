@@ -3,14 +3,15 @@ import DiscordCommandMetadata from '../private/interactions/commands/DiscordComm
 import {
   ActionRowBuilder,
   type BaseMessageOptions,
-  type ButtonBuilder,
+  ButtonBuilder,
+  ButtonStyle,
   type ChatInputCommandInteraction,
   MessageFlags,
   TextDisplayBuilder
 } from 'discord.js';
 import { CommonDevs, getParsedMiscCredits } from '../../private/constants.ts';
 import { DevTypes } from '../../types/application.ts';
-import { PatchedContainerBuilder, ViewInformationButton, ViewSourceCodeButton } from '../private/ComponentHelper.ts';
+import { PatchedContainerBuilder, ViewSourceCodeButton } from '../private/ComponentHelper.ts';
 import { convertDevDataToName } from '../../utils/miscUtils.ts';
 import type { InteractionWithGuild } from '../../types/discord.ts';
 
@@ -50,7 +51,13 @@ class CreditsCommand extends DiscordCommand {
           )
         ),
 
-      new ActionRowBuilder<ButtonBuilder>().addComponents(ViewInformationButton(ownerId), ViewSourceCodeButton())
+      new ActionRowBuilder<ButtonBuilder>().addComponents(
+        new ButtonBuilder()
+          .setStyle(ButtonStyle.Secondary)
+          .setLabel('View Information')
+          .setCustomId(`viewInformation:${ownerId}`),
+        ViewSourceCodeButton()
+      )
     ];
   }
 

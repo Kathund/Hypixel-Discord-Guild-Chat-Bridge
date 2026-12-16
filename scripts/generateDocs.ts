@@ -6,10 +6,10 @@ process.env.UNIX_TIMESTAMP ||= Date.now().toString();
 const scripts = await readdirSafe('./scripts/docs', { recursive: true, encoding: 'utf-8' }).then((files) =>
   files.filter((file) => file.endsWith('.ts'))
 );
-console.other(`Found ${scripts.length} script(s). Running them all`);
+console.scripts(`Found ${scripts.length} script(s). Running them all`);
 
 for (const file of scripts) {
-  console.other(`Running ${file}`);
+  console.scripts(`Running ${file}`);
   await import(`./docs/${file}`);
 }
 
