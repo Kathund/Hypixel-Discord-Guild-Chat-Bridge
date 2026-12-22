@@ -21,17 +21,17 @@ importers:
         specifier: 14.28.1
         version: 14.28.1
       hypixel-api-reborn:
-        specifier: 12.0.0-33
-        version: 12.0.0-33(debug@4.4.3)
+        specifier: 12.0.0-34
+        version: 12.0.0-34(debug@4.4.3)
       minecraft-data:
-        specifier: 3.120.0
-        version: 3.120.0
+        specifier: 3.119.0
+        version: 3.119.0
       minecraft-protocol:
         specifier: 1.68.0
         version: 1.68.0
       mowojang:
-        specifier: 1.0.2
-        version: 1.0.2(debug@4.4.3)
+        specifier: 1.2.0
+        version: 1.2.0(debug@4.4.3)
       ms:
         specifier: 2.1.3
         version: 2.1.3
@@ -712,9 +712,6 @@ packages:
     peerDependencies:
       axios: ^1.19.0
 
-  axios@1.21.1:
-    resolution: {integrity: sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ==}
-
   axios@1.22.0:
     resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
@@ -1180,8 +1177,8 @@ packages:
     resolution: {integrity: sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==}
     engines: {node: '>= 6'}
 
-  hypixel-api-reborn@12.0.0-33:
-    resolution: {integrity: sha512-mw6EZ36chfBdsJ638ZcpFJZ85V4TRSVO1HRlUkx7+FoG/3EewlFlmIRILDKeBB34h2QsBYl9ff/f6mIGkuD69A==}
+  hypixel-api-reborn@12.0.0-34:
+    resolution: {integrity: sha512-tVXTeBHkBmrvKH5Enk09M6ICblIz892vz+ZtVhv7SyLLz249W/Q1IB6ZB9w7kN27bN+MEuzDjaKKwpOaFpq34A==}
     engines: {node: '>=22.22.3'}
 
   ieee754@1.2.1:
@@ -1414,9 +1411,6 @@ packages:
   minecraft-data@3.119.0:
     resolution: {integrity: sha512-RElo0o2RooEzpeQO+QEHzTmHVTgOdbbomGQYBmWIaU1pupEmAItQb+LpJyL2EDXmpKicOU4swtBVzwIWae5l5g==}
 
-  minecraft-data@3.120.0:
-    resolution: {integrity: sha512-YIh9ph3LAbeo6LZrQPgVTI63ouN+Rh/qN7LD9GaOLMVILFX2TLUHCAZLIiPdpTV0WCRimOTTl1NvRRf2MlpyBQ==}
-
   minecraft-folder-path@1.2.0:
     resolution: {integrity: sha512-qaUSbKWoOsH9brn0JQuBhxNAzTDMwrOXorwuRxdJKKKDYvZhtml+6GVCUrY5HRiEsieBEjCUnhVpDuQiKsiFaw==}
 
@@ -1440,8 +1434,8 @@ packages:
   moo@0.5.3:
     resolution: {integrity: sha512-m2fmM2dDm7GZQsY7KK2cme8agi+AAljILjQnof7p1ZMDe6dQ4bdnSMx0cPppudoeNv5hEFQirN6u+O4fDE0IWA==}
 
-  mowojang@1.0.2:
-    resolution: {integrity: sha512-BCJ1IhWqVwLDUgAWDkFQ/4zY8qPPgOeIKkV5IL6BroFRySIRePTiQVLf3kg7Y0DHFoLNG8nPFb7nOZF4oQtvmQ==}
+  mowojang@1.2.0:
+    resolution: {integrity: sha512-VTAcPDJT6/Q6gDiUrQDCnLqe/MBt+2h2s3te+PxwBqWYNPUlTKU4uVHdHd9iBZNge1OdN8GyviNxJCi85Om4Wg==}
     engines: {node: '>=22.0.0'}
 
   ms@2.1.3:
@@ -1606,10 +1600,6 @@ packages:
   protodef@1.19.0:
     resolution: {integrity: sha512-94f3GR7pk4Qi5YVLaLvWBfTGUIzzO8hyo7vFVICQuu5f5nwKtgGDaeC1uXIu49s5to/49QQhEYeL0aigu1jEGA==}
     engines: {node: '>=14'}
-
-  proxy-from-env@2.1.0:
-    resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
-    engines: {node: '>=10'}
 
   punycode@2.3.1:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
@@ -2464,24 +2454,14 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
-  axios-cache-interceptor@1.13.0(axios@1.21.1(debug@4.4.3)):
+  axios-cache-interceptor@1.13.0(axios@1.22.0(debug@4.4.3)):
     dependencies:
-      axios: 1.21.1(debug@4.4.3)
+      axios: 1.22.0(debug@4.4.3)
       cache-parser: 1.2.6
       fast-defer: 1.1.9
       http-vary: 1.0.3
       object-code: 2.0.0
       try: 1.0.3
-
-  axios@1.21.1(debug@4.4.3):
-    dependencies:
-      follow-redirects: 1.16.3(debug@4.4.3)
-      form-data: 4.0.6
-      https-proxy-agent: 5.0.1
-      proxy-from-env: 2.1.0
-    transitivePeerDependencies:
-      - debug
-      - supports-color
 
   axios@1.22.0(debug@4.4.3):
     dependencies:
@@ -3078,9 +3058,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  hypixel-api-reborn@12.0.0-33(debug@4.4.3):
+  hypixel-api-reborn@12.0.0-34(debug@4.4.3):
     dependencies:
-      mowojang: 1.0.2(debug@4.4.3)
+      mowojang: 1.2.0(debug@4.4.3)
       node-cache: 5.1.2
       prismarine-nbt: 2.8.0
     transitivePeerDependencies:
@@ -3317,8 +3297,6 @@ snapshots:
 
   minecraft-data@3.119.0: {}
 
-  minecraft-data@3.120.0: {}
-
   minecraft-folder-path@1.2.0: {}
 
   minecraft-protocol@1.68.0:
@@ -3363,10 +3341,10 @@ snapshots:
 
   moo@0.5.3: {}
 
-  mowojang@1.0.2(debug@4.4.3):
+  mowojang@1.2.0(debug@4.4.3):
     dependencies:
-      axios: 1.21.1(debug@4.4.3)
-      axios-cache-interceptor: 1.13.0(axios@1.21.1(debug@4.4.3))
+      axios: 1.22.0(debug@4.4.3)
+      axios-cache-interceptor: 1.13.0(axios@1.22.0(debug@4.4.3))
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -3563,8 +3541,6 @@ snapshots:
       lodash.reduce: 4.6.0
       protodef-validator: 1.5.0
       readable-stream: 4.8.0
-
-  proxy-from-env@2.1.0: {}
 
   punycode@2.3.1: {}
 
