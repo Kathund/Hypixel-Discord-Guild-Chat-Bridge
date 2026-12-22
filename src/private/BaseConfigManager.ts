@@ -3,26 +3,16 @@ import ms from 'ms';
 import { ConfigChangeType, type JsonObject, type JsonValue, type MigrationMap } from '../types/config.ts';
 import { deleteExpiredFiles, displayBigMessage, getNestedValue } from '../utils/miscUtils.ts';
 import { dirname } from 'node:path';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { replaceVariables } from '../utils/stringUtils.ts';
 import type { ZodType } from 'zod';
 
 abstract class BaseConfigManager<TypedConfig extends JsonObject> {
-  protected abstract readonly configPath: string;
-  protected abstract readonly defaultConfigPath: string;
   protected abstract readonly versions: Record<number, MigrationMap>;
   protected abstract readonly schema: ZodType<TypedConfig>;
   private hasConfigChanged = false;
   private startTime: Date = new Date();
   constructor(private readonly shouldBackupConfig: boolean = true) {}
-
-  getConfigPath(): string {
-    return this.configPath;
-  }
-
-  getDefaultConfigPath(): string {
-    return this.defaultConfigPath;
-  }
 
   async init(): Promise<TypedConfig> {
     this.startTime = new Date();
@@ -34,19 +24,13 @@ abstract class BaseConfigManager<TypedConfig extends JsonObject> {
     return config;
   }
 
-  async getExampleConfigFile(): Promise<JsonObject> {
-    const file = await readFile(this.defaultConfigPath, 'utf-8');
-    return this.parseJsonObject(file, this.defaultConfigPath);
-  }
+  abstract getExampleConfigFile(): Promise<JsonObject>;
+  abstract getConfigFile(): Promise<JsonObject>;
+  protected abstract saveConfigFile(config: JsonObject): Promise<void>;
 
-  async getConfigFile(): Promise<JsonObject> {
-    const file = await readFile(this.configPath, 'utf-8');
-    return this.parseJsonObject(file, this.configPath);
-  }
-
-  private async saveConfigFile(config: JsonObject): Promise<void> {
+  private async handleSaveConfigFile(config: JsonObject): Promise<void> {
     if (!this.hasConfigChanged) return;
-    await writeFile(this.configPath, JSON.stringify(config, null, 2), 'utf-8');
+    await this.saveConfigFile(config);
     displayBigMessage('Config updated! Restarting');
     process.exit(1);
   }
@@ -125,7 +109,7 @@ abstract class BaseConfigManager<TypedConfig extends JsonObject> {
 
     const exampleConfig = await this.getExampleConfigFile();
     this.mergeMissingKeys(config, exampleConfig);
-    await this.saveConfigFile(config);
+    await this.handleSaveConfigFile(config);
   }
 
   private applyMigration(config: JsonObject, migration: MigrationMap): void {
@@ -244,7 +228,7 @@ abstract class BaseConfigManager<TypedConfig extends JsonObject> {
     return this.isObject(value) && Object.values(value).every((entry) => this.isJsonValue(entry));
   }
 
-  private parseJsonObject(input: string, source: string): JsonObject {
+  protected parseJsonObject(input: string, source: string): JsonObject {
     const parsed: unknown = JSON.parse(input);
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
       throw new HypixelDiscordGuildChatBridgeError(`${source} must contain a JSON object.`);
