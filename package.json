@@ -3,6 +3,7 @@
   "description": "A two-way chat bridge between Hypixel guild chat and a Discord channel",
   "version": "2.0.0",
   "author": "kathund",
+  "license": "AGPL 3.0",
   "module": "index.ts",
   "type": "module",
   "engines": {
