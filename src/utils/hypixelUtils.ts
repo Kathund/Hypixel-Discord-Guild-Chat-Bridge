@@ -1,5 +1,3 @@
-import HypixelDiscordGuildChatBridgeError from '../private/error.ts';
-import MowojangAPI from '../private/MowojangAPI.ts';
 import {
   Client,
   type Guild,
@@ -9,6 +7,7 @@ import {
   type RequestOptions,
   type SkyBlockProfileType
 } from 'hypixel-api-reborn';
+import { HypixelDiscordGuildChatBridgeError, MowojangAPI } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { readFileSync } from 'node:fs';
 import type { SelectedProfileData } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 

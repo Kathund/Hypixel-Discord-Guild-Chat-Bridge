@@ -1,12 +1,12 @@
 import BaseParsedDatabaseItem from './BaseParsedDatabaseItem.ts';
-import HypixelDiscordGuildChatBridgeError from '../../private/error.ts';
 import { ActionRowBuilder, type BaseMessageOptions, ButtonBuilder, ButtonStyle } from 'discord.js';
-import type BasePlugin from '../../plugins/private/BasePlugin.ts';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type DatabaseManager from '../DatabaseManager.ts';
-import type EmbedHelper from '../../discord/private/EmbedHelper.ts';
+import type { BasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Plugins';
 import type { DatabasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import type { EmbedHelper } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 
-class Plugin<PluginType extends BasePlugin<PluginType>> extends BaseParsedDatabaseItem<DatabasePlugin> {
+class FullDatabasePlugin<PluginType extends BasePlugin<PluginType>> extends BaseParsedDatabaseItem<DatabasePlugin> {
   readonly #enabled: DatabasePlugin['enabled'];
   constructor(data: DatabasePlugin, manager: DatabaseManager) {
     super(data, manager);
@@ -59,4 +59,4 @@ class Plugin<PluginType extends BasePlugin<PluginType>> extends BaseParsedDataba
   }
 }
 
-export default Plugin;
+export default FullDatabasePlugin;

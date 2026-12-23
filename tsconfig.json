@@ -1,7 +1,13 @@
 {
   "compilerOptions": {
     "paths": {
-      "Hypixel-Discord-Guild-Chat-Bridge/PluginAPI": ["./src/pluginAPI.ts"],
+      "Hypixel-Discord-Guild-Chat-Bridge/Core": ["./src/core/index.ts"],
+      "Hypixel-Discord-Guild-Chat-Bridge/Database": ["./src/database/index.ts"],
+      "Hypixel-Discord-Guild-Chat-Bridge/Discord": ["./src/discord/index.ts"],
+      "Hypixel-Discord-Guild-Chat-Bridge/Extensions": ["./src/extensions/index.ts"],
+      "Hypixel-Discord-Guild-Chat-Bridge/Minecraft": ["./src/minecraft/index.ts"],
+      "Hypixel-Discord-Guild-Chat-Bridge/Plugins": ["./src/plugins/index.ts"],
+      "Hypixel-Discord-Guild-Chat-Bridge/Scripts": ["./src/scripts/index.ts"],
       "Hypixel-Discord-Guild-Chat-Bridge/Types": ["./src/types/index.ts"],
       "Hypixel-Discord-Guild-Chat-Bridge/Utils": ["./src/utils/index.ts"]
     },

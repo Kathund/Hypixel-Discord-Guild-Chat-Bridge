@@ -1,5 +1,5 @@
 import { readdirSafe } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
-import { saveFile } from './utils.ts';
+import { saveFile } from '../utils.ts';
 
 async function generate(path: string) {
   await saveFile(
@@ -16,5 +16,3 @@ async function generate(path: string) {
 
 await generate('./src/utils');
 await generate('./src/types');
-
-process.exit(0);

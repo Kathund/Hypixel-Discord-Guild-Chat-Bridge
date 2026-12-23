@@ -7,6 +7,18 @@ import stylistic from '@stylistic/eslint-plugin';
 import { configs } from 'typescript-eslint';
 import { globalIgnores } from 'eslint/config';
 
+const inbuiltPackageNames = [
+  'Core',
+  'Database',
+  'Discord',
+  'Extensions',
+  'Minecraft',
+  'Plugins',
+  'Scripts',
+  'Types',
+  'Utils'
+];
+
 // eslint-disable-next-line import/no-anonymous-default-export
 export default [
   ...configs.recommended,
@@ -26,21 +38,10 @@ export default [
         'always',
         {
           ignorePackages: true,
-          pathGroupOverrides: [
-            { pattern: 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI', action: 'ignore' },
-            { pattern: 'Hypixel-Discord-Guild-Chat-Bridge/Types', action: 'ignore' },
-            { pattern: 'Hypixel-Discord-Guild-Chat-Bridge/Utils', action: 'ignore' }
-          ]
-        }
-      ],
-      'import/no-unresolved': [
-        'error',
-        {
-          ignore: [
-            'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI',
-            'Hypixel-Discord-Guild-Chat-Bridge/Types',
-            'Hypixel-Discord-Guild-Chat-Bridge/Utils'
-          ]
+          pathGroupOverrides: inbuiltPackageNames.map((name) => ({
+            pattern: `Hypixel-Discord-Guild-Chat-Bridge/${name}`,
+            action: 'ignore'
+          }))
         }
       ],
       'sort-imports/sort-imports': [
@@ -50,6 +51,10 @@ export default [
       '@stylistic/max-len': [
         'warn',
         { code: 120, tabWidth: 2, ignoreComments: true, ignoreUrls: true, ignoreRegExpLiterals: true }
+      ],
+      'import/no-unresolved': [
+        'error',
+        { ignore: inbuiltPackageNames.map((name) => `Hypixel-Discord-Guild-Chat-Bridge/${name}`) }
       ],
       '@stylistic/space-before-function-paren': ['error', { anonymous: 'never', named: 'never', catch: 'always' }],
       'HypixelDiscordGuildChatBridge/enforce-no-relative-package-imports': 'error',

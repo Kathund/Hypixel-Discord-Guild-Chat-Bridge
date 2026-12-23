@@ -1,12 +1,12 @@
 import BasicInteractionMetadata from './interactions/basic/BasicInteractionMetadata.ts';
-import ExtensionRegistry from '../../private/extensions/ExtensionRegistry.ts';
-import HypixelDiscordGuildChatBridgeError from '../../private/error.ts';
 import {
   type DiscordManagerWithClient,
   InteractionFlag,
   InteractionPermission,
   type InteractionTypes
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import { ExtensionRegistry } from 'Hypixel-Discord-Guild-Chat-Bridge/Extensions';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import {
   convertInteractionTypeToHuman,
   isAdminMember,

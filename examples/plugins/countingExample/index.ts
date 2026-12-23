@@ -2,7 +2,7 @@ import CounterCommand from './src/discord/commands/counter.ts';
 import ModifyScoreButton from './src/discord/buttons/modifyScore.ts';
 import SetScoreDataButton from './src/discord/buttons/setScoreData.ts';
 import SetScoreDataModal from './src/discord/modals/setScoreData.ts';
-import { BasePlugin, PluginMetadata } from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
+import { BasePlugin, PluginMetadata } from 'Hypixel-Discord-Guild-Chat-Bridge/Plugins';
 
 class CountingExamplePlugin extends BasePlugin<CountingExamplePlugin> {
   override readonly metadata = new PluginMetadata()

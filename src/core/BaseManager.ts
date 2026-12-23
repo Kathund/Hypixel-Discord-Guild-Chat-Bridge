@@ -1,4 +1,4 @@
-import { eventBus } from './events/EventBus.ts';
+import { eventBus } from './EventBus.ts';
 import type { EventListener, EventName, LifecycleState } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 abstract class BaseManager {

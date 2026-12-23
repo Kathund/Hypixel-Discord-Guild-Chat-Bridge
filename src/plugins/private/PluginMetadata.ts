@@ -1,4 +1,4 @@
-import HypixelDiscordGuildChatBridgeError from '../../private/error.ts';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { convertDevDataToName, getDevData, toCamelCase } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type { PluginMetadataJSON } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 

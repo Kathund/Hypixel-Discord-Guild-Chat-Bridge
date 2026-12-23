@@ -19,3 +19,12 @@ export interface LogData {
 export type TemplatePrimitive = string | number | boolean | null | undefined;
 
 export type LifecycleState = 'idle' | 'starting' | 'running' | 'stopping';
+
+export type AsyncListener<Arguments extends readonly unknown[]> = (...args: Arguments) => Promise<void>;
+
+export type ExtensionConstructor<Extension, Context> = new (context: Context) => Extension;
+export type ExtensionModuleFilter = (relativePath: string) => boolean;
+
+export interface ExtensionModule<Extension, Context> {
+  default: ExtensionConstructor<Extension, Context>;
+}

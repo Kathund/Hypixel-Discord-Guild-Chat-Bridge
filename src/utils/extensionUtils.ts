@@ -1,7 +1,8 @@
-import ExtensionRegistrationError from '../private/extensions/ExtensionRegistrationError.ts';
-import HypixelDiscordGuildChatBridgeError from '../private/error.ts';
+import { ExtensionRegistrationError } from 'Hypixel-Discord-Guild-Chat-Bridge/Extensions';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { readdir } from 'node:fs/promises';
-import type BasePlugin from '../plugins/private/BasePlugin.ts';
+import type { BasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Plugins';
+import type { ExtensionModule, ExtensionModuleFilter } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type { ObjectEncodingOptions, PathLike } from 'node:fs';
 
 export async function readdirSafe(
@@ -17,13 +18,6 @@ export async function readdirSafe(
     if (error.code === 'ENOENT') return [];
     throw error;
   }
-}
-
-export type ExtensionConstructor<Extension, Context> = new (context: Context) => Extension;
-export type ExtensionModuleFilter = (relativePath: string) => boolean;
-
-export interface ExtensionModule<Extension, Context> {
-  default: ExtensionConstructor<Extension, Context>;
 }
 
 export function isExtensionModule<Extension, Context>(value: unknown): value is ExtensionModule<Extension, Context> {

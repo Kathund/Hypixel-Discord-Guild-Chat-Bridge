@@ -1,4 +1,4 @@
-import { BasePlugin, PluginMetadata } from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
+import { BasePlugin, PluginMetadata } from 'Hypixel-Discord-Guild-Chat-Bridge/Plugins';
 
 class MinimalExamplePlugin extends BasePlugin<MinimalExamplePlugin> {
   override readonly metadata = new PluginMetadata()

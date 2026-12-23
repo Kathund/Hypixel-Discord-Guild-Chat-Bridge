@@ -1,5 +1,5 @@
 import BasicInteractionData from './basic/BasicInteractionData.ts';
-import HypixelDiscordGuildChatBridgeError from '../../../private/error.ts';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type DiscordManager from '../../DiscordManager.ts';
 import type { DiscordManagerWithClient } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type { ModalSubmitInteraction } from 'discord.js';

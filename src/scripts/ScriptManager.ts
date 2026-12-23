@@ -1,5 +1,5 @@
-import BaseManager from '../private/BaseManager.ts';
-import ExtensionRegistry from '../private/extensions/ExtensionRegistry.ts';
+import { BaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
+import { ExtensionRegistry } from 'Hypixel-Discord-Guild-Chat-Bridge/Extensions';
 import { loadExtensionModules } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type Application from '../Application.ts';
 import type BaseScript from './private/BaseScript.ts';

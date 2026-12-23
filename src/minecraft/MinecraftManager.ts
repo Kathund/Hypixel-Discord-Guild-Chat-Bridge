@@ -1,9 +1,9 @@
-import BaseManager from '../private/BaseManager.ts';
 import MessageHandler from './handlers/messages/MessageHandler.ts';
 import MinecraftData from 'minecraft-data';
 import PrismarineChat from 'prismarine-chat';
 import PrismarineRegistry, { type RegistryPc } from 'prismarine-registry';
 import StateHandler from './handlers/StateHandler.ts';
+import { BaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { type Client, createClient } from 'minecraft-protocol';
 import { type MinecraftManagerWithBot, ResourcePackResult } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { runDetached, toError } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';

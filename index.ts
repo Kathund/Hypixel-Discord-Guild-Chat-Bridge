@@ -1,6 +1,6 @@
 import ConfigManager from './src/ConfigManager.ts';
 import { mkdir } from 'node:fs/promises';
-import './src/private/logger.ts';
+import './src/core/logger.ts';
 
 await mkdir('./data/', { recursive: true });
 

@@ -1,5 +1,5 @@
-import BaseManager from '../private/BaseManager.ts';
 import Database from 'better-sqlite3';
+import { BaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { readFile } from 'node:fs/promises';
 import { readdirSafe } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type {

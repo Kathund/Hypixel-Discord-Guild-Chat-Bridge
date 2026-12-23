@@ -1,4 +1,3 @@
-import type DiscordManager from '../discord/DiscordManager.ts';
 import type {
   APIEmbedField,
   AutocompleteInteraction,
@@ -23,7 +22,8 @@ import type {
   UserSelectMenuInteraction
 } from 'discord.js';
 import type { ConfigDiscordEmbedsColors, DevData, DevName } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import type { EmbedStyles } from '../private/constants.ts';
+import type { DiscordManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import type { EmbedStyles } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 
 declare module 'discord.js' {
   export interface Client {

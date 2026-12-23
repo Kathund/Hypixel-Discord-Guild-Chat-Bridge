@@ -2,7 +2,7 @@ import {
   BasicInteractionMetadata,
   DiscordButton,
   PatchedTextInputBuilder
-} from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import {
   type ButtonInteraction,
   ComponentType,

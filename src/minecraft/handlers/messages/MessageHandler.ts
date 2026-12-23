@@ -1,8 +1,8 @@
 import Application from '../../../Application.ts';
-import BaseManager from '../../../private/BaseManager.ts';
 import FriendMessageHandler from './FriendsMessageHandler.ts';
 import GetMinecraftData from 'minecraft-data';
 import GuildMessageHandler from './GuildMessageHandler.ts';
+import { BaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { parseChatComponent, safeListener, toError } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type MinecraftManager from '../../MinecraftManager.js';
 import type { ChatMessage } from 'prismarine-chat';

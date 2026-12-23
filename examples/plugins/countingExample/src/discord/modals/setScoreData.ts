@@ -1,5 +1,5 @@
 import { ActionRowBuilder, ButtonBuilder, type ModalMessageModalSubmitInteraction } from 'discord.js';
-import { BasicInteractionMetadata, DiscordModal } from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
+import { BasicInteractionMetadata, DiscordModal } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import {
   type DiscordManagerWithClient,
   InteractionResponse,

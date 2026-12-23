@@ -1,5 +1,5 @@
 import { ActionRowBuilder, type ButtonBuilder, type ChatInputCommandInteraction } from 'discord.js';
-import { DiscordCommand, DiscordCommandMetadata } from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
+import { DiscordCommand, DiscordCommandMetadata } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import { getScoreButtons } from '../../utils/scoreUtils.ts';
 import type CountingExamplePlugin from '../../../index.ts';
 import type {

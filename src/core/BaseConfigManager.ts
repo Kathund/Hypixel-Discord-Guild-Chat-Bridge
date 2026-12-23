@@ -1,4 +1,4 @@
-import HypixelDiscordGuildChatBridgeError from './error.ts';
+import HypixelDiscordGuildChatBridgeError from './HypixelDiscordGuildChatBridgeError.ts';
 import ms from 'ms';
 import {
   ConfigChangeType,

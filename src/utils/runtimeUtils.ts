@@ -1,3 +1,5 @@
+import type { AsyncListener } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+
 export function runDetached(
   task: Promise<unknown>,
   reportError: (error: unknown) => Promise<void> | void = console.error
@@ -6,8 +8,6 @@ export function runDetached(
     void Promise.resolve(reportError(error)).catch(console.error);
   });
 }
-
-export type AsyncListener<Arguments extends readonly unknown[]> = (...args: Arguments) => Promise<void>;
 
 export function safeListener<Arguments extends readonly unknown[]>(
   listener: AsyncListener<Arguments>,

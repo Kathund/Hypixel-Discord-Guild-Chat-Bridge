@@ -1,5 +1,5 @@
 import chalk from 'chalk';
-import { CommonDevs } from '../private/constants.ts';
+import { CommonDevs } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { readdir, stat, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { DevData, DevName } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';

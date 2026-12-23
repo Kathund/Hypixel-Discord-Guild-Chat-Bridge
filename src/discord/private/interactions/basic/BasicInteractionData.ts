@@ -1,5 +1,5 @@
 import BasicInteractionMetadata from './BasicInteractionMetadata.ts';
-import HypixelDiscordGuildChatBridgeError from '../../../../private/error.ts';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type DiscordManager from '../../../DiscordManager.ts';
 import type { BaseInteraction } from 'discord.js';
 import type {

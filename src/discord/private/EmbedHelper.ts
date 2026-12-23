@@ -7,7 +7,7 @@ import {
   type RestOrArray
 } from 'discord.js';
 import { ConfigDiscordEmbedsColors } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import { EmbedStyles } from '../../private/constants.ts';
+import { EmbedStyles } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { formatNumber, getDevData } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { readFileSync } from 'node:fs';
 import type {

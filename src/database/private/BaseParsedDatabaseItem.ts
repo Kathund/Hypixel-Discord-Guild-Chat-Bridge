@@ -1,7 +1,6 @@
-import EmbedHelper from '../../discord/private/EmbedHelper.ts';
-import HypixelDiscordGuildChatBridgeError from '../../private/error.ts';
 import { ActionRowBuilder, type BaseMessageOptions, type ButtonBuilder, type GuildMember, Role } from 'discord.js';
-import { CreateRefreshDataButton, CreateViewJSONButton } from '../../discord/private/ComponentHelper.ts';
+import { CreateRefreshDataButton, CreateViewJSONButton, EmbedHelper } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type DatabaseManager from '../DatabaseManager.ts';
 import type { AutocompleteOption, BaseDatabaseItem, DatabaseItemName } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 

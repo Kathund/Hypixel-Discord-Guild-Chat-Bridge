@@ -1,5 +1,5 @@
 import Application from '../../../Application.ts';
-import BaseManager from '../../../private/BaseManager.ts';
+import { BaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type {
   MemberOnlineStateChangeRegexResult,
   MemberWithRankRegexResult,

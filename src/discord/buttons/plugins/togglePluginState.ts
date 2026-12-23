@@ -1,7 +1,7 @@
 import BasicInteractionMetadata from '../../private/interactions/basic/BasicInteractionMetadata.ts';
 import DiscordButton from '../../private/interactions/DiscordButton.ts';
-import HypixelDiscordGuildChatBridgeError from '../../../private/error.ts';
 import { type ButtonInteraction, MessageFlags } from 'discord.js';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { SuccessEmbed } from '../../private/EmbedHelper.ts';
 

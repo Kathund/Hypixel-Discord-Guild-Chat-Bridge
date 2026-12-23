@@ -1,15 +1,12 @@
 import { ActionRowBuilder, ButtonBuilder, type ButtonInteraction } from 'discord.js';
-import {
-  BasicInteractionMetadata,
-  DiscordButton,
-  HypixelDiscordGuildChatBridgeError
-} from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
+import { BasicInteractionMetadata, DiscordButton } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import {
   type DiscordManagerWithClient,
   InteractionResponse,
   type InteractionWithGuild,
   type WithPlugin
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { getScoreButtons } from '../../utils/scoreUtils.ts';
 import type CountingExamplePlugin from '../../../index.ts';
 import type SetScoreDataButton from './setScoreData.ts';

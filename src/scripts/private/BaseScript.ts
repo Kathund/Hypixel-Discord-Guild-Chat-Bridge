@@ -1,6 +1,6 @@
-import BaseManager from '../../private/BaseManager.ts';
 import ms from 'ms';
 import prettyMilliseconds from 'pretty-ms';
+import { BaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { type ScheduledTask, schedule } from 'node-cron';
 import {
   isCronScriptMetadataSchedule,

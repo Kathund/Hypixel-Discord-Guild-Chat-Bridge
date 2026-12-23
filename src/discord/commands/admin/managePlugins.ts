@@ -1,7 +1,7 @@
 import DiscordCommand from '../../private/interactions/commands/DiscordCommand.ts';
 import DiscordCommandMetadata from '../../private/interactions/commands/DiscordCommandMetadata.ts';
-import HypixelDiscordGuildChatBridgeError from '../../../private/error.ts';
 import { type ChatInputCommandInteraction, PermissionFlagsBits } from 'discord.js';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class ManagePluginsCommand extends DiscordCommand {

@@ -1,8 +1,10 @@
-import HypixelDiscordGuildChatBridgeError from '../private/error.ts';
+import {
+  type BasicInteractionMetadata,
+  type DiscordCommandMetadata,
+  ErrorEmbed
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import { DiscordjsError } from 'discord.js';
-import { ErrorEmbed } from '../discord/private/EmbedHelper.ts';
-import type BasicInteractionMetadata from '../discord/private/interactions/basic/BasicInteractionMetadata.ts';
-import type DiscordCommandMetadata from '../discord/private/interactions/commands/DiscordCommandMetadata.ts';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type { EmbedHelperField, ValidErrors } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 export function getErrorString(error: Error): string {

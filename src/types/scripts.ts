@@ -1,6 +1,8 @@
-import type CronScriptMetadataSchedule from '../scripts/private/metadata/schedule/CronScriptMetadataSchedule.ts';
-import type EmptyScriptMetadataSchedule from '../scripts/private/metadata/schedule/EmptyScriptMetadataSchedule.ts';
-import type IntervalScriptMetadataSchedule from '../scripts/private/metadata/schedule/IntervalScriptMetadataSchedule.ts';
+import type {
+  CronScriptMetadataSchedule,
+  EmptyScriptMetadataSchedule,
+  IntervalScriptMetadataSchedule
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Scripts';
 
 export enum ScriptScheduleType {
   Interval,

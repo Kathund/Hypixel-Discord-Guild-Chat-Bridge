@@ -1,6 +1,6 @@
-import type MinecraftManager from '../minecraft/MinecraftManager.ts';
 import type RawRequestData from 'hypixel-api-reborn/dist/Private/RawRequestData.js';
 import type { Client } from 'minecraft-protocol';
+import type { MinecraftManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Minecraft';
 import type {
   SkyBlockProfile,
   SkyBlockProfileName,

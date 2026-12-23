@@ -1,6 +1,6 @@
 import BaseInteractionHandler from '../private/BaseInteractionHandler.ts';
-import HypixelDiscordGuildChatBridgeError from '../../private/error.ts';
 import { type AutocompleteInteraction, type ChatInputCommandInteraction, MessageFlags, REST, Routes } from 'discord.js';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { isInteractionInsideOfGuild, toCamelCase, toError, upperFirst } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type DiscordCommand from '../private/interactions/commands/DiscordCommand.ts';

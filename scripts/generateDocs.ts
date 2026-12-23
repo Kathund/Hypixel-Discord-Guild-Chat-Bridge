@@ -1,6 +1,6 @@
 import { initMarkdownFile, saveMarkdownFile } from './utils.ts';
 import { readdirSafe } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
-import '../src/private/logger.ts';
+import '../src/core/logger.ts';
 
 process.env.UNIX_TIMESTAMP ||= Date.now().toString();
 const scripts = await readdirSafe('./scripts/docs', { recursive: true, encoding: 'utf-8' }).then((files) =>

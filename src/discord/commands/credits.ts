@@ -9,7 +9,7 @@ import {
   MessageFlags,
   TextDisplayBuilder
 } from 'discord.js';
-import { CommonDevs, getParsedMiscCredits } from '../../private/constants.ts';
+import { CommonDevs, getParsedMiscCredits } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { DevTypes } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { PatchedContainerBuilder, ViewSourceCodeButton } from '../private/ComponentHelper.ts';
 import { convertDevDataToName } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';

@@ -1,13 +1,14 @@
-import BaseManager from '../../private/BaseManager.ts';
+import { BaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type Application from '../../Application.ts';
-import type BaseScript from '../../scripts/private/BaseScript.ts';
-import type DiscordButton from '../../discord/private/interactions/DiscordButton.ts';
-import type DiscordCommand from '../../discord/private/interactions/commands/DiscordCommand.ts';
-import type DiscordModal from '../../discord/private/interactions/DiscordModal.ts';
-import type DiscordStringSelectMenu from '../../discord/private/interactions/DiscordStringSelectMenu.ts';
-import type DiscordUserSelectMenu from '../../discord/private/interactions/DiscordUserSelectMenu.ts';
 import type PluginMetadata from './PluginMetadata.ts';
-import type ScriptManager from '../../scripts/ScriptManager.ts';
+import type { BaseScript, ScriptManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Scripts';
+import type {
+  DiscordButton,
+  DiscordCommand,
+  DiscordModal,
+  DiscordStringSelectMenu,
+  DiscordUserSelectMenu
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import type { DiscordManagerWithClient, WithPlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 abstract class BasePlugin<Plugin extends BasePlugin<Plugin>> extends BaseManager {

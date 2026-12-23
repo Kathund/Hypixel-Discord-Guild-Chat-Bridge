@@ -1,6 +1,6 @@
 import ConfigManager from '../src/ConfigManager.ts';
 import zod from 'zod';
-import { CommonDevs } from '../src/private/constants.ts';
+import { CommonDevs } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { format } from 'prettier';
 import { getNestedValue, replaceVariables } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
@@ -14,7 +14,7 @@ import type {
 } from './types.ts';
 import type { MaintainerDevData, TemplatePrimitive } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
-import '../src/private/logger.ts';
+import '../src/core/logger.ts';
 
 export function addLines(
   content: string,
@@ -181,3 +181,6 @@ export async function getMetadata(
   metadata.skip = meta.skip ?? false;
   return metadata;
 }
+
+export const GENERATED_SUFFIX = ' // GENERATED_LINE';
+export const extensionFileNameRegex = /(?:^|\/)(?<name>[\w-]+)\.ts$/;

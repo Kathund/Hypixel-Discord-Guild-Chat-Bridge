@@ -1,16 +1,18 @@
-import CacheHandler from './private/CacheHandler.ts';
-import DatabaseManager from './database/DatabaseManager.ts';
-import DiscordManager from './discord/DiscordManager.ts';
-import EventBus, { eventBus } from './private/events/EventBus.ts';
-import HypixelDiscordGuildChatBridgeError from './private/error.ts';
-import MinecraftManager from './minecraft/MinecraftManager.ts';
-import MowojangAPI from './private/MowojangAPI.ts';
-import PluginManager from './plugins/PluginManager.ts';
-import ScriptManager from './scripts/ScriptManager.ts';
+import EventBus, { eventBus } from './core/EventBus.ts';
 import axios, { AxiosHeaders, type AxiosRequestConfig, type AxiosResponse } from 'axios';
 import messages from './messages.json' with { type: 'json' };
 import packageJson from '../package.json' with { type: 'json' };
-import { CommonDevs } from './private/constants.ts';
+import {
+  CacheHandler,
+  CommonDevs,
+  HypixelDiscordGuildChatBridgeError,
+  MowojangAPI
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
+import { DatabaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Database';
+import { DiscordManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import { MinecraftManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Minecraft';
+import { PluginManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Plugins';
+import { ScriptManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Scripts';
 import {
   canSendMessages,
   getErrorTypeName,
@@ -72,7 +74,7 @@ class Application {
         this.extensionsLoaded = true;
       }
       await this.discord.start();
-      await this.minecraft.start();
+      // await this.minecraft.start();
       await this.scripts.start();
       await this.pluginManager.start();
       this.state = 'running';

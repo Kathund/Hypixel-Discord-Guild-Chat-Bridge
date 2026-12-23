@@ -1,5 +1,4 @@
-import type HypixelDiscordGuildChatBridgeError from '../private/error.ts';
-import type { CommonDevs } from '../private/constants.ts';
+import type { CommonDevs, HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type { DiscordjsError } from 'discord.js';
 
 export type DevName = keyof typeof CommonDevs;
