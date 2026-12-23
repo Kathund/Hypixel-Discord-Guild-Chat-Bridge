@@ -2,7 +2,7 @@ import BasicInteractionMetadata from '../../private/interactions/basic/BasicInte
 import DiscordButton from '../../private/interactions/DiscordButton.ts';
 import HypixelDiscordGuildChatBridgeError from '../../../private/error.ts';
 import { type ButtonInteraction, MessageFlags } from 'discord.js';
-import { InteractionResponse, type InteractionWithGuild } from '../../../types/discord.ts';
+import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { SuccessEmbed } from '../../private/EmbedHelper.ts';
 
 class TogglePluginStateButton extends DiscordButton {

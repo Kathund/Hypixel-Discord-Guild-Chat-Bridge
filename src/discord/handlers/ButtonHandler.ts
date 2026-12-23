@@ -1,6 +1,6 @@
 import BaseInteractionHandler from '../private/BaseInteractionHandler.ts';
 import { type ButtonInteraction, MessageFlags } from 'discord.js';
-import { InteractionResponse } from '../../types/discord.ts';
+import { InteractionResponse } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type DiscordButton from '../private/interactions/DiscordButton.ts';
 
 class ButtonHandler extends BaseInteractionHandler<ButtonInteraction, DiscordButton> {

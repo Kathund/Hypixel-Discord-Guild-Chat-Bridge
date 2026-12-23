@@ -4,7 +4,7 @@ import { ActionRowBuilder, type BaseMessageOptions, ButtonBuilder, ButtonStyle }
 import type BasePlugin from '../../plugins/private/BasePlugin.ts';
 import type DatabaseManager from '../DatabaseManager.ts';
 import type EmbedHelper from '../../discord/private/EmbedHelper.ts';
-import type { DatabasePlugin } from '../../types/database.ts';
+import type { DatabasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class Plugin<PluginType extends BasePlugin<PluginType>> extends BaseParsedDatabaseItem<DatabasePlugin> {
   readonly #enabled: DatabasePlugin['enabled'];

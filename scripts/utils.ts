@@ -3,9 +3,8 @@ import zod from 'zod';
 import { CommonDevs } from '../src/private/constants.ts';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import { format } from 'prettier';
-import { getNestedValue } from '../src/utils/miscUtils.ts';
+import { getNestedValue, replaceVariables } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { markdownTable } from 'markdown-table';
-import { replaceVariables } from '../src/utils/stringUtils.ts';
 import type {
   ConfigMetadata,
   ConfigMetadataDescription,
@@ -13,10 +12,9 @@ import type {
   SchemaData,
   UnwrappedSchema
 } from './types.ts';
-import type { MaintainerDevData } from '../src/types/application.ts';
+import type { MaintainerDevData, TemplatePrimitive } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 import '../src/private/logger.ts';
-import type { TemplatePrimitive } from '../src/types/misc.ts';
 
 export function addLines(
   content: string,

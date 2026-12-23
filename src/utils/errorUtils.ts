@@ -3,8 +3,7 @@ import { DiscordjsError } from 'discord.js';
 import { ErrorEmbed } from '../discord/private/EmbedHelper.ts';
 import type BasicInteractionMetadata from '../discord/private/interactions/basic/BasicInteractionMetadata.ts';
 import type DiscordCommandMetadata from '../discord/private/interactions/commands/DiscordCommandMetadata.ts';
-import type { EmbedHelperField } from '../types/discord.ts';
-import type { ValidErrors } from '../types/application.ts';
+import type { EmbedHelperField, ValidErrors } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 export function getErrorString(error: Error): string {
   const message = error.toString();

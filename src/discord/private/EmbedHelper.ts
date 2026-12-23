@@ -6,13 +6,17 @@ import {
   type EmbedData,
   type RestOrArray
 } from 'discord.js';
-import { ConfigDiscordEmbedsColors } from '../../types/config.ts';
+import { ConfigDiscordEmbedsColors } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { EmbedStyles } from '../../private/constants.ts';
-import { formatNumber } from '../../utils/stringUtils.ts';
-import { getDevData } from '../../utils/miscUtils.ts';
+import { formatNumber, getDevData } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { readFileSync } from 'node:fs';
-import type { DevData, DevName } from '../../types/application.ts';
-import type { EmbedHelperField, EmbedStyleData, EmbedStyleName } from '../../types/discord.ts';
+import type {
+  DevData,
+  DevName,
+  EmbedHelperField,
+  EmbedStyleData,
+  EmbedStyleName
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 const config = JSON.parse(readFileSync('config.json', 'utf-8'));
 

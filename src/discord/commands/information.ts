@@ -11,7 +11,7 @@ import {
   TextDisplayBuilder
 } from 'discord.js';
 import { PatchedContainerBuilder, ViewSourceCodeButton } from '../private/ComponentHelper.ts';
-import type { InteractionWithGuild } from '../../types/discord.ts';
+import type { InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class InformationCommand extends DiscordCommand {
   override readonly metadata = new DiscordCommandMetadata()

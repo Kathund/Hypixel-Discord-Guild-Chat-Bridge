@@ -8,10 +8,10 @@ import {
   TextInputBuilder,
   TextInputStyle
 } from 'discord.js';
-import { ConfigDiscordEmbedsColors } from '../../types/config.ts';
-import { hexToRgb } from '../../utils/miscUtils.ts';
+import { ConfigDiscordEmbedsColors } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import { hexToRgb } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { readFileSync } from 'node:fs';
-import type { BaseDatabaseItem, DatabaseItemName } from '../../types/database.ts';
+import type { BaseDatabaseItem, DatabaseItemName } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 const config = JSON.parse(readFileSync('config.json', 'utf-8'));
 

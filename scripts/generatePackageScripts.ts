@@ -1,6 +1,5 @@
-import { lowerFirst } from '../src/utils/stringUtils.ts';
+import { lowerFirst, readdirSafe } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { readFile } from 'node:fs/promises';
-import { readdirSafe } from '../src/utils/miscUtils.ts';
 import { saveFile } from './utils.ts';
 import '../src/private/logger.ts';
 

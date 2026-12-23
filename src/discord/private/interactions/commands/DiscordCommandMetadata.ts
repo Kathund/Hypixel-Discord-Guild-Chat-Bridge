@@ -15,7 +15,11 @@ import {
   type SlashCommandSubcommandGroupBuilder,
   type SlashCommandUserOption
 } from 'discord.js';
-import { type InteractionFlag, InteractionPermission, InteractionResponse } from '../../../../types/discord.ts';
+import {
+  type InteractionFlag,
+  InteractionPermission,
+  InteractionResponse
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class DiscordCommandMetadata extends SlashCommandBuilder {
   #shouldAddHiddenOption: boolean = true;

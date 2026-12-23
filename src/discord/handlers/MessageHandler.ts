@@ -1,5 +1,5 @@
 import { type Message, MessageType } from 'discord.js';
-import { getFullUserDisplayName } from '../../utils/discordUtils.ts';
+import { getFullUserDisplayName } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type DiscordManager from '../DiscordManager.ts';
 
 class MessageHandler {

@@ -19,6 +19,14 @@
     "./PluginAPI": {
       "types": "./build/src/pluginAPI.d.ts",
       "import": "./build/src/pluginAPI.js"
+    },
+    "./Types": {
+      "types": "./build/src/types/index.d.ts",
+      "import": "./build/src/types/index.js"
+    },
+    "./Utils": {
+      "types": "./build/src/utils/index.d.ts",
+      "import": "./build/src/utils/index.js"
     }
   },
   "scripts": {
@@ -27,10 +35,11 @@
     "prettier:check": "pnpm exec prettier --check .",
     "eslint:check": "pnpm exec eslint . ",
     "eslint": "pnpm eslint:check --fix",
-    "build": "pnpm exec tsc --build",
+    "build": "pnpm docgen:indexes && pnpm exec tsc --build",
     "check": "pnpm install --frozen-lockfile && pnpm prettier && pnpm eslint && pnpm docgen && pnpm validate && pnpm build",
-    "docgen": "pnpm docgen:docs && pnpm docgen:packageScripts && pnpm docgen:pluginAPIExports",
+    "docgen": "pnpm docgen:docs && pnpm docgen:indexes && pnpm docgen:packageScripts && pnpm docgen:pluginAPIExports",
     "docgen:docs": "pnpm exec tsx scripts/generateDocs.ts",
+    "docgen:indexes": "pnpm exec tsx scripts/generateIndexes.ts",
     "docgen:packageScripts": "pnpm exec tsx scripts/generatePackageScripts.ts",
     "docgen:pluginAPIExports": "pnpm exec tsx scripts/generatePluginAPIExports.ts",
     "docgen:docs:configuration": "pnpm exec tsx scripts/docs/Configuration.ts",

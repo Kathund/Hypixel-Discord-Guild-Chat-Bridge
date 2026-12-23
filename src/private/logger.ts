@@ -2,11 +2,15 @@ import chalk from 'chalk';
 import ms from 'ms';
 import { Logger, createLogger, format, transports } from 'winston';
 import { access, readFile } from 'node:fs/promises';
-import { deleteExpiredFiles } from '../utils/miscUtils.ts';
+import {
+  deleteExpiredFiles,
+  getErrorString,
+  getTimestamp,
+  replaceVariables,
+  titleCase
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { dirname, resolve } from 'node:path';
-import { getErrorString } from '../utils/errorUtils.ts';
-import { getTimestamp, replaceVariables, titleCase } from '../utils/stringUtils.ts';
-import type { LogData } from '../types/misc.ts';
+import type { LogData } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 const otherLog = { level: 'other', background: chalk.bgGray.black, color: chalk.reset.gray };
 const logs: LogData[] = [

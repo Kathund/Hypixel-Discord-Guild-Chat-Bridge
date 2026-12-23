@@ -1,8 +1,12 @@
 import BaseManager from '../private/BaseManager.ts';
 import Database from 'better-sqlite3';
 import { readFile } from 'node:fs/promises';
-import { readdirSafe } from '../utils/miscUtils.ts';
-import type { DatabaseMigrationFile, DatabaseSearchFilters, MetadataEntry } from '../types/database.ts';
+import { readdirSafe } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
+import type {
+  DatabaseMigrationFile,
+  DatabaseSearchFilters,
+  MetadataEntry
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 abstract class BaseDatabaseManager extends BaseManager {
   protected abstract readonly databaseMigrationsPath: string;

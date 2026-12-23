@@ -1,5 +1,5 @@
 import zod from 'zod';
-import { Config } from '../../src/types/config.ts';
+import { Config } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import {
   addTable,
   getMetadataDescription,

@@ -1,5 +1,5 @@
 import BaseConfigManager from './private/BaseConfigManager.ts';
-import { Config, type JsonObject, type MigrationMap } from './types/config.ts';
+import { Config, type JsonObject, type MigrationMap } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { readFile, writeFile } from 'node:fs/promises';
 
 class ConfigManager extends BaseConfigManager<Config> {

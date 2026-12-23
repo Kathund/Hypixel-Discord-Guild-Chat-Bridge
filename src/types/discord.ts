@@ -22,8 +22,7 @@ import type {
   UserContextMenuCommandInteraction,
   UserSelectMenuInteraction
 } from 'discord.js';
-import type { ConfigDiscordEmbedsColors } from './config.ts';
-import type { DevData, DevName } from './application.ts';
+import type { ConfigDiscordEmbedsColors, DevData, DevName } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type { EmbedStyles } from '../private/constants.ts';
 
 declare module 'discord.js' {

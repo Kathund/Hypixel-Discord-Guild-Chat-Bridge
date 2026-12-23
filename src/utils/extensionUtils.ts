@@ -1,7 +1,23 @@
 import ExtensionRegistrationError from '../private/extensions/ExtensionRegistrationError.ts';
 import HypixelDiscordGuildChatBridgeError from '../private/error.ts';
-import { readdirSafe } from './miscUtils.ts';
+import { readdir } from 'node:fs/promises';
 import type BasePlugin from '../plugins/private/BasePlugin.ts';
+import type { ObjectEncodingOptions, PathLike } from 'node:fs';
+
+export async function readdirSafe(
+  path: PathLike,
+  options?:
+    | (ObjectEncodingOptions & { withFileTypes?: false | undefined; recursive?: boolean | undefined })
+    | BufferEncoding
+    | null
+): Promise<string[]> {
+  try {
+    return await readdir(path, options);
+  } catch (error: any) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+}
 
 export type ExtensionConstructor<Extension, Context> = new (context: Context) => Extension;
 export type ExtensionModuleFilter = (relativePath: string) => boolean;

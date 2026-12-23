@@ -2,11 +2,13 @@
 import enforceEmbedHelper from './rules/enforceEmbedHelper.js';
 import enforceNoPluginAPIImports from './rules/enforceNoPluginAPIImports.js';
 import enforceNoPluginSrcImports from './rules/enforceNoPluginSrcImports.js';
+import enforceNoRelativePackageImports from './rules/enforceNoRelativeTypesImports.js';
 
 export default {
   rules: {
     'enforce-embed-helper': enforceEmbedHelper,
     'enforce-no-plugin-api-imports': enforceNoPluginAPIImports,
-    'enforce-no-plugin-src-imports': enforceNoPluginSrcImports
+    'enforce-no-plugin-src-imports': enforceNoPluginSrcImports,
+    'enforce-no-relative-package-imports': enforceNoRelativePackageImports
   }
 };

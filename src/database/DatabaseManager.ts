@@ -2,7 +2,7 @@ import BaseDatabaseManager from './BaseDatabaseManager.ts';
 import Plugin from './private/Plugin.ts';
 import type Application from '../Application.ts';
 import type BasePlugin from '../plugins/private/BasePlugin.ts';
-import type { BaseDatabaseItem, DatabasePlugin } from '../types/database.ts';
+import type { BaseDatabaseItem, DatabasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class DatabaseManager extends BaseDatabaseManager {
   protected override databaseMigrationsPath: string = 'src/database/migrations';

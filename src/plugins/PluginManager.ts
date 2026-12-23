@@ -1,7 +1,6 @@
 import BaseManager from '../private/BaseManager.ts';
 import ExtensionRegistry from '../private/extensions/ExtensionRegistry.ts';
-import { loadExtensionModules, validateExtensionIsPlugin } from '../utils/extensionUtils.ts';
-import { readdirSafe } from '../utils/miscUtils.ts';
+import { loadExtensionModules, readdirSafe, validateExtensionIsPlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type Application from '../Application.ts';
 import type BasePlugin from './private/BasePlugin.ts';
 

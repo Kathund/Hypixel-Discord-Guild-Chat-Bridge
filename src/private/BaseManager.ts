@@ -1,6 +1,5 @@
 import { eventBus } from './events/EventBus.ts';
-import type { EventListener, EventName } from '../types/events.ts';
-import type { LifecycleState } from '../types/misc.ts';
+import type { EventListener, EventName, LifecycleState } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 abstract class BaseManager {
   readonly #events: (() => void)[] = [];

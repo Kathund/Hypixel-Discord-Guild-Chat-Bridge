@@ -2,7 +2,11 @@ import BasicInteractionMetadata from './BasicInteractionMetadata.ts';
 import HypixelDiscordGuildChatBridgeError from '../../../../private/error.ts';
 import type DiscordManager from '../../../DiscordManager.ts';
 import type { BaseInteraction } from 'discord.js';
-import type { CustomIdInteraction, DiscordManagerWithClient, InteractionWithGuild } from '../../../../types/discord.ts';
+import type {
+  CustomIdInteraction,
+  DiscordManagerWithClient,
+  InteractionWithGuild
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 abstract class BasicInteractionData<
   Interaction extends BaseInteraction,

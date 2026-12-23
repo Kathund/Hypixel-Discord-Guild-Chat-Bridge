@@ -1,5 +1,5 @@
 import { initMarkdownFile, saveMarkdownFile } from './utils.ts';
-import { readdirSafe } from '../src/utils/miscUtils.ts';
+import { readdirSafe } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import '../src/private/logger.ts';
 
 process.env.UNIX_TIMESTAMP ||= Date.now().toString();

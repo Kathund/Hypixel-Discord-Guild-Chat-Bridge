@@ -1,10 +1,13 @@
 import BasicInteractionData from './basic/BasicInteractionData.ts';
 import HypixelDiscordGuildChatBridgeError from '../../../private/error.ts';
-import { type DatabaseItem, isDatabaseItemName } from '../../../types/database.ts';
+import {
+  type DatabaseItem,
+  type DiscordManagerWithClient,
+  isDatabaseItemName
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type BaseParsedDatabaseItem from '../../../database/private/BaseParsedDatabaseItem.ts';
 import type DiscordManager from '../../DiscordManager.ts';
 import type { ButtonInteraction } from 'discord.js';
-import type { DiscordManagerWithClient } from '../../../types/discord.ts';
 
 abstract class DiscordButton<Manager extends DiscordManager = DiscordManagerWithClient> extends BasicInteractionData<
   ButtonInteraction,

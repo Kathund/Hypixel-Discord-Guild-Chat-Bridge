@@ -1,4 +1,4 @@
-import { InteractionFlag, InteractionPermission, InteractionResponse } from '../../../../types/discord.ts';
+import { InteractionFlag, InteractionPermission, InteractionResponse } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class BasicInteractionMetadata {
   readonly #ids: string[] = [];

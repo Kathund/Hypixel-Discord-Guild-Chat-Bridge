@@ -10,10 +10,10 @@ import {
   TextDisplayBuilder
 } from 'discord.js';
 import { CommonDevs, getParsedMiscCredits } from '../../private/constants.ts';
-import { DevTypes } from '../../types/application.ts';
+import { DevTypes } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { PatchedContainerBuilder, ViewSourceCodeButton } from '../private/ComponentHelper.ts';
-import { convertDevDataToName } from '../../utils/miscUtils.ts';
-import type { InteractionWithGuild } from '../../types/discord.ts';
+import { convertDevDataToName } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
+import type { InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class CreditsCommand extends DiscordCommand {
   override readonly metadata = new DiscordCommandMetadata()

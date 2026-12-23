@@ -6,16 +6,16 @@ import {
   InteractionFlag,
   InteractionPermission,
   type InteractionTypes
-} from '../../types/discord.ts';
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import {
   convertInteractionTypeToHuman,
   isAdminMember,
   isApplicationOwner,
   isInteractionInsideOfGuild,
-  isStaffMember
-} from '../../utils/discordUtils.ts';
-import { loadExtensionModules } from '../../utils/extensionUtils.ts';
-import { toError } from '../../utils/errorUtils.ts';
+  isStaffMember,
+  loadExtensionModules,
+  toError
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type BasicInteractionData from './interactions/basic/BasicInteractionData.ts';
 import type DiscordManager from '../DiscordManager.ts';
 import type { BaseInteraction } from 'discord.js';

@@ -1,27 +1,9 @@
 import { readFile } from 'node:fs/promises';
-import { readdirSafe } from '../src/utils/miscUtils.ts';
+import { readdirSafe, upperFirst } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { saveFile } from './utils.ts';
-import { upperFirst } from '../src/utils/stringUtils.ts';
 
 const GENERATED_SUFFIX = ' // GENERATED_LINE';
 const generatedGroups: string[][] = [];
-
-generatedGroups.push(
-  await readdirSafe('./src/types', { encoding: 'utf-8' }).then((files) =>
-    files
-      .filter((file) => file.endsWith('.ts') && !file.endsWith('.d.ts'))
-      .map((file) => `export * from "./types/${file}";`)
-      .sort((a, b) => a.localeCompare(b))
-  )
-);
-generatedGroups.push(
-  await readdirSafe('./src/utils', { encoding: 'utf-8' }).then((files) =>
-    files
-      .filter((file) => file.endsWith('.ts') && !file.endsWith('.d.ts'))
-      .map((file) => `export * from "./utils/${file}";`)
-      .sort((a, b) => a.localeCompare(b))
-  )
-);
 
 const extensionFileNameRegex = /(?:^|\/)(?<name>[\w-]+)\.ts$/;
 generatedGroups.push(

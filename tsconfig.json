@@ -1,5 +1,10 @@
 {
   "compilerOptions": {
+    "paths": {
+      "Hypixel-Discord-Guild-Chat-Bridge/PluginAPI": ["./src/pluginAPI.ts"],
+      "Hypixel-Discord-Guild-Chat-Bridge/Types": ["./src/types/index.ts"],
+      "Hypixel-Discord-Guild-Chat-Bridge/Utils": ["./src/utils/index.ts"]
+    },
     "types": ["better-sqlite3", "eslint", "ms", "node"],
     "allowJs": false,
     "declaration": true,

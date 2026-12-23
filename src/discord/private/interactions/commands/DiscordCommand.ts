@@ -4,8 +4,8 @@ import {
   type DiscordManagerWithClient,
   InteractionResponse,
   type InteractionWithGuild
-} from '../../../../types/discord.ts';
-import { getReason } from '../../../../utils/stringUtils.ts';
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import { getReason } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type DiscordCommandMetadata from './DiscordCommandMetadata.ts';
 import type DiscordManager from '../../../DiscordManager.ts';
 import type { AutocompleteInteraction, ChatInputCommandInteraction } from 'discord.js';

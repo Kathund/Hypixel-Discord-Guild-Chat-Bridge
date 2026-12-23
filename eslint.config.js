@@ -26,7 +26,21 @@ export default [
         'always',
         {
           ignorePackages: true,
-          pathGroupOverrides: [{ pattern: 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI', action: 'ignore' }]
+          pathGroupOverrides: [
+            { pattern: 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI', action: 'ignore' },
+            { pattern: 'Hypixel-Discord-Guild-Chat-Bridge/Types', action: 'ignore' },
+            { pattern: 'Hypixel-Discord-Guild-Chat-Bridge/Utils', action: 'ignore' }
+          ]
+        }
+      ],
+      'import/no-unresolved': [
+        'error',
+        {
+          ignore: [
+            'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI',
+            'Hypixel-Discord-Guild-Chat-Bridge/Types',
+            'Hypixel-Discord-Guild-Chat-Bridge/Utils'
+          ]
         }
       ],
       'sort-imports/sort-imports': [
@@ -38,7 +52,7 @@ export default [
         { code: 120, tabWidth: 2, ignoreComments: true, ignoreUrls: true, ignoreRegExpLiterals: true }
       ],
       '@stylistic/space-before-function-paren': ['error', { anonymous: 'never', named: 'never', catch: 'always' }],
-      'import/no-unresolved': ['error', { ignore: ['Hypixel-Discord-Guild-Chat-Bridge/PluginAPI'] }],
+      'HypixelDiscordGuildChatBridge/enforce-no-relative-package-imports': 'error',
       'HypixelDiscordGuildChatBridge/enforce-no-plugin-api-imports': 'error',
       '@stylistic/function-call-argument-newline': ['error', 'consistent'],
       '@stylistic/line-comment-position': ['warn', { position: 'above' }],

@@ -6,7 +6,7 @@ import type {
   MinecraftEventMap,
   MinecraftEventName,
   MinecraftMessageEvent
-} from '../../../types/minecraft.ts';
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class FriendMessageHandler extends BaseManager {
   override start(): Promise<void> {

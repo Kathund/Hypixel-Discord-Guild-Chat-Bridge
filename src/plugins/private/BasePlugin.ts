@@ -8,8 +8,7 @@ import type DiscordStringSelectMenu from '../../discord/private/interactions/Dis
 import type DiscordUserSelectMenu from '../../discord/private/interactions/DiscordUserSelectMenu.ts';
 import type PluginMetadata from './PluginMetadata.ts';
 import type ScriptManager from '../../scripts/ScriptManager.ts';
-import type { DiscordManagerWithClient } from '../../types/discord.ts';
-import type { WithPlugin } from '../../types/plugins.ts';
+import type { DiscordManagerWithClient, WithPlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 abstract class BasePlugin<Plugin extends BasePlugin<Plugin>> extends BaseManager {
   abstract readonly metadata: PluginMetadata;

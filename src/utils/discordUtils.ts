@@ -20,7 +20,7 @@ import {
   TextChannel,
   User
 } from 'discord.js';
-import type { DiscordUser, InteractionWithGuild } from '../types/discord.ts';
+import type { DiscordUser, InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 export async function getRoles(member: GuildMember): Promise<Role[]> {
   member = await member.fetch();

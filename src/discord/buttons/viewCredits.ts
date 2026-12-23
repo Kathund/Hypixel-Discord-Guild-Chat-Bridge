@@ -7,7 +7,7 @@ import {
   type MessageEditOptions,
   MessageFlags
 } from 'discord.js';
-import { InteractionResponse, type InteractionWithGuild } from '../../types/discord.ts';
+import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class ViewCreditsButton extends DiscordButton {
   override readonly metadata = new BasicInteractionMetadata('viewCredits')

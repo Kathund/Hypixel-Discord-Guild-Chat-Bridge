@@ -17,7 +17,7 @@ import type {
   MinecraftEventName,
   MinecraftMessageEvent,
   SetRankFailRegexResult
-} from '../../../types/minecraft.ts';
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class GuildMessageHandler extends BaseManager {
   override start(): Promise<void> {

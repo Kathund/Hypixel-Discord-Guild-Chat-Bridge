@@ -6,9 +6,8 @@ import {
   isCronScriptMetadataSchedule,
   isEmptyScriptMetadataSchedule,
   isIntervalScriptMetadataSchedule
-} from '../../types/scripts.ts';
-import { runDetached } from '../../utils/runtimeUtils.ts';
-import { toError } from '../../utils/errorUtils.ts';
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import { runDetached, toError } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type ScriptManager from '../ScriptManager.ts';
 import type ScriptMetadata from './metadata/ScriptMetadata.ts';
 import type { StringValue } from 'ms';

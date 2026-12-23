@@ -1,6 +1,6 @@
 import BaseInteractionHandler from '../private/BaseInteractionHandler.ts';
 import { type CacheType, type ContextMenuCommandInteraction, MessageFlags } from 'discord.js';
-import { InteractionResponse } from '../../types/discord.ts';
+import { InteractionResponse } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type DiscordContextMenu from '../private/interactions/contextMenus/DiscordContextMenu.ts';
 
 class ContextMenuHandler extends BaseInteractionHandler<

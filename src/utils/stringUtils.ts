@@ -1,4 +1,4 @@
-import type { TemplatePrimitive } from '../types/misc.ts';
+import type { TemplatePrimitive } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 export function titleCase(string: string): string {
   if (!string) return '';

@@ -3,9 +3,7 @@ import BaseManager from '../../../private/BaseManager.ts';
 import FriendMessageHandler from './FriendsMessageHandler.ts';
 import GetMinecraftData from 'minecraft-data';
 import GuildMessageHandler from './GuildMessageHandler.ts';
-import { parseChatComponent } from '../../../utils/minecraftUtils.ts';
-import { safeListener } from '../../../utils/runtimeUtils.ts';
-import { toError } from '../../../utils/errorUtils.ts';
+import { parseChatComponent, safeListener, toError } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type MinecraftManager from '../../MinecraftManager.js';
 import type { ChatMessage } from 'prismarine-chat';
 import type { Client } from 'minecraft-protocol';
@@ -15,7 +13,7 @@ import type {
   MinecraftEventMap,
   MinecraftEventName,
   MinecraftMessageEvent
-} from '../../../types/minecraft.ts';
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class MessageHandler extends BaseManager {
   private readonly minecraftData;

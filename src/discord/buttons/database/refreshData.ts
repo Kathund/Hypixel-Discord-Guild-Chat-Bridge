@@ -1,6 +1,6 @@
 import BasicInteractionMetadata from '../../private/interactions/basic/BasicInteractionMetadata.ts';
 import DiscordButton from '../../private/interactions/DiscordButton.ts';
-import { InteractionResponse, type InteractionWithGuild } from '../../../types/discord.ts';
+import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type { ButtonInteraction } from 'discord.js';
 
 class RefreshDataButton extends DiscordButton {

@@ -1,5 +1,5 @@
-import { toError } from '../../utils/errorUtils.ts';
-import type { EventListener, EventMap, EventName } from '../../types/events.ts';
+import { toError } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
+import type { EventListener, EventMap, EventName } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class EventBus {
   readonly #listeners = new Map<EventName, Set<(payload: never) => Promise<void> | void>>();

@@ -1,5 +1,5 @@
 import EmptyScriptMetadataSchedule from './schedule/EmptyScriptMetadataSchedule.ts';
-import type { ScriptSchedule } from '../../../types/scripts.ts';
+import type { ScriptSchedule } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class ScriptMetadata {
   readonly #id: string;

@@ -1,5 +1,9 @@
 import { ApplicationIntegrationType, ContextMenuCommandBuilder, InteractionContextType } from 'discord.js';
-import { type InteractionFlag, InteractionPermission, InteractionResponse } from '../../../../types/discord.ts';
+import {
+  type InteractionFlag,
+  InteractionPermission,
+  InteractionResponse
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class DiscordContextMenuMetadata extends ContextMenuCommandBuilder {
   readonly #flags: InteractionFlag[] = [];

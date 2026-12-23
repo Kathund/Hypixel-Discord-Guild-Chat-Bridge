@@ -11,15 +11,22 @@ import axios, { AxiosHeaders, type AxiosRequestConfig, type AxiosResponse } from
 import messages from './messages.json' with { type: 'json' };
 import packageJson from '../package.json' with { type: 'json' };
 import { CommonDevs } from './private/constants.ts';
-import { canSendMessages } from './utils/discordUtils.ts';
+import {
+  canSendMessages,
+  getErrorTypeName,
+  getFullErrorEmbed,
+  getGuild
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { execSync } from 'node:child_process';
-import { getErrorTypeName, getFullErrorEmbed } from './utils/errorUtils.ts';
-import { getGuild } from './utils/hypixelUtils.ts';
-import type { Config } from './types/config.ts';
-import type { EmbedHelperField } from './types/discord.ts';
+import type {
+  Config,
+  EmbedHelperField,
+  LifecycleState,
+  MaintainerDevData,
+  RuntimeInformation,
+  ValidErrors
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type { Guild } from 'hypixel-api-reborn';
-import type { LifecycleState } from './types/misc.ts';
-import type { MaintainerDevData, RuntimeInformation, ValidErrors } from './types/application.ts';
 import type { MowojangProfile } from 'mowojang';
 
 class Application {

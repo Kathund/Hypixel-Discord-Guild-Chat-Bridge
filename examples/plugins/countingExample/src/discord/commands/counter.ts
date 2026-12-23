@@ -1,13 +1,12 @@
 import { ActionRowBuilder, type ButtonBuilder, type ChatInputCommandInteraction } from 'discord.js';
-import {
-  DiscordCommand,
-  DiscordCommandMetadata,
-  type DiscordManagerWithClient,
-  type InteractionWithGuild,
-  type WithPlugin
-} from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
+import { DiscordCommand, DiscordCommandMetadata } from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
 import { getScoreButtons } from '../../utils/scoreUtils.ts';
 import type CountingExamplePlugin from '../../../index.ts';
+import type {
+  DiscordManagerWithClient,
+  InteractionWithGuild,
+  WithPlugin
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class CounterCommand extends DiscordCommand<WithPlugin<DiscordManagerWithClient, CountingExamplePlugin>> {
   override readonly metadata = new DiscordCommandMetadata()

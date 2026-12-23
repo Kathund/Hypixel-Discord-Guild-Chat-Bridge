@@ -1,5 +1,5 @@
 import BaseInteractionHandler from '../private/BaseInteractionHandler.ts';
-import { InteractionResponse } from '../../types/discord.ts';
+import { InteractionResponse } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { MessageFlags, type StringSelectMenuInteraction } from 'discord.js';
 import type DiscordStringSelectMenu from '../private/interactions/DiscordStringSelectMenu.ts';
 

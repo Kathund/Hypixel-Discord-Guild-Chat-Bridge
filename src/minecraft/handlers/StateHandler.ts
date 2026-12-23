@@ -1,5 +1,4 @@
-import { hasErrorCode, safeListener } from '../../utils/runtimeUtils.ts';
-import { toError } from '../../utils/errorUtils.ts';
+import { hasErrorCode, safeListener, toError } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type MinecraftManager from '../MinecraftManager.js';
 import type { Client } from 'minecraft-protocol';
 

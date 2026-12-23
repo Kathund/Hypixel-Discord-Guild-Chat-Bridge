@@ -2,7 +2,7 @@ import DiscordCommand from '../../private/interactions/commands/DiscordCommand.t
 import DiscordCommandMetadata from '../../private/interactions/commands/DiscordCommandMetadata.ts';
 import HypixelDiscordGuildChatBridgeError from '../../../private/error.ts';
 import { type ChatInputCommandInteraction, PermissionFlagsBits } from 'discord.js';
-import { InteractionResponse, type InteractionWithGuild } from '../../../types/discord.ts';
+import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class ManagePluginsCommand extends DiscordCommand {
   override readonly metadata = new DiscordCommandMetadata()

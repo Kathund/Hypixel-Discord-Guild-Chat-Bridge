@@ -2,25 +2,6 @@
 /* eslint-disable no-inline-comments */
 /* eslint-disable @stylistic/max-len */
 
-export * from './types/application.ts'; // GENERATED_LINE
-export * from './types/config.ts'; // GENERATED_LINE
-export * from './types/database.ts'; // GENERATED_LINE
-export * from './types/discord.ts'; // GENERATED_LINE
-export * from './types/events.ts'; // GENERATED_LINE
-export * from './types/minecraft.ts'; // GENERATED_LINE
-export * from './types/misc.ts'; // GENERATED_LINE
-export * from './types/plugins.ts'; // GENERATED_LINE
-export * from './types/scripts.ts'; // GENERATED_LINE
-
-export * from './utils/discordUtils.ts'; // GENERATED_LINE
-export * from './utils/errorUtils.ts'; // GENERATED_LINE
-export * from './utils/extensionUtils.ts'; // GENERATED_LINE
-export * from './utils/hypixelUtils.ts'; // GENERATED_LINE
-export * from './utils/minecraftUtils.ts'; // GENERATED_LINE
-export * from './utils/miscUtils.ts'; // GENERATED_LINE
-export * from './utils/runtimeUtils.ts'; // GENERATED_LINE
-export * from './utils/stringUtils.ts'; // GENERATED_LINE
-
 export type { default as RefreshDataButton } from './discord/buttons/database/refreshData.ts'; // GENERATED_LINE
 export type { default as TogglePluginStateButton } from './discord/buttons/plugins/togglePluginState.ts'; // GENERATED_LINE
 export type { default as ViewCreditsButton } from './discord/buttons/viewCredits.ts'; // GENERATED_LINE

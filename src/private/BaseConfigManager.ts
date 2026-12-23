@@ -1,10 +1,19 @@
 import HypixelDiscordGuildChatBridgeError from './error.ts';
 import ms from 'ms';
-import { ConfigChangeType, type JsonObject, type JsonValue, type MigrationMap } from '../types/config.ts';
-import { deleteExpiredFiles, displayBigMessage, getNestedValue } from '../utils/miscUtils.ts';
+import {
+  ConfigChangeType,
+  type JsonObject,
+  type JsonValue,
+  type MigrationMap
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import {
+  deleteExpiredFiles,
+  displayBigMessage,
+  getNestedValue,
+  replaceVariables
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { dirname } from 'node:path';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { replaceVariables } from '../utils/stringUtils.ts';
 import type { ZodType } from 'zod';
 
 abstract class BaseConfigManager<TypedConfig extends JsonObject> {

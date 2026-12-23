@@ -1,4 +1,4 @@
-import type { MinecraftEventMap } from './minecraft.ts';
+import type { MinecraftEventMap } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 export type EventMap = MinecraftEventMap;
 

@@ -3,8 +3,7 @@ import HypixelDiscordGuildChatBridgeError from '../../private/error.ts';
 import { ActionRowBuilder, type BaseMessageOptions, type ButtonBuilder, type GuildMember, Role } from 'discord.js';
 import { CreateRefreshDataButton, CreateViewJSONButton } from '../../discord/private/ComponentHelper.ts';
 import type DatabaseManager from '../DatabaseManager.ts';
-import type { AutocompleteOption } from '../../types/discord.ts';
-import type { BaseDatabaseItem, DatabaseItemName } from '../../types/database.ts';
+import type { AutocompleteOption, BaseDatabaseItem, DatabaseItemName } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 abstract class BaseParsedDatabaseItem<DatabaseType> {
   readonly id: BaseDatabaseItem['id'];

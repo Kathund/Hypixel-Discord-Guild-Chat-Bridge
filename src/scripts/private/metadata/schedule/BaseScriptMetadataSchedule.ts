@@ -1,4 +1,4 @@
-import type { ScriptScheduleType } from '../../../../types/scripts.ts';
+import type { ScriptScheduleType } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 abstract class BaseScriptMetadataSchedule<T> {
   abstract readonly type: ScriptScheduleType;

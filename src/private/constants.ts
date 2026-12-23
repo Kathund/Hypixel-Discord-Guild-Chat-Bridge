@@ -1,5 +1,4 @@
-import type { CreditData, DevData } from '../types/application.ts';
-import type { EmbedStyleData } from '../types/discord.ts';
+import type { CreditData, DevData, EmbedStyleData } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 export const EmbedStyles = {
   Generic: { color: 'Blue' },

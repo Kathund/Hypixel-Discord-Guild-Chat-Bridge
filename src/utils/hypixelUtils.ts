@@ -10,7 +10,7 @@ import {
   type SkyBlockProfileType
 } from 'hypixel-api-reborn';
 import { readFileSync } from 'node:fs';
-import type { SelectedProfileData } from '../types/minecraft.ts';
+import type { SelectedProfileData } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 const config = JSON.parse(readFileSync('config.json', 'utf-8'));
 const HypixelAPIReborn = new Client(config?.API?.hypixel?.key || 'UNKNOWN', { cache: true, mowojang: MowojangAPI });

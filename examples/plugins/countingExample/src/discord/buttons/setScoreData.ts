@@ -1,11 +1,7 @@
 import {
   BasicInteractionMetadata,
   DiscordButton,
-  type DiscordManagerWithClient,
-  InteractionResponse,
-  type InteractionWithGuild,
-  PatchedTextInputBuilder,
-  type WithPlugin
+  PatchedTextInputBuilder
 } from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
 import {
   type ButtonInteraction,
@@ -15,6 +11,12 @@ import {
   ModalBuilder,
   TextInputStyle
 } from 'discord.js';
+import {
+  type DiscordManagerWithClient,
+  InteractionResponse,
+  type InteractionWithGuild,
+  type WithPlugin
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type CountingExamplePlugin from '../../../index.ts';
 import type { ScoreData } from '../../types/score.ts';
 

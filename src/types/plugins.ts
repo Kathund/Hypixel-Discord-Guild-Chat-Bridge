@@ -1,6 +1,6 @@
 import { basename } from 'node:path';
 import type BasePlugin from '../plugins/private/BasePlugin.ts';
-import type { DevData, DevName } from './application.ts';
+import type { DevData, DevName } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 export interface PluginMetadataJSON {
   name: string;

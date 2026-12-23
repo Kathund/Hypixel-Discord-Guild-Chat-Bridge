@@ -1,12 +1,11 @@
 import { ActionRowBuilder, ButtonBuilder, type ModalMessageModalSubmitInteraction } from 'discord.js';
+import { BasicInteractionMetadata, DiscordModal } from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
 import {
-  BasicInteractionMetadata,
   type DiscordManagerWithClient,
-  DiscordModal,
   InteractionResponse,
   type InteractionWithGuild,
   type WithPlugin
-} from 'Hypixel-Discord-Guild-Chat-Bridge/PluginAPI';
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { getScoreButtons } from '../../utils/scoreUtils.ts';
 import type CountingExamplePlugin from '../../../index.ts';
 
