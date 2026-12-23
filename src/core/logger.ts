@@ -1,3 +1,4 @@
+import ConfigPath from '../configPath.ts';
 import chalk from 'chalk';
 import ms from 'ms';
 import { Logger, createLogger, format, transports } from 'winston';
@@ -30,13 +31,16 @@ function logSomething(message: string, log: LogData): void {
 
 let useDefault = false;
 try {
-  await access('config.json');
+  await access(ConfigPath);
 } catch {
   const log = logs.find((log) => log.level === 'warn') || otherLog;
-  logSomething('`config.json` does not exist. Using default values for the logger. Please use create a config', log);
+  logSomething(
+    `\`${ConfigPath}\` does not exist. Using default values for the logger. Please use create a config`,
+    log
+  );
   useDefault = true;
 }
-const config = JSON.parse(await readFile(useDefault ? 'config.example.json' : 'config.json', 'utf-8'));
+const config = JSON.parse(await readFile(useDefault ? 'config.example.json' : ConfigPath, 'utf-8'));
 
 const logLocationTemplate = config?.logger?.location ?? './data/logs/{timestamp}';
 const defaultPath = replaceVariables(logLocationTemplate, { timestamp: new Date().toISOString() });

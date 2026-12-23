@@ -6,6 +6,7 @@ ENV RUNNING_IN_DOCKER=true
 ARG GIT_COMMIT=unknown
 ENV GIT_COMMIT=$GIT_COMMIT
 ENV GIT_DIRTY=false
+ARG CONFIG_PATH=config.json
 
 ARG NODE_DISABLE_COMPILE_CACHE=1
 ARG npm_config_nodedir=/usr/local
@@ -41,6 +42,6 @@ RUN apk add --no-cache --virtual .build-deps \
 
 COPY --chown=node:node . .
 USER node
-RUN pnpm build
+RUN CONFIG_PATH=$CONFIG_PATH pnpm build
 
 ENTRYPOINT ["pnpm", "start"]

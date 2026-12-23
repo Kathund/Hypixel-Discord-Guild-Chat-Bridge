@@ -1,3 +1,4 @@
+import ConfigPath from '../configPath.ts';
 import {
   Client,
   type Guild,
@@ -11,7 +12,7 @@ import { HypixelDiscordGuildChatBridgeError, MowojangAPI } from 'Hypixel-Discord
 import { readFileSync } from 'node:fs';
 import type { SelectedProfileData } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
-const config = JSON.parse(readFileSync('config.json', 'utf-8'));
+const config = JSON.parse(readFileSync(ConfigPath, 'utf-8'));
 const HypixelAPIReborn = new Client(config?.API?.hypixel?.key || 'UNKNOWN', { cache: true, mowojang: MowojangAPI });
 HypixelAPIReborn.requestHandler.setBaseURL(config?.API?.hypixel?.baseURL || undefined);
 

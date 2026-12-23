@@ -6,6 +6,7 @@ on:
 
 env:
   NODE_VERSION: '24'
+  CONFIG_PATH: config.example.json
 
 jobs:
   pnpm:
@@ -27,9 +28,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Generate Default Config
-        run: cp config.example.json config.json
-
   prettier:
     name: check linting (prettier)
     needs: [pnpm]
@@ -49,9 +47,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Generate Default Config
-        run: cp config.example.json config.json
 
       - name: Check prettier
         run: pnpm prettier:check
@@ -76,9 +71,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Generate Default Config
-        run: cp config.example.json config.json
-
       - name: Check eslint
         run: pnpm eslint:check
 
@@ -101,9 +93,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Generate Default Config
-        run: cp config.example.json config.json
 
       - name: Find unix timestamp
         run: |
@@ -136,9 +125,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Generate Default Config
-        run: cp config.example.json config.json
-
       - name: Run validations
         run: pnpm validate
 
@@ -164,9 +150,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Generate Default Config
-        run: cp config.example.json config.json
 
       - name: Check building
         run: pnpm build
@@ -210,6 +193,8 @@ jobs:
           push: ${{ github.event_name == 'push' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          build-args: GIT_COMMIT=${{ github.sha }}
+          build-args: |
+            GIT_COMMIT=${{ github.sha }}
+            CONFIG_PATH=${{ env.CONFIG_PATH }}
           cache-from: type=gha
           cache-to: type=gha,mode=max

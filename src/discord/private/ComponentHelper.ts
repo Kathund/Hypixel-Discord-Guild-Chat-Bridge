@@ -1,3 +1,4 @@
+import ConfigPath from '../../configPath.ts';
 import {
   type APITextInputComponent,
   ButtonBuilder,
@@ -13,7 +14,7 @@ import { hexToRgb } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { readFileSync } from 'node:fs';
 import type { BaseDatabaseItem, DatabaseItemName } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
-const config = JSON.parse(readFileSync('config.json', 'utf-8'));
+const config = JSON.parse(readFileSync(ConfigPath, 'utf-8'));
 
 export class PatchedContainerBuilder extends ContainerBuilder {
   constructor() {

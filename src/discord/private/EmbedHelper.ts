@@ -1,3 +1,4 @@
+import ConfigPath from '../../configPath.ts';
 import {
   type APIEmbed,
   type APIEmbedField,
@@ -18,7 +19,7 @@ import type {
   EmbedStyleName
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
-const config = JSON.parse(readFileSync('config.json', 'utf-8'));
+const config = JSON.parse(readFileSync(ConfigPath, 'utf-8'));
 
 export default class EmbedHelper extends EmbedBuilder {
   static embedDescriptionLimit = 4096;
