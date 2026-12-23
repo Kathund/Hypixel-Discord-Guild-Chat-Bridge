@@ -2,7 +2,7 @@
 import enforceEmbedHelper from './rules/enforceEmbedHelper.js';
 import enforceNoPluginAPIImports from './rules/enforceNoPluginAPIImports.js';
 import enforceNoPluginSrcImports from './rules/enforceNoPluginSrcImports.js';
-import enforceNoRelativePackageImports from './rules/enforceNoRelativeTypesImports.js';
+import enforceNoRelativePackageImports from './rules/enforceNoRelativePackageImports.js';
 
 export default {
   rules: {
