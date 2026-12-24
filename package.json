@@ -80,7 +80,7 @@
     "axios": "1.23.0",
     "better-sqlite3": "13.2.0",
     "chalk": "6.0.1",
-    "discord.js": "14.29.0",
+    "discord.js": "14.28.1",
     "hypixel-api-reborn": "12.0.0-34",
     "minecraft-data": "3.120.0",
     "minecraft-protocol": "1.68.0",
