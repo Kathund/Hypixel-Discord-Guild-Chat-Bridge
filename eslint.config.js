@@ -9,6 +9,7 @@ import { configs, parser } from 'typescript-eslint';
 import { globalIgnores } from 'eslint/config';
 
 const inbuiltPackageNames = [
+  'Application',
   'Core',
   'Database',
   'Discord',
@@ -84,7 +85,6 @@ export default [
       ],
       '@stylistic/space-before-function-paren': ['error', { anonymous: 'never', named: 'never', catch: 'always' }],
       'HypixelDiscordGuildChatBridge/enforce-no-relative-package-imports': 'error',
-      'HypixelDiscordGuildChatBridge/enforce-no-plugin-api-imports': 'error',
       '@stylistic/function-call-argument-newline': ['error', 'consistent'],
       '@stylistic/line-comment-position': ['warn', { position: 'above' }],
       '@typescript-eslint/no-unused-vars': ['error', { args: 'none' }],
@@ -195,7 +195,7 @@ export default [
   },
   {
     ignores: ['build/*'],
-    files: ['examples/plugins/**/*.ts', 'plugins/**/*.ts'],
+    files: ['src/plugins/inBuilt/**/*.ts', 'examples/plugins/**/*.ts', 'plugins/**/*.ts'],
     languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: { ...globals.es2022, ...globals.node } },
     plugins: { HypixelDiscordGuildChatBridge: plugin },
     settings: { 'import/resolver': { typescript: true, node: true } },

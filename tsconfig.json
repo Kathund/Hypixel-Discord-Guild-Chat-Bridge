@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "paths": {
+      "Hypixel-Discord-Guild-Chat-Bridge/Application": ["./src/Application.ts"],
       "Hypixel-Discord-Guild-Chat-Bridge/Core": ["./src/core/index.ts"],
       "Hypixel-Discord-Guild-Chat-Bridge/Database": ["./src/database/index.ts"],
       "Hypixel-Discord-Guild-Chat-Bridge/Discord": ["./src/discord/index.ts"],

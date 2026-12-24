@@ -1,3 +1,10 @@
+export { default as BasePluginConfigOption } from './private/configs/BasePluginConfigOption.ts';
+export { default as BooleanPluginConfigOption } from './private/configs/BooleanPluginConfigOption.ts';
+export { default as DiscordChannelPluginConfigOption } from './private/configs/DiscordChannelPluginConfigOption.ts';
+export { default as DiscordUserPluginConfigOption } from './private/configs/DiscordUserPluginConfigOption.ts';
+export { default as PluginConfigBuilder } from './private/configs/PluginConfigBuilder.ts';
+export { default as PluginConfigManager } from './private/configs/PluginConfigManager.ts';
+export { default as StringPluginConfigOption } from './private/configs/StringPluginConfigOption.ts';
 export { default as BasePlugin } from './private/BasePlugin.ts';
 export { default as PluginMetadata } from './private/PluginMetadata.ts';
 export { default as PluginManager } from './PluginManager.ts';

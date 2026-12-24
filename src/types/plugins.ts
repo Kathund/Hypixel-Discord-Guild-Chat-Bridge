@@ -9,6 +9,7 @@ export interface PluginMetadataJSON {
   description: string | null;
   version: string | null;
   link: string | null;
+  config: PluginConfigOptionJSON[] | null;
 }
 
 export type WithPlugin<T, Plugin extends BasePlugin<Plugin>> = T & { plugin: Plugin };
@@ -19,28 +20,47 @@ export function isPluginEntry(relativePath: string): boolean {
 
 export enum PluginConfigValueType {
   Boolean,
-  String
+  String,
+  DiscordChannel,
+  DiscordUser
 }
 
-export interface BasePluginConfigValue {
-  description: string;
+export interface BasePluginConfigOptionJSON {
+  name: string;
+  description: string | null;
   required: boolean;
+  type: PluginConfigValueType;
+  defaultValue: string | boolean | null;
 }
 
-export interface PluginConfigValueBoolean extends BasePluginConfigValue {
-  value: boolean;
-  type: PluginConfigValueType.Boolean;
-}
-
-export interface PluginConfigValueString extends BasePluginConfigValue {
-  value: string;
+export interface StringPluginConfigOptionJSON extends BasePluginConfigOptionJSON {
   type: PluginConfigValueType.String;
-  minLength?: number;
-  maxLength?: number;
+  defaultValue: string | null;
+  minLength: number | null;
+  maxLength: number | null;
 }
 
-export type PluginConfigValue = PluginConfigValueBoolean | PluginConfigValueString;
-
-export interface PluginConfig {
-  [key: string]: PluginConfigValue;
+export interface BooleanPluginConfigOptionJSON extends BasePluginConfigOptionJSON {
+  type: PluginConfigValueType.Boolean;
+  defaultValue: boolean | null;
 }
+
+export interface DiscordChannelPluginConfigOptionJSON extends BasePluginConfigOptionJSON {
+  type: PluginConfigValueType.DiscordChannel;
+  defaultValue: string | null;
+  minValues: number | null;
+  maxValues: number | null;
+}
+
+export interface DiscordUserPluginConfigOptionJSON extends BasePluginConfigOptionJSON {
+  type: PluginConfigValueType.DiscordUser;
+  defaultValue: string | null;
+  minValues: number | null;
+  maxValues: number | null;
+}
+
+export type PluginConfigOptionJSON =
+  | StringPluginConfigOptionJSON
+  | BooleanPluginConfigOptionJSON
+  | DiscordChannelPluginConfigOptionJSON
+  | DiscordUserPluginConfigOptionJSON;

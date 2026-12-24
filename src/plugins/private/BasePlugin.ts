@@ -1,3 +1,4 @@
+import PluginConfigManager from './configs/PluginConfigManager.ts';
 import { BaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type Application from '../../Application.ts';
 import type PluginMetadata from './PluginMetadata.ts';
@@ -13,9 +14,14 @@ import type { DiscordManagerWithClient, WithPlugin } from 'Hypixel-Discord-Guild
 
 abstract class BasePlugin<Plugin extends BasePlugin<Plugin>> extends BaseManager {
   abstract readonly metadata: PluginMetadata;
-
+  #config: PluginConfigManager | undefined;
   constructor(readonly application: Application) {
     super();
+  }
+
+  get config(): PluginConfigManager {
+    this.#config ??= new PluginConfigManager(this.application, this.metadata);
+    return this.#config;
   }
 
   abstract registerExtensions(): Promise<void>;

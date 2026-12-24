@@ -1,4 +1,6 @@
 import zod from 'zod';
+// eslint-disable-next-line HypixelDiscordGuildChatBridge/enforce-no-relative-package-imports
+import { PluginConfigValueType } from './plugins.ts';
 
 export interface DatabaseMigrationFile {
   start: number;
@@ -27,7 +29,14 @@ export const DatabaseBoolean = zod
 export const DatabasePlugin = BaseDatabaseItem.extend({ enabled: DatabaseBoolean });
 export type DatabasePlugin = zod.infer<typeof DatabasePlugin>;
 
-export type DatabaseItem = DatabasePlugin;
+export const DatabasePluginConfigValue = BaseDatabaseItem.extend({
+  configKey: zod.string(),
+  type: zod.enum(PluginConfigValueType),
+  value: zod.string()
+});
+export type DatabasePluginConfigValue = zod.infer<typeof DatabasePluginConfigValue>;
+
+export type DatabaseItem = DatabasePlugin | DatabasePluginConfigValue;
 
 export const DatabaseItemNames = ['plugin'] as const;
 export type DatabaseItemName = (typeof DatabaseItemNames)[number];

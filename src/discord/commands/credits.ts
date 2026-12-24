@@ -6,12 +6,15 @@ import {
   ButtonBuilder,
   ButtonStyle,
   type ChatInputCommandInteraction,
-  MessageFlags,
-  TextDisplayBuilder
+  MessageFlags
 } from 'discord.js';
 import { CommonDevs, getParsedMiscCredits } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { DevTypes } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import { PatchedContainerBuilder, ViewSourceCodeButton } from '../private/ComponentHelper.ts';
+import {
+  PatchedContainerBuilder,
+  PatchedTextDisplayBuilder,
+  ViewSourceCodeButton
+} from '../private/ComponentHelper.ts';
 import { convertDevDataToName } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type { InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
@@ -23,32 +26,27 @@ class CreditsCommand extends DiscordCommand {
   static CreditsComponent(ownerId: string): NonNullable<BaseMessageOptions['components']> {
     return [
       new PatchedContainerBuilder()
-        .addTextDisplayComponents(new TextDisplayBuilder().setContent('# Credits'))
+        .addTextDisplayComponents(new PatchedTextDisplayBuilder().setContent('# Credits'))
         .addTextDisplayComponents(
           ...DevTypes.filter((type) => Object.values(CommonDevs).filter((data) => data.type === type).length > 0).map(
             (type) =>
-              new TextDisplayBuilder().setContent(
-                [
-                  `## ${type}`,
-                  ...Object.values(CommonDevs)
-                    .filter((data) => data.type === type)
-                    .sort((a, b) => a.displayName.localeCompare(b.displayName))
-                    .map(
-                      (dev) =>
-                        `${convertDevDataToName(dev, true)} - [Github](<https://github.com/${dev.githubUsername}>)`
-                    )
-                ].join('\n')
-              )
+              new PatchedTextDisplayBuilder().setContent([
+                `## ${type}`,
+                ...Object.values(CommonDevs)
+                  .filter((data) => data.type === type)
+                  .sort((a, b) => a.displayName.localeCompare(b.displayName))
+                  .map(
+                    (dev) => `${convertDevDataToName(dev, true)} - [Github](<https://github.com/${dev.githubUsername}>)`
+                  )
+              ])
           )
         )
         .addTextDisplayComponents(
-          new TextDisplayBuilder().setContent(
-            [
-              '## Misc',
-              'Below are some tools/projects that this bot utilizes to stay a float',
-              ...getParsedMiscCredits()
-            ].join('\n')
-          )
+          new PatchedTextDisplayBuilder().setContent([
+            '## Misc',
+            'Below are some tools/projects that this bot utilizes to stay a float',
+            ...getParsedMiscCredits()
+          ])
         ),
 
       new ActionRowBuilder<ButtonBuilder>().addComponents(

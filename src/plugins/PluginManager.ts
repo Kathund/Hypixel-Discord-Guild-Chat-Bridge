@@ -6,7 +6,8 @@ import type BasePlugin from './private/BasePlugin.ts';
 
 class PluginManager extends BaseManager {
   readonly #plugins = new ExtensionRegistry<BasePlugin<any>>();
-  readonly #pluginDirectories = new Map<string, { id: string; directory: URL; entryFile: string }>();
+  readonly #pluginDirectories = new Map<string, { id: string; directory: URL; entryFile: string; builtIn: boolean }>();
+  readonly #enabledByDefaultBuiltIns = new Set(['bridgeChats']);
   readonly #registeredPlugins = new Set<string>();
   readonly #startedPlugins = new Set<string>();
   private discovered: boolean = false;
@@ -19,7 +20,10 @@ class PluginManager extends BaseManager {
     for (const [lookupId, descriptor] of this.#pluginDirectories) {
       try {
         const plugin = await this.loadPlugin(lookupId);
-        if (this.application.database.getPlugin(descriptor.id).enabled) await this.registerPluginExtensions(plugin);
+        const enabledByDefault = descriptor.builtIn && this.#enabledByDefaultBuiltIns.has(descriptor.id);
+        if (this.application.database.getPlugin(descriptor.id, enabledByDefault).enabled) {
+          await this.registerPluginExtensions(plugin);
+        }
       } catch (error: unknown) {
         await this.skipPlugin(lookupId, 'load', error);
       }
@@ -91,15 +95,25 @@ class PluginManager extends BaseManager {
 
   private async discoverPlugins(): Promise<void> {
     if (this.discovered) return;
-    const root = new URL('../../plugins/', import.meta.url);
+    const roots = [
+      { directory: new URL('./inBuilt/', import.meta.url), builtIn: true },
+      { directory: new URL('../../plugins/', import.meta.url), builtIn: false }
+    ];
     const entryFile = import.meta.filename.endsWith('.ts') ? 'index.ts' : 'index.js';
-    const files = await readdirSafe(root, { recursive: true, encoding: 'utf-8' });
-    for (const file of files.filter((name) => name.endsWith(`/${entryFile}`))) {
-      const directoryPath = file.slice(0, -entryFile.length);
-      const folder = directoryPath.split('/').filter(Boolean).at(-1);
-      if (!folder) continue;
-      if (this.#pluginDirectories.has(folder)) throw new Error(`Duplicate plugin directory identifier: ${folder}`);
-      this.#pluginDirectories.set(folder, { id: folder, directory: new URL(directoryPath, root), entryFile });
+    for (const root of roots) {
+      const files = await readdirSafe(root.directory, { recursive: true, encoding: 'utf-8' });
+      for (const file of files.filter((name) => name.endsWith(`/${entryFile}`))) {
+        const directoryPath = file.slice(0, -entryFile.length);
+        const folder = directoryPath.split('/').filter(Boolean).at(-1);
+        if (!folder) continue;
+        if (this.#pluginDirectories.has(folder)) throw new Error(`Duplicate plugin directory identifier: ${folder}`);
+        this.#pluginDirectories.set(folder, {
+          id: folder,
+          directory: new URL(directoryPath, root.directory),
+          entryFile,
+          builtIn: root.builtIn
+        });
+      }
     }
     this.discovered = true;
   }

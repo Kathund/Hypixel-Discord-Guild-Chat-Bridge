@@ -7,10 +7,13 @@ import {
   ButtonBuilder,
   ButtonStyle,
   type ChatInputCommandInteraction,
-  MessageFlags,
-  TextDisplayBuilder
+  MessageFlags
 } from 'discord.js';
-import { PatchedContainerBuilder, ViewSourceCodeButton } from '../private/ComponentHelper.ts';
+import {
+  PatchedContainerBuilder,
+  PatchedTextDisplayBuilder,
+  ViewSourceCodeButton
+} from '../private/ComponentHelper.ts';
 import type { InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 class InformationCommand extends DiscordCommand {
@@ -35,25 +38,23 @@ class InformationCommand extends DiscordCommand {
     return [
       new PatchedContainerBuilder()
         .addTextDisplayComponents(
-          new TextDisplayBuilder().setContent(`# ${Application.package.name}`),
-          new TextDisplayBuilder().setContent(Application.package.description)
+          new PatchedTextDisplayBuilder().setContent(`# ${Application.package.name}`),
+          new PatchedTextDisplayBuilder().setContent(Application.package.description)
         )
         .addTextDisplayComponents(
-          new TextDisplayBuilder().setContent(
-            [
-              '## Runtime Info',
-              ...[
-                { name: 'Version', value: Application.package.version },
-                { name: 'Online since', value: `<t:${startTime}:F> (<t:${startTime}:R>)`, format: false },
-                { name: 'Git Hash', value: commit ?? 'UNKNOWN' },
-                {
-                  name: 'Is Git Dirty',
-                  value: dirty !== null ? (dirty ? ':white_check_mark: Yes' : ':x: No') : 'UNKNOWN',
-                  format: false
-                }
-              ].map((line) => this.formatInformation(line))
-            ].join('\n')
-          )
+          new PatchedTextDisplayBuilder().setContent([
+            '## Runtime Info',
+            ...[
+              { name: 'Version', value: Application.package.version },
+              { name: 'Online since', value: `<t:${startTime}:F> (<t:${startTime}:R>)`, format: false },
+              { name: 'Git Hash', value: commit ?? 'UNKNOWN' },
+              {
+                name: 'Is Git Dirty',
+                value: dirty !== null ? (dirty ? ':white_check_mark: Yes' : ':x: No') : 'UNKNOWN',
+                format: false
+              }
+            ].map((line) => this.formatInformation(line))
+          ])
         ),
       new ActionRowBuilder<ButtonBuilder>().addComponents(
         new ButtonBuilder()

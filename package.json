@@ -17,6 +17,10 @@
   "main": "build/index.js",
   "exports": {
     ".": "./build/index.js",
+    "./Application": {
+      "types": "./build/src/Application.d.ts",
+      "import": "./build/src/Application.js"
+    },
     "./Core": {
       "types": "./build/src/core/index.d.ts",
       "import": "./build/src/core/index.js"

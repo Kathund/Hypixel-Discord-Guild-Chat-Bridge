@@ -40,7 +40,12 @@ class FullDatabasePlugin<PluginType extends BasePlugin<PluginType>> extends Base
       new ButtonBuilder()
         .setLabel(`${this.enabled ? 'Disable' : 'Enable'} Plugin`)
         .setStyle(this.enabled ? ButtonStyle.Danger : ButtonStyle.Success)
-        .setCustomId(`togglePluginState:${this.id}`)
+        .setCustomId(`togglePluginState:${this.id}`),
+      new ButtonBuilder()
+        .setLabel('Configure Plugin')
+        .setStyle(ButtonStyle.Danger)
+        .setCustomId(`configPlugin:${this.id}`)
+        .setDisabled(!this.enabled || this.plugin.metadata.config === null)
     ];
 
     if (this.plugin.metadata.link) {

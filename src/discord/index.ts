@@ -2,6 +2,7 @@
 /* eslint-disable no-inline-comments */
 /* eslint-disable @stylistic/max-len */
 
+export type { default as ConfigPluginButton } from './buttons/plugins/configPlugin.ts'; // GENERATED_LINE
 export type { default as RefreshDataButton } from './buttons/database/refreshData.ts'; // GENERATED_LINE
 export type { default as TogglePluginStateButton } from './buttons/plugins/togglePluginState.ts'; // GENERATED_LINE
 export type { default as ViewCreditsButton } from './buttons/viewCredits.ts'; // GENERATED_LINE
@@ -10,6 +11,10 @@ export type { default as ViewInformationButton } from './buttons/viewInformation
 export type { default as CreditsCommand } from './commands/credits.ts'; // GENERATED_LINE
 export type { default as InformationCommand } from './commands/information.ts'; // GENERATED_LINE
 export type { default as ManagePluginsCommand } from './commands/admin/managePlugins.ts'; // GENERATED_LINE
+
+export type { default as ConfigPluginModal } from './modals/configPlugin.ts'; // GENERATED_LINE
+
+export type { default as ConfigPluginStringSelectMenu } from './stringSelectMenus/configPlugin.ts'; // GENERATED_LINE
 
 export * from './private/ComponentHelper.ts';
 

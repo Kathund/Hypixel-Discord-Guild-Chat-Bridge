@@ -1,11 +1,11 @@
 import ConfigPath from './configPath.ts';
 import { BaseConfigManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
-import { Config, type JsonObject, type MigrationMap } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import { Config, ConfigChangeType, type JsonObject, type MigrationMap } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { readFile, writeFile } from 'node:fs/promises';
 
 class ConfigManager extends BaseConfigManager<Config> {
   protected readonly schema = Config;
-  protected readonly versions: Record<number, MigrationMap> = {};
+  protected readonly versions: Record<number, MigrationMap> = { 2: { bridge: { change: ConfigChangeType.Delete } } };
 
   private readonly defaultConfigPath = 'config.example.json';
 

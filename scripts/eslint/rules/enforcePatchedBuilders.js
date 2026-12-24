@@ -2,11 +2,14 @@ import { AST_NODE_TYPES, ESLintUtils } from '@typescript-eslint/utils';
 
 const createRule = ESLintUtils.RuleCreator((name) => name);
 const replacers = {
-  EmbedBuilder: 'PatchedEmbedBuilder',
+  ChannelSelectMenuBuilder: 'PatchedChannelSelectMenuBuilder',
   ContainerBuilder: 'PatchedContainerBuilder',
-  TextInputBuilder: 'PatchedTextInputBuilder',
+  EmbedBuilder: 'PatchedEmbedBuilder',
   LabelBuilder: 'PatchedLabelBuilder',
-  ModalBuilder: 'PatchedModalBuilder'
+  ModalBuilder: 'PatchedModalBuilder',
+  TextDisplayBuilder: 'PatchedTextDisplayBuilder',
+  TextInputBuilder: 'PatchedTextInputBuilder',
+  UserSelectMenuBuilder: 'PatchedUserSelectMenuBuilder'
 };
 
 export default createRule({

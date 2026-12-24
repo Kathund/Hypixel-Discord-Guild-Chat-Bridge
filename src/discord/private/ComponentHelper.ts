@@ -3,9 +3,11 @@ import {
   type APIEmbed,
   type APIEmbedField,
   type APILabelComponent,
+  type APITextDisplayComponent,
   type APITextInputComponent,
   ButtonBuilder,
   ButtonStyle,
+  ChannelSelectMenuBuilder,
   type ColorResolvable,
   ContainerBuilder,
   EmbedBuilder,
@@ -15,8 +17,10 @@ import {
   ModalBuilder,
   type RGBTuple,
   type RestOrArray,
+  TextDisplayBuilder,
   TextInputBuilder,
-  TextInputStyle
+  TextInputStyle,
+  UserSelectMenuBuilder
 } from 'discord.js';
 import { ConfigDiscordEmbedsColors } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { EmbedStyles } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
@@ -34,6 +38,12 @@ import type {
 
 const config = JSON.parse(readFileSync(ConfigPath, 'utf-8'));
 
+export class PatchedTextDisplayBuilder extends TextDisplayBuilder {
+  override setContent(content: string | string[]): this {
+    return super.setContent(Array.isArray(content) ? content.join('\n') : content);
+  }
+}
+
 export class PatchedContainerBuilder extends ContainerBuilder {
   constructor() {
     super();
@@ -49,18 +59,96 @@ export class PatchedContainerBuilder extends ContainerBuilder {
     if (typeof color === 'string') return super.setAccentColor(hexToRgb(color as HexColorString));
     return super.setAccentColor(color);
   }
+
+  override addTextDisplayComponents(
+    ...components: RestOrArray<
+      | APITextDisplayComponent
+      | PatchedTextDisplayBuilder
+      | ((builder: PatchedTextDisplayBuilder) => PatchedTextDisplayBuilder)
+    >
+  ): this {
+    const normalized = components.flat().map((component) => {
+      if (typeof component === 'function') return component(new PatchedTextDisplayBuilder());
+      if (component instanceof PatchedTextDisplayBuilder) return component;
+      return new PatchedTextDisplayBuilder(component);
+    });
+    super.addTextDisplayComponents(...normalized);
+    return this;
+  }
 }
 
 export class PatchedTextInputBuilder extends TextInputBuilder {
+  override setValue(value: string | undefined): this {
+    if (value === undefined) return this;
+    return super.setValue(value);
+  }
+
+  override setMinLength(minLength: number | undefined): this {
+    if (minLength === undefined) return this;
+    return super.setMinLength(minLength);
+  }
+
+  override setMaxLength(maxLength: number | undefined): this {
+    if (maxLength === undefined) return this;
+    return super.setMaxLength(maxLength);
+  }
+
+  override setRequired(required?: boolean | undefined): this {
+    if (required === undefined) return super.setRequired(false);
+    return super.setRequired(required);
+  }
+
   override toJSON(): APITextInputComponent {
     if (this.data.style === undefined) this.setStyle(TextInputStyle.Short);
     return super.toJSON();
   }
 }
 
+export class PatchedChannelSelectMenuBuilder extends ChannelSelectMenuBuilder {
+  override setMinValues(minValues: number | undefined): this {
+    if (minValues === undefined) return this;
+    return super.setMinValues(minValues);
+  }
+
+  override setMaxValues(maxValues: number | undefined): this {
+    if (maxValues === undefined) return this;
+    return super.setMaxValues(maxValues);
+  }
+
+  override setRequired(required?: boolean | undefined): this {
+    if (required === undefined) return super.setRequired(false);
+    return super.setRequired(required);
+  }
+}
+
+export class PatchedUserSelectMenuBuilder extends UserSelectMenuBuilder {
+  override setMinValues(minValues: number | undefined): this {
+    if (minValues === undefined) return this;
+    return super.setMinValues(minValues);
+  }
+
+  override setMaxValues(maxValues: number | undefined): this {
+    if (maxValues === undefined) return this;
+    return super.setMaxValues(maxValues);
+  }
+
+  override setRequired(required?: boolean | undefined): this {
+    if (required === undefined) return super.setRequired(false);
+    return super.setRequired(required);
+  }
+}
+
 export class PatchedLabelBuilder extends LabelBuilder {
   override setTextInputComponent(input: PatchedTextInputBuilder): this {
     return super.setTextInputComponent(input);
+  }
+
+  override setChannelSelectMenuComponent(input: ChannelSelectMenuBuilder): this {
+    return super.setChannelSelectMenuComponent(input);
+  }
+
+  override setUserSelectMenuComponent(input: PatchedUserSelectMenuBuilder): this {
+    return super.setUserSelectMenuComponent(input);
   }
 }
 
@@ -127,7 +215,7 @@ export class PatchedEmbedBuilder extends EmbedBuilder {
     return super.setColor(color as ColorResolvable);
   }
 
-  setDevFooter(data: DevName | DevData | null, message: string = 'Consider checking out /about'): this {
+  setDevFooter(data: DevName | DevData | null, message: string = 'Consider checking out /information'): this {
     if (data === null) return this.setFooter(null);
     const dev = getDevData(data);
     const { displayName, discord, avatarURL } = dev;

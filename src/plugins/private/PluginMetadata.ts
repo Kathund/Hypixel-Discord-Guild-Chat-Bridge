@@ -1,3 +1,4 @@
+import PluginConfigBuilder from './configs/PluginConfigBuilder.ts';
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { convertDevDataToName, getDevData, toCamelCase } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type { PluginMetadataJSON } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
@@ -8,6 +9,7 @@ class PluginMetadata {
   #description: PluginMetadataJSON['description'] = null;
   #version: PluginMetadataJSON['version'] = null;
   #link: PluginMetadataJSON['link'] = null;
+  #config: PluginConfigBuilder | null = null;
 
   setName(name: PluginMetadataJSON['name']): this {
     this.#name = name;
@@ -64,6 +66,21 @@ class PluginMetadata {
     return this.#link;
   }
 
+  setConfig(input: PluginConfigBuilder | ((builder: PluginConfigBuilder) => PluginConfigBuilder) | null): this {
+    if (input === null) this.#config = null;
+    else this.#config = input instanceof PluginConfigBuilder ? input : input(new PluginConfigBuilder());
+    return this;
+  }
+
+  get config(): PluginMetadataJSON['config'] {
+    return this.#config?.options ?? null;
+  }
+
+  toHuman(name: string, value: string | boolean | undefined): string {
+    if (!this.#config) throw new HypixelDiscordGuildChatBridgeError('Plugin config is not initialized');
+    return this.#config.toHuman(name, value);
+  }
+
   toJSON(): PluginMetadataJSON {
     return {
       name: this.name,
@@ -71,7 +88,8 @@ class PluginMetadata {
       author: this.author,
       description: this.description,
       version: this.version,
-      link: this.link
+      link: this.link,
+      config: this.config
     };
   }
 }

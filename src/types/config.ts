@@ -64,14 +64,6 @@ export const ConfigAPI = zod
   .object({ hypixel: ConfigAPIHypixel, mowojang: ConfigAPIMowojang })
   .meta({ description: "Configuration options for API's used inside of the bot" });
 
-export const ConfigBridgeChannel = zod.object({ channel: ConfigDiscordChannelIdGenerate, enabled: zod.boolean() });
-export const ConfigBridgeChannels = zod
-  .object({ debug: ConfigBridgeChannel, guild: ConfigBridgeChannel, officer: ConfigBridgeChannel })
-  .meta({ description: 'Configuration options for the bridge channels' });
-export const ConfigBridge = zod
-  .object({ channels: ConfigBridgeChannels })
-  .meta({ description: 'Configuration options for the chat bridge' });
-
 export const ConfigDiscordEmbedsColors = zod.enum(['Blue', 'Gray', 'Green', 'Pink', 'Red', 'Yellow']);
 export type ConfigDiscordEmbedsColors = zod.infer<typeof ConfigDiscordEmbedsColors>;
 export const ConfigDiscordRoles = zod
@@ -139,7 +131,6 @@ export const Config = zod.object({
     .positive()
     .meta({ description: '!IMPORTANT DO NOT TOUCH\nConfig format version number' }),
   API: ConfigAPI,
-  bridge: ConfigBridge,
   discord: ConfigDiscord,
   minecraft: ConfigMinecraft,
   logger: ConfigLogger,

@@ -1,6 +1,6 @@
 {
   "$schema": "./docs/config.schema.json",
-  "configVersion": 1,
+  "configVersion": 2,
   "API": {
     "hypixel": {
       "key": "HYPIXEL_API_KEY",
@@ -8,22 +8,6 @@
     },
     "mowojang": {
       "baseURL": null
-    }
-  },
-  "bridge": {
-    "channels": {
-      "debug": {
-        "channel": null,
-        "enabled": true
-      },
-      "guild": {
-        "channel": null,
-        "enabled": true
-      },
-      "officer": {
-        "channel": null,
-        "enabled": true
-      }
     }
   },
   "discord": {
