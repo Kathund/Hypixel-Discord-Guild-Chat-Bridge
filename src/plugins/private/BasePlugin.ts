@@ -34,7 +34,7 @@ abstract class BasePlugin<Plugin extends BasePlugin<Plugin>> extends BaseManager
         if (property === 'plugin') return true;
         return Reflect.set(target, property, value, receiver);
       }
-    }) as unknown as WithPlugin<DiscordManagerWithClient, Plugin>;
+    }) as WithPlugin<DiscordManagerWithClient, Plugin>;
   }
 
   private createScriptManagerWithPlugin(plugin: Plugin): WithPlugin<ScriptManager, Plugin> {
@@ -47,7 +47,7 @@ abstract class BasePlugin<Plugin extends BasePlugin<Plugin>> extends BaseManager
         if (property === 'plugin') return true;
         return Reflect.set(target, property, value, receiver);
       }
-    }) as unknown as WithPlugin<ScriptManager, Plugin>;
+    }) as WithPlugin<ScriptManager, Plugin>;
   }
 
   protected registerDiscordCommand(

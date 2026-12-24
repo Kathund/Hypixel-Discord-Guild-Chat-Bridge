@@ -11,7 +11,7 @@ export interface PluginMetadataJSON {
   link: string | null;
 }
 
-export type WithPlugin<T, Plugin extends BasePlugin<Plugin>> = T & Plugin;
+export type WithPlugin<T, Plugin extends BasePlugin<Plugin>> = T & { plugin: Plugin };
 
 export function isPluginEntry(relativePath: string): boolean {
   return relativePath === basename(relativePath) || /^index\.(?:js|ts)$/u.test(basename(relativePath));

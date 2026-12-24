@@ -22,9 +22,9 @@ import {
 import { execSync } from 'node:child_process';
 import type {
   Config,
-  EmbedHelperField,
   LifecycleState,
   MaintainerDevData,
+  PatchedEmbedBuilderField,
   RuntimeInformation,
   ValidErrors
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
@@ -123,7 +123,7 @@ class Application {
     return await axios.request<T>({ ...config, url, method: config.method ?? 'GET', headers });
   }
 
-  async logError(error: ValidErrors, extraData: EmbedHelperField[] = []) {
+  async logError(error: ValidErrors, extraData: PatchedEmbedBuilderField[] = []) {
     console.error(error);
     if (!this.discord.isClientOnline()) return;
 

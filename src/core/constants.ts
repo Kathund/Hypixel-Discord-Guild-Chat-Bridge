@@ -1,7 +1,7 @@
 import type { CreditData, DevData, EmbedStyleData } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 export const EmbedStyles = {
-  Generic: { color: 'Blue' },
+  Generic: { color: 'Blue', footer: 'Kathund' },
   Warning: { author: { name: 'An Warning has occurred' }, color: 'Yellow', footer: 'Kathund' },
   Error: { author: { name: 'An Error has occurred' }, color: 'Red', footer: 'Kathund' },
   Success: { author: { name: 'Success' }, color: 'Green', footer: 'Kathund' },

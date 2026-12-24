@@ -1,16 +1,11 @@
 import {
   BasicInteractionMetadata,
   DiscordButton,
+  PatchedLabelBuilder,
+  PatchedModalBuilder,
   PatchedTextInputBuilder
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
-import {
-  type ButtonInteraction,
-  ComponentType,
-  LabelBuilder,
-  type Message,
-  ModalBuilder,
-  TextInputStyle
-} from 'discord.js';
+import { type ButtonInteraction, ComponentType, type Message, TextInputStyle } from 'discord.js';
 import {
   type DiscordManagerWithClient,
   InteractionResponse,
@@ -38,11 +33,11 @@ class SetScoreDataButton extends DiscordButton<WithPlugin<DiscordManagerWithClie
   override async execute(interaction: InteractionWithGuild<ButtonInteraction>) {
     const { currentScore, changeAmount } = this.getScoreDataFromMessage(interaction.message);
     await interaction.showModal(
-      new ModalBuilder()
+      new PatchedModalBuilder()
         .setTitle('Modifying Current Score Data')
         .setCustomId('setScoreData')
         .addLabelComponents(
-          new LabelBuilder()
+          new PatchedLabelBuilder()
             .setLabel('Current Score')
             .setTextInputComponent(
               new PatchedTextInputBuilder()
@@ -50,7 +45,7 @@ class SetScoreDataButton extends DiscordButton<WithPlugin<DiscordManagerWithClie
                 .setValue(currentScore.toString())
                 .setRequired(true)
             ),
-          new LabelBuilder()
+          new PatchedLabelBuilder()
             .setLabel('Change Amount')
             .setTextInputComponent(
               new PatchedTextInputBuilder()

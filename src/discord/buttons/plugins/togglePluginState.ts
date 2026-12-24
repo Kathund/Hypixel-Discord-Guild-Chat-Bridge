@@ -3,7 +3,7 @@ import DiscordButton from '../../private/interactions/DiscordButton.ts';
 import { type ButtonInteraction, MessageFlags } from 'discord.js';
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import { SuccessEmbed } from '../../private/EmbedHelper.ts';
+import { SuccessEmbed } from '../../private/ComponentHelper.ts';
 
 class TogglePluginStateButton extends DiscordButton {
   override readonly metadata = new BasicInteractionMetadata('togglePluginState')

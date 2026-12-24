@@ -34,11 +34,11 @@ import type {
   Config,
   DiscordManagerWithClient,
   DiscordManagerWithGuild,
-  EmbedHelperField,
   InteractionTypes,
   MinecraftGuildMessageEvent,
   MinecraftMessageEvent,
   MinecraftOfficerMessageEvent,
+  PatchedEmbedBuilderField,
   ValidErrors
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
@@ -184,8 +184,8 @@ class DiscordManager extends BaseManager {
     if (interaction.isContextMenuCommand()) await this.contextMenuHandler.onInteraction(interaction);
   }
 
-  private getErrorContext(context: InteractionTypes | Message | null = null): EmbedHelperField[] {
-    const extraData: EmbedHelperField[] = [];
+  private getErrorContext(context: InteractionTypes | Message | null = null): PatchedEmbedBuilderField[] {
+    const extraData: PatchedEmbedBuilderField[] = [];
     if (!context) return extraData;
     if (context instanceof BaseInteraction) {
       extraData.push({ name: 'Source', value: 'Discord Interaction' });
@@ -212,7 +212,7 @@ class DiscordManager extends BaseManager {
   async handleError(
     error: ValidErrors,
     context: InteractionTypes | Message | null = null,
-    extraErrorData: EmbedHelperField[] = [],
+    extraErrorData: PatchedEmbedBuilderField[] = [],
     metadata: BasicInteractionMetadata | DiscordCommandMetadata | null = null
   ) {
     extraErrorData.push(...this.getErrorContext(context));

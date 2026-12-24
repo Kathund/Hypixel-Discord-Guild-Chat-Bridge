@@ -4,7 +4,7 @@ import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-B
 import type DatabaseManager from '../DatabaseManager.ts';
 import type { BasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Plugins';
 import type { DatabasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import type { EmbedHelper } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import type { PatchedEmbedBuilder } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 
 class FullDatabasePlugin<PluginType extends BasePlugin<PluginType>> extends BaseParsedDatabaseItem<DatabasePlugin> {
   readonly #enabled: DatabasePlugin['enabled'];
@@ -23,7 +23,7 @@ class FullDatabasePlugin<PluginType extends BasePlugin<PluginType>> extends Base
     return pluginData;
   }
 
-  override toEmbed(): EmbedHelper {
+  override toEmbed(): PatchedEmbedBuilder {
     const embed = super
       .toEmbed()
       .setTitle('Showing Plugin Data')

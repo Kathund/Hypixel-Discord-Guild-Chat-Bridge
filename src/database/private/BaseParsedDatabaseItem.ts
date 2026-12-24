@@ -1,5 +1,9 @@
 import { ActionRowBuilder, type BaseMessageOptions, type ButtonBuilder, type GuildMember, Role } from 'discord.js';
-import { CreateRefreshDataButton, CreateViewJSONButton, EmbedHelper } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import {
+  CreateRefreshDataButton,
+  CreateViewJSONButton,
+  PatchedEmbedBuilder
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type DatabaseManager from '../DatabaseManager.ts';
 import type { AutocompleteOption, BaseDatabaseItem, DatabaseItemName } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
@@ -45,8 +49,8 @@ abstract class BaseParsedDatabaseItem<DatabaseType> {
     return { name: this.id, value: this.id };
   }
 
-  toEmbed(): EmbedHelper {
-    return new EmbedHelper()
+  toEmbed(): PatchedEmbedBuilder {
+    return new PatchedEmbedBuilder()
       .setStyle('DataInfo')
       .addFields(
         { name: 'ID', value: this.id, format: 'Block' },

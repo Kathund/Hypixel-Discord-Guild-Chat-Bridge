@@ -93,7 +93,7 @@ export interface EmbedStyleData {
   timestamp?: Date | number | 'Now';
 }
 
-export type EmbedHelperValueFormatter =
+export type PatchedEmbedBuilderValueFormatter =
   | 'Small Block'
   | 'Block'
   | 'Timestamp'
@@ -105,7 +105,7 @@ export type EmbedHelperValueFormatter =
   | 'Number'
   | 'Number Block'
   | 'Number Small Block';
-export type EmbedHelperField =
+export type PatchedEmbedBuilderField =
   | (APIEmbedField & { format?: 'Small Block' | 'Block' })
   | (Omit<APIEmbedField, 'value'> & {
       value: number;

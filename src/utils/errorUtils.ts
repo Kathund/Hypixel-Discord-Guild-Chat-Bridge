@@ -5,7 +5,7 @@ import {
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import { DiscordjsError } from 'discord.js';
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
-import type { EmbedHelperField, ValidErrors } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import type { PatchedEmbedBuilderField, ValidErrors } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 
 export function getErrorString(error: Error): string {
   const message = error.toString();
@@ -36,7 +36,7 @@ export function getCleanErrorEmbed(
   return embed;
 }
 
-export function getFullErrorEmbed(error: ValidErrors, extraData: EmbedHelperField[] = []): ErrorEmbed {
+export function getFullErrorEmbed(error: ValidErrors, extraData: PatchedEmbedBuilderField[] = []): ErrorEmbed {
   const errorStack = error instanceof Error ? (error.stack ?? error.message) : String(error ?? 'Unknown');
   return new ErrorEmbed()
     .setDescription(`\`\`\`${errorStack}\`\`\``)

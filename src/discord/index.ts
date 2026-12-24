@@ -12,9 +12,6 @@ export type { default as InformationCommand } from './commands/information.ts'; 
 export type { default as ManagePluginsCommand } from './commands/admin/managePlugins.ts'; // GENERATED_LINE
 
 export * from './private/ComponentHelper.ts';
-export * from './private/EmbedHelper.ts';
-
-export { default as EmbedHelper } from './private/EmbedHelper.ts';
 
 export { default as BasicInteractionData } from './private/interactions/basic/BasicInteractionData.ts';
 export { default as BasicInteractionMetadata } from './private/interactions/basic/BasicInteractionMetadata.ts';
