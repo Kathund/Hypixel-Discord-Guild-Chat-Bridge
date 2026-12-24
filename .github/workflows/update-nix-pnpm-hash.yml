@@ -15,9 +15,17 @@ jobs:
     name: Check for pnpm hash update inside of nix package
     runs-on: ubuntu-latest
     steps:
+      - name: Generate Kathund Utils App Token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.KATHUND_UTILS_APP_ID }}
+          private-key: ${{ secrets.KATHUND_UTILS_APP_PRIVATE_KEY }}
+
       - name: Git checkout
         uses: actions/checkout@v7
         with:
+          token: ${{ steps.app-token.outputs.token }}
           fetch-depth: 0
 
       - name: Install Nix
