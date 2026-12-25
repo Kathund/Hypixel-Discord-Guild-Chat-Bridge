@@ -11,6 +11,7 @@ class PluginMetadata {
   #link: PluginMetadataJSON['link'] = null;
   #config: PluginConfigBuilder | null = null;
   #enabledByDefault: PluginMetadataJSON['enabledByDefault'] = false;
+  #canBeDisabled: PluginMetadataJSON['canBeDisabled'] = true;
 
   setName(name: PluginMetadataJSON['name']): this {
     this.#name = name;
@@ -86,6 +87,15 @@ class PluginMetadata {
     return this.#enabledByDefault;
   }
 
+  setCanBeDisabled(canBeDisabled: PluginMetadataJSON['canBeDisabled']): this {
+    this.#canBeDisabled = canBeDisabled;
+    return this;
+  }
+
+  get canBeDisabled(): PluginMetadataJSON['canBeDisabled'] {
+    return this.#canBeDisabled;
+  }
+
   toHuman(name: string, value: string | boolean | undefined): string {
     if (!this.#config) throw new HypixelDiscordGuildChatBridgeError('Plugin config is not initialized');
     return this.#config.toHuman(name, value);
@@ -100,7 +110,8 @@ class PluginMetadata {
       version: this.version,
       link: this.link,
       config: this.config,
-      enabledByDefault: isInbuilt ? this.enabledByDefault : false
+      enabledByDefault: isInbuilt ? this.enabledByDefault : false,
+      canBeDisabled: isInbuilt ? this.canBeDisabled : true
     };
   }
 }

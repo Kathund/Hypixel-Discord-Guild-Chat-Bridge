@@ -25,7 +25,8 @@ class BridgeChatsPlugin extends BasePlugin<BridgeChatsPlugin> {
           option.setName('officer').setDescription('The discord channel you want to use for the officer channel')
         )
     )
-    .setEnabledByDefault(true);
+    .setEnabledByDefault(true)
+    .setCanBeDisabled(false);
 
   override registerExtensions(): Promise<void> {
     return Promise.resolve();

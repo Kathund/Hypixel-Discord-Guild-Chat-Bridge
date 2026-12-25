@@ -5,8 +5,8 @@ import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-B
 import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { SuccessEmbed } from '../../private/ComponentHelper.ts';
 
-class TogglePluginStateButton extends DiscordButton {
-  override readonly metadata = new BasicInteractionMetadata('togglePluginState')
+class DisablePluginButton extends DiscordButton {
+  override readonly metadata = new BasicInteractionMetadata('disablePlugin')
     .setResponse(InteractionResponse.Update)
     .setFetchGuildMember(false);
 
@@ -15,18 +15,17 @@ class TogglePluginStateButton extends DiscordButton {
     if (pluginId === undefined) throw new HypixelDiscordGuildChatBridgeError('Could not find this plugin?');
     const plugin = this.discord.application.database.getPlugin(pluginId);
     if (!plugin) throw new HypixelDiscordGuildChatBridgeError('Could not find this plugin?');
-    if (plugin.enabled) await this.discord.application.pluginManager.disablePlugin(plugin.id);
-    else await this.discord.application.pluginManager.enablePlugin(plugin.id);
+    if (!plugin.enabled) throw new HypixelDiscordGuildChatBridgeError('This plugin is already disabled');
+    const disabled = await this.discord.application.pluginManager.disablePlugin(plugin.id);
+    if (!disabled) throw new HypixelDiscordGuildChatBridgeError('This plugin cannot be disabled');
     await interaction.editReply(this.discord.application.database.getPlugin(pluginId).toMessageData());
     await interaction.followUp({
       embeds: [
-        new SuccessEmbed().setDescription(
-          `Successfully **${plugin.enabled ? 'Disabled' : 'Enabled'}** the ${plugin.plugin.metadata.name} plugin`
-        )
+        new SuccessEmbed().setDescription(`Successfully **Disabled** the ${plugin.plugin.metadata.name} plugin`)
       ],
       flags: MessageFlags.Ephemeral
     });
   }
 }
 
-export default TogglePluginStateButton;
+export default DisablePluginButton;

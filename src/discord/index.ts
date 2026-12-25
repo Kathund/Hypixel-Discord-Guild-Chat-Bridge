@@ -3,8 +3,9 @@
 /* eslint-disable @stylistic/max-len */
 
 export type { default as ConfigPluginButton } from './buttons/plugins/configPlugin.ts'; // GENERATED_LINE
+export type { default as DisablePluginButton } from './buttons/plugins/disablePlugin.ts'; // GENERATED_LINE
+export type { default as EnablePluginButton } from './buttons/plugins/enablePlugin.ts'; // GENERATED_LINE
 export type { default as RefreshDataButton } from './buttons/database/refreshData.ts'; // GENERATED_LINE
-export type { default as TogglePluginStateButton } from './buttons/plugins/togglePluginState.ts'; // GENERATED_LINE
 export type { default as ViewCreditsButton } from './buttons/viewCredits.ts'; // GENERATED_LINE
 export type { default as ViewInformationButton } from './buttons/viewInformation.ts'; // GENERATED_LINE
 

@@ -11,6 +11,7 @@ export interface PluginMetadataJSON {
   link: string | null;
   config: PluginConfigOptionJSON[] | null;
   enabledByDefault: boolean;
+  canBeDisabled: boolean;
 }
 
 export type WithPlugin<T, Plugin extends BasePlugin<Plugin>> = T & { plugin: Plugin };

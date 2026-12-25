@@ -73,13 +73,14 @@ class PluginManager extends BaseManager {
     const descriptor = this.#pluginDirectories.get(id);
     if (!descriptor) return false;
 
-    const plugin = this.#plugins.get(id);
-    if (plugin) {
-      if (this.#startedPlugins.delete(plugin.metadata.id)) await plugin.stop();
-      plugin.cleanup();
-      await this.unregisterPluginExtensions(plugin);
-      await this.application.discord.commandHandler.deployRegisteredCommands();
-    }
+    const plugin = this.#plugins.get(id) ?? (await this.loadPlugin(id));
+    if (!plugin.metadata.toJSON(descriptor.builtIn).canBeDisabled) return false;
+
+    if (this.#startedPlugins.delete(plugin.metadata.id)) await plugin.stop();
+    plugin.cleanup();
+    await this.unregisterPluginExtensions(plugin);
+    await this.application.discord.commandHandler.deployRegisteredCommands();
+
     this.application.database.updatePlugin({ id: descriptor.id, enabled: 0 });
     return true;
   }
