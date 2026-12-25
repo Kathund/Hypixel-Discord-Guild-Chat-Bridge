@@ -1,17 +1,9 @@
 import BasicInteractionMetadata from '../../private/interactions/basic/BasicInteractionMetadata.ts';
 import DiscordButton from '../../private/interactions/DiscordButton.ts';
-import {
-  ActionRowBuilder,
-  type ButtonInteraction,
-  MessageFlags,
-  SeparatorBuilder,
-  StringSelectMenuBuilder,
-  StringSelectMenuOptionBuilder
-} from 'discord.js';
+import { type ButtonInteraction, MessageFlags } from 'discord.js';
+import { CreatePluginConfigComponents } from '../../private/ComponentHelper.ts';
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import { PatchedContainerBuilder, PatchedTextDisplayBuilder } from '../../private/ComponentHelper.ts';
-import { titleCaseFromCamel } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 
 class ConfigPluginButton extends DiscordButton {
   override readonly metadata = new BasicInteractionMetadata('configPlugin')
@@ -27,40 +19,8 @@ class ConfigPluginButton extends DiscordButton {
     const configOptions = plugin.plugin.metadata.config ?? [];
     if (configOptions.length === 0) throw new HypixelDiscordGuildChatBridgeError('This plugin has no config options');
 
-    const container = new PatchedContainerBuilder().addTextDisplayComponents(
-      new PatchedTextDisplayBuilder().setContent(`# Editing plugin config for ${plugin.plugin.metadata.name}`)
-    );
-    configOptions.forEach((option) => {
-      const currentValue = this.discord.application.database.getPluginConfigValue(plugin.id, option);
-      const displayValue = plugin.plugin.metadata.toHuman(option.name, currentValue);
-      container
-        .addSeparatorComponents(new SeparatorBuilder())
-        .addTextDisplayComponents(
-          new PatchedTextDisplayBuilder().setContent([
-            `## ${titleCaseFromCamel(option.name)}`,
-            option.description ?? 'No description provided.',
-            `**Current value:** ${displayValue}`
-          ])
-        );
-    });
-
     await interaction.followUp({
-      components: [
-        container,
-        new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
-          new StringSelectMenuBuilder()
-            .setCustomId(interaction.customId)
-            .setPlaceholder('Select an option')
-            .setOptions(
-              configOptions.map((option) =>
-                new StringSelectMenuOptionBuilder()
-                  .setLabel(titleCaseFromCamel(option.name))
-                  .setValue(option.name)
-                  .setDescription(option.description ?? 'No description provided.')
-              )
-            )
-        )
-      ],
+      components: CreatePluginConfigComponents(plugin),
       flags: MessageFlags.IsComponentsV2,
       allowedMentions: { parse: [] }
     });

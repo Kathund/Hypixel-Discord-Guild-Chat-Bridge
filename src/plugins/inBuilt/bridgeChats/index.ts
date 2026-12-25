@@ -1,7 +1,7 @@
 import { BasePlugin, PluginMetadata } from 'Hypixel-Discord-Guild-Chat-Bridge/Plugins';
 import { ChannelType, Events, Message, type SendableChannels, type Webhook } from 'discord.js';
 import { CommonDevs, HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
-import { getFullUserDisplayName, safeListener, toError } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
+import { getFullUserDisplayName, safeListener, titleCase, toError } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type {
   MinecraftGuildMessageEvent,
   MinecraftMessageEvent,
@@ -90,7 +90,7 @@ class BridgeChatsPlugin extends BasePlugin<BridgeChatsPlugin> {
 
     try {
       return await channel.createWebhook({
-        name: `${type} Bridge Webhook`,
+        name: titleCase(`${type} Bridge Webhook`),
         avatar: CommonDevs.Kathund.avatarURL,
         reason: 'Create a webhook for the guild chat bridge'
       });

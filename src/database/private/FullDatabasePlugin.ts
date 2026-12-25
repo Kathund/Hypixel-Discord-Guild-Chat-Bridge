@@ -3,7 +3,7 @@ import { ActionRowBuilder, type BaseMessageOptions, ButtonBuilder, ButtonStyle }
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type DatabaseManager from '../DatabaseManager.ts';
 import type { BasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Plugins';
-import type { DatabasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import type { DatabasePlugin, PluginConfigOptionJSON } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type { PatchedEmbedBuilder } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 
 class FullDatabasePlugin<PluginType extends BasePlugin<PluginType>> extends BaseParsedDatabaseItem<DatabasePlugin> {
@@ -58,6 +58,10 @@ class FullDatabasePlugin<PluginType extends BasePlugin<PluginType>> extends Base
       embeds: [this.toEmbed()],
       components: [new ActionRowBuilder<ButtonBuilder>().addComponents(buttons), this.getGeneralButtonsRow('plugin')]
     };
+  }
+
+  getConfigValue(option: PluginConfigOptionJSON): string | boolean | undefined {
+    return this.manager.getPluginConfigValue(this.id, option);
   }
 
   override toJSON(): DatabasePlugin {

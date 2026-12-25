@@ -11,17 +11,22 @@ import type {
   DiscordUserSelectMenu
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import type { DiscordManagerWithClient, WithPlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import type { FullDatabasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Database';
 
 abstract class BasePlugin<Plugin extends BasePlugin<Plugin>> extends BaseManager {
   abstract readonly metadata: PluginMetadata;
-  #config: PluginConfigManager | undefined;
+  #config: PluginConfigManager<Plugin> | undefined;
   constructor(readonly application: Application) {
     super();
   }
 
-  get config(): PluginConfigManager {
-    this.#config ??= new PluginConfigManager(this.application, this.metadata);
+  get config(): PluginConfigManager<Plugin> {
+    this.#config ??= new PluginConfigManager<Plugin>(this);
     return this.#config;
+  }
+
+  get database(): FullDatabasePlugin<Plugin> {
+    return this.application.database.getPlugin<Plugin>(this.metadata.id);
   }
 
   abstract registerExtensions(): Promise<void>;

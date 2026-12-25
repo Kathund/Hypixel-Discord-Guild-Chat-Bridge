@@ -1,13 +1,9 @@
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { PluginConfigValueType } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import type Application from '../../../Application.ts';
-import type PluginMetadata from '../PluginMetadata.ts';
+import type BasePlugin from '../BasePlugin.ts';
 
-class PluginConfigManager {
-  constructor(
-    private readonly application: Application,
-    private readonly metadata: PluginMetadata
-  ) {}
+class PluginConfigManager<Plugin extends BasePlugin<Plugin>> {
+  constructor(private readonly plugin: BasePlugin<Plugin>) {}
 
   getBooleanOption(key: string, required?: true): boolean;
   getBooleanOption(key: string, required: false): boolean | undefined;
@@ -50,7 +46,7 @@ class PluginConfigManager {
   }
 
   private getOptionValue(key: string, type: PluginConfigValueType, required: boolean): string | boolean | undefined {
-    const option = this.metadata.config?.find((configOption) => configOption.name === key);
+    const option = this.plugin.metadata.config?.find((configOption) => configOption.name === key);
     if (!option) throw new HypixelDiscordGuildChatBridgeError(`Unknown plugin config option "${key}"`);
     if (option.type !== type) {
       throw new HypixelDiscordGuildChatBridgeError(
@@ -58,7 +54,7 @@ class PluginConfigManager {
       );
     }
 
-    const value = this.application.database.getPluginConfigValue(this.metadata.id, option);
+    const value = this.plugin.database.getConfigValue(option);
     if ((required || option.required) && (value === undefined || value === '')) {
       throw new HypixelDiscordGuildChatBridgeError(`Required plugin config option "${key}" has not been configured`);
     }

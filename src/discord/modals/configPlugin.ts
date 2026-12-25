@@ -1,16 +1,18 @@
 import BasicInteractionMetadata from '../private/interactions/basic/BasicInteractionMetadata.ts';
 import DiscordModal from '../private/interactions/DiscordModal.ts';
+import { CreatePluginConfigComponents } from '../private/ComponentHelper.ts';
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import {
   InteractionResponse,
   type InteractionWithGuild,
   PluginConfigValueType
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import { MessageFlags } from 'discord.js';
 import type { ModalSubmitInteraction } from 'discord.js';
 
 class ConfigPluginModal extends DiscordModal {
   override readonly metadata = new BasicInteractionMetadata('configPlugin')
-    .setResponse(InteractionResponse.Ephemeral)
+    .setResponse(InteractionResponse.Update)
     .setFetchGuildMember(false);
 
   override async execute(interaction: InteractionWithGuild<ModalSubmitInteraction>) {
@@ -34,7 +36,7 @@ class ConfigPluginModal extends DiscordModal {
         break;
       }
       case PluginConfigValueType.Boolean: {
-        const currentValue = this.discord.application.database.getPluginConfigValue(id, configValue);
+        const currentValue = plugin.getConfigValue(configValue);
         const value = this.getCheckbox(interaction, 'value', typeof currentValue === 'boolean' ? currentValue : false);
         this.discord.application.database.updatePluginConfigValue({ id, configKey, type: configValue.type, value });
         break;
@@ -57,7 +59,11 @@ class ConfigPluginModal extends DiscordModal {
         throw new HypixelDiscordGuildChatBridgeError('Invalid config value type');
     }
 
-    await interaction.editReply({ content: `Updated \`${configKey}\`.` });
+    await interaction.editReply({
+      components: CreatePluginConfigComponents(plugin),
+      flags: MessageFlags.IsComponentsV2,
+      allowedMentions: { parse: [] }
+    });
   }
 }
 

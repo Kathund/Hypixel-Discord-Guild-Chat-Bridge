@@ -34,7 +34,7 @@ class ConfigPluginSelect extends DiscordStringSelectMenu {
 
     const configValue = configOptions.find((option) => option.name === value);
     if (!configValue) throw new HypixelDiscordGuildChatBridgeError('Could not find this config value');
-    const configDefault = this.discord.application.database.getPluginConfigValue(plugin.id, configValue);
+    const configDefault = plugin.getConfigValue(configValue);
     const label = new PatchedLabelBuilder().setLabel(titleCaseFromCamel(value));
     if (configValue.description) label.setDescription(configValue.description);
     switch (configValue.type) {
