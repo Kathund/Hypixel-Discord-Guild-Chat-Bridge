@@ -7,7 +7,6 @@ import type BasePlugin from './private/BasePlugin.ts';
 class PluginManager extends BaseManager {
   readonly #plugins = new ExtensionRegistry<BasePlugin<any>>();
   readonly #pluginDirectories = new Map<string, { id: string; directory: URL; entryFile: string; builtIn: boolean }>();
-  readonly #enabledByDefaultBuiltIns = new Set(['bridgeChats']);
   readonly #registeredPlugins = new Set<string>();
   readonly #startedPlugins = new Set<string>();
   private discovered: boolean = false;
@@ -20,7 +19,7 @@ class PluginManager extends BaseManager {
     for (const [lookupId, descriptor] of this.#pluginDirectories) {
       try {
         const plugin = await this.loadPlugin(lookupId);
-        const enabledByDefault = descriptor.builtIn && this.#enabledByDefaultBuiltIns.has(descriptor.id);
+        const enabledByDefault = plugin.metadata.toJSON(descriptor.builtIn).enabledByDefault;
         if (this.application.database.getPlugin(descriptor.id, enabledByDefault).enabled) {
           await this.registerPluginExtensions(plugin);
         }

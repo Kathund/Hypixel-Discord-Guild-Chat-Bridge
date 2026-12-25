@@ -75,7 +75,10 @@ class FriendMessageHandler extends BaseManager {
   }
 
   isIncommingFriendRequestMessage(message: string): MemberWithRankRegexResult | null {
-    const match = /^Friend request from (?:\[(?<rank>.+)] )?(?<username>[a-zA-Z0-9_]+)/.exec(message);
+    const match =
+      /^Friend request from (?:\[(?<rank>.+)] )?(?<username>[a-zA-Z0-9_]+)\n\[ACCEPT\] - \[DENY\] - \[BLOCK\]*/.exec(
+        message
+      );
     const groups = match?.groups;
     if (!match || !groups || groups.username === undefined) {
       return null;

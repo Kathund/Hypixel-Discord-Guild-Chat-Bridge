@@ -10,6 +10,7 @@ class PluginMetadata {
   #version: PluginMetadataJSON['version'] = null;
   #link: PluginMetadataJSON['link'] = null;
   #config: PluginConfigBuilder | null = null;
+  #enabledByDefault: PluginMetadataJSON['enabledByDefault'] = false;
 
   setName(name: PluginMetadataJSON['name']): this {
     this.#name = name;
@@ -76,12 +77,21 @@ class PluginMetadata {
     return this.#config?.options ?? null;
   }
 
+  setEnabledByDefault(enabledByDefault: PluginMetadataJSON['enabledByDefault']): this {
+    this.#enabledByDefault = enabledByDefault;
+    return this;
+  }
+
+  get enabledByDefault(): PluginMetadataJSON['enabledByDefault'] {
+    return this.#enabledByDefault;
+  }
+
   toHuman(name: string, value: string | boolean | undefined): string {
     if (!this.#config) throw new HypixelDiscordGuildChatBridgeError('Plugin config is not initialized');
     return this.#config.toHuman(name, value);
   }
 
-  toJSON(): PluginMetadataJSON {
+  toJSON(isInbuilt: boolean = false): PluginMetadataJSON {
     return {
       name: this.name,
       id: this.id,
@@ -89,7 +99,8 @@ class PluginMetadata {
       description: this.description,
       version: this.version,
       link: this.link,
-      config: this.config
+      config: this.config,
+      enabledByDefault: isInbuilt ? this.enabledByDefault : false
     };
   }
 }

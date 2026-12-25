@@ -10,6 +10,7 @@ export interface PluginMetadataJSON {
   version: string | null;
   link: string | null;
   config: PluginConfigOptionJSON[] | null;
+  enabledByDefault: boolean;
 }
 
 export type WithPlugin<T, Plugin extends BasePlugin<Plugin>> = T & { plugin: Plugin };

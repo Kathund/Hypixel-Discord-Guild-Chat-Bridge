@@ -24,7 +24,8 @@ class BridgeChatsPlugin extends BasePlugin<BridgeChatsPlugin> {
         .addDiscordChannelOption((option) =>
           option.setName('officer').setDescription('The discord channel you want to use for the officer channel')
         )
-    );
+    )
+    .setEnabledByDefault(true);
 
   override registerExtensions(): Promise<void> {
     return Promise.resolve();
@@ -72,7 +73,8 @@ class BridgeChatsPlugin extends BasePlugin<BridgeChatsPlugin> {
     }
 
     const channel = await this.getChannel(type);
-    if (channel?.type !== ChannelType.GuildText) {
+    if (channel === null) return null;
+    if (channel.type !== ChannelType.GuildText) {
       throw new HypixelDiscordGuildChatBridgeError(`Channel "${type}" not found!`);
     }
 

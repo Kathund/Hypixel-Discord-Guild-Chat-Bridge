@@ -74,7 +74,7 @@ class Application {
         this.extensionsLoaded = true;
       }
       await this.discord.start();
-      // await this.minecraft.start();
+      await this.minecraft.start();
       await this.scripts.start();
       await this.pluginManager.start();
       this.state = 'running';
