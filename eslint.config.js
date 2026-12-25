@@ -1,10 +1,11 @@
+import discordjs from 'eslint-plugin-discordjs';
 import globals from 'globals';
 import importPlugin from 'eslint-plugin-import';
 import plugin from './scripts/eslint/plugin.js';
 import prettier from 'eslint-config-prettier';
 import sortImports from '@j4cobi/eslint-plugin-sort-imports';
 import stylistic from '@stylistic/eslint-plugin';
-import { configs } from 'typescript-eslint';
+import { configs, parser } from 'typescript-eslint';
 import { globalIgnores } from 'eslint/config';
 
 const inbuiltPackageNames = [
@@ -26,6 +27,31 @@ export default [
   importPlugin.flatConfigs.typescript,
   prettier,
   globalIgnores(['./build/']),
+  {
+    ignores: ['build/*'],
+    files: ['**/*.ts'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: { ...globals.es2022, ...globals.node },
+      parser,
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname }
+    },
+    plugins: { discordjs },
+    settings: { 'import/resolver': { typescript: true, node: true } },
+    rules: {
+      'discordjs/required-option-before-optional': 'error',
+      'discordjs/no-conflicting-button-props': 'error',
+      'discordjs/no-choices-and-autocomplete': 'error',
+      'discordjs/select-menu-min-exceeds-max': 'error',
+      'discordjs/require-components-v2-flag': 'error',
+      'discordjs/no-discord-limit-exceeded': 'error',
+      'discordjs/no-mixed-message-format': 'error',
+      'discordjs/require-button-props': 'error',
+      'discordjs/prefer-ephemeral-flag': 'warn',
+      'discordjs/valid-command-name': 'error'
+    }
+  },
   {
     ignores: ['build/*'],
     files: ['**/*.ts', '**/*.js'],

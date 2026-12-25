@@ -106,6 +106,7 @@
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-import-resolver-typescript": "4.4.6",
+    "eslint-plugin-discordjs": "0.2.3-next.0",
     "eslint-plugin-import": "2.32.0",
     "globals": "17.15.1",
     "markdown-table": "3.1.0",
