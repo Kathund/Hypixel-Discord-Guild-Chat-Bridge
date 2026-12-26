@@ -6,12 +6,8 @@
   "ignoreDeps": ["pnpm", "node", "typescript"],
   "labels": ["dependencies"],
   "packageRules": [
-    {
-      "commitMessagePrefix": "chore(deps):",
-      "matchCurrentVersion": "!/^0/",
-      "minimumReleaseAge": "1 days",
-      "matchUpdateTypes": ["minor", "patch"]
-    }
+    { "matchCurrentVersion": "!/^0/", "minimumReleaseAge": "1 day" },
+    { "commitMessagePrefix": "chore(deps):", "matchUpdateTypes": ["minor", "patch"] }
   ],
   "prConcurrentLimit": 5,
   "prHourlyLimit": 0,

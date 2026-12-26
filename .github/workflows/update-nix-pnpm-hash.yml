@@ -2,16 +2,15 @@ name: Update nix pnpm hash
 
 on:
   push:
+    branches:
+      - main
   workflow_dispatch:
-  schedule:
-    - cron: '0 12 * * 0'
 
 permissions:
   contents: write
 
 jobs:
   nix-update:
-    if: github.event_name != 'schedule' || github.ref == 'refs/heads/main'
     name: Check for pnpm hash update inside of nix package
     runs-on: ubuntu-latest
     steps:
@@ -40,7 +39,7 @@ jobs:
 
       - name: Commit and push changes
         env:
-          TARGET_BRANCH: ${{ github.event_name == 'schedule' && 'main' || github.ref_name }}
+          TARGET_BRANCH: ${{ github.ref_name }}
         run: |
           git config --global user.name "Nix Updater[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
