@@ -19,11 +19,6 @@ class ButtonHandler extends BaseInteractionHandler<ButtonInteraction, DiscordBut
       flags: element.metadata.response === InteractionResponse.Ephemeral ? MessageFlags.Ephemeral : undefined
     });
   }
-
-  override async loadElements() {
-    await this.loadElementsGeneric('buttons');
-    console.discord(`Successfully loaded ${this.elements.length} button(s).`);
-  }
 }
 
 export default ButtonHandler;

@@ -19,11 +19,6 @@ class UserSelectMenuHandler extends BaseInteractionHandler<UserSelectMenuInterac
       flags: element.metadata.response === InteractionResponse.Ephemeral ? MessageFlags.Ephemeral : undefined
     });
   }
-
-  async loadElements() {
-    await this.loadElementsGeneric('userSelectMenus');
-    console.discord(`Successfully loaded ${this.elements.length} user select menu(s).`);
-  }
 }
 
 export default UserSelectMenuHandler;

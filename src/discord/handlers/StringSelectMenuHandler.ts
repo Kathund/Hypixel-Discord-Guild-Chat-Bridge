@@ -19,11 +19,6 @@ class StringSelectMenuHandler extends BaseInteractionHandler<StringSelectMenuInt
       flags: element.metadata.response === InteractionResponse.Ephemeral ? MessageFlags.Ephemeral : undefined
     });
   }
-
-  async loadElements() {
-    await this.loadElementsGeneric('stringSelectMenus');
-    console.discord(`Successfully loaded ${this.elements.length} string select menu(s).`);
-  }
 }
 
 export default StringSelectMenuHandler;

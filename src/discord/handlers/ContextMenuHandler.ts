@@ -1,5 +1,5 @@
 import BaseInteractionHandler from '../private/BaseInteractionHandler.ts';
-import { type CacheType, type ContextMenuCommandInteraction, MessageFlags } from 'discord.js';
+import { type ContextMenuCommandInteraction, MessageFlags } from 'discord.js';
 import { InteractionResponse } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import type DiscordContextMenu from '../private/interactions/contextMenus/DiscordContextMenu.ts';
 
@@ -21,16 +21,11 @@ class ContextMenuHandler extends BaseInteractionHandler<
     });
   }
 
-  protected override loadElementsGenericRegister(
-    _file: string,
-    element: DiscordContextMenu<ContextMenuCommandInteraction<CacheType>>
+  protected override registerPluginElement(
+    element: DiscordContextMenu<ContextMenuCommandInteraction>,
+    source: string
   ): void {
-    this.registerElement(`${element.metadata.toJSON().type}:${element.metadata.name}`, element);
-  }
-
-  override async loadElements() {
-    await this.loadElementsGeneric('contextMenus');
-    console.discord(`Successfully loaded ${this.elements.length} context menus(s).`);
+    this.registerElement(`${element.metadata.toJSON().type}:${element.metadata.name}`, element, [], source);
   }
 }
 

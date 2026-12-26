@@ -79,16 +79,14 @@ const currentLines = await readFile('./src/discord/index.ts', 'utf-8').then((dat
   })
 );
 
-await saveFile(
-  './src/discord/index.ts',
-  [
-    ...[
-      '/* eslint-disable @stylistic/line-comment-position */',
-      '/* eslint-disable no-inline-comments */',
-      '/* eslint-disable @stylistic/max-len */'
-    ],
-    '',
-    ...generatedGroups.flatMap((group) => [...group.map((line) => `${line}${GENERATED_SUFFIX}`), '']),
-    ...currentLines
-  ].join('\n')
-);
+const generatedLines = generatedGroups.flatMap((group) => group.map((line) => `${line}${GENERATED_SUFFIX}`));
+const lines = [
+  ...(generatedLines.length
+    ? ['/* eslint-disable @stylistic/line-comment-position */', '/* eslint-disable no-inline-comments */']
+    : []),
+  '',
+  ...generatedLines,
+  ...currentLines
+];
+if (lines.some((line) => line.length > 120)) lines.unshift('/* eslint-disable @stylistic/max-len */');
+await saveFile('./src/discord/index.ts', lines.join('\n'));

@@ -13,7 +13,6 @@ import {
   isApplicationOwner,
   isInteractionInsideOfGuild,
   isStaffMember,
-  loadExtensionModules,
   toError
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type BasicInteractionData from './interactions/basic/BasicInteractionData.ts';
@@ -81,30 +80,19 @@ abstract class BaseInteractionHandler<
   }
 
   loadElement(element: ElementData, source: string = 'programmatic'): void {
-    this.loadElementsGenericRegister(source, element, source);
+    this.registerPluginElement(element, source);
   }
 
   unregisterSource(source: string): number {
     return this.#elements.unregisterSource(source);
   }
 
-  protected loadElementsGenericRegister(file: string, element: ElementData, source: string = 'programmatic') {
+  protected registerPluginElement(element: ElementData, source: string): void {
     if (!BasicInteractionMetadata.is(element.metadata)) {
-      return console.warn(`Tried loading a generic element but it wasn\'t generic. ${file}`);
+      throw new TypeError('Plugin interaction metadata must use BasicInteractionMetadata.');
     }
     element.metadata.ids.forEach((id) => this.registerElement(id, element, [], source));
   }
-
-  protected async loadElementsGeneric(folder: string) {
-    this.#elements.clear();
-    const modules = await loadExtensionModules<ElementData, DiscordManager>(
-      new URL(`../${folder}/`, import.meta.url),
-      this.discord
-    );
-    for (const { extension: element, source } of modules) this.loadElementsGenericRegister(source, element);
-  }
-
-  abstract loadElements(): Promise<unknown>;
 
   async checkPermission(interaction: BaseInteraction, permission: InteractionPermission) {
     const [isApplicationOwnerCheck, isAdminMemberCheck, isStaffMemberCheck] = await Promise.all([

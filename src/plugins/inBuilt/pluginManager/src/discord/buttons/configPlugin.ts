@@ -1,11 +1,16 @@
-import BasicInteractionMetadata from '../../private/interactions/basic/BasicInteractionMetadata.ts';
-import DiscordButton from '../../private/interactions/DiscordButton.ts';
+import { BasicInteractionMetadata, DiscordButton } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import { type ButtonInteraction, MessageFlags } from 'discord.js';
-import { CreatePluginConfigComponents } from '../../private/ComponentHelper.ts';
+import { CreatePluginConfigComponents } from '../components.ts';
+import {
+  type DiscordManagerWithClient,
+  InteractionResponse,
+  type InteractionWithGuild,
+  type WithPlugin
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
-import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import type PluginManagerPlugin from '../../../index.ts';
 
-class ConfigPluginButton extends DiscordButton {
+class ConfigPluginButton extends DiscordButton<WithPlugin<DiscordManagerWithClient, PluginManagerPlugin>> {
   override readonly metadata = new BasicInteractionMetadata('configPlugin')
     .setResponse(InteractionResponse.Ephemeral)
     .setFetchGuildMember(false);

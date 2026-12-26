@@ -1,26 +1,12 @@
 import { BaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { ExtensionRegistry } from 'Hypixel-Discord-Guild-Chat-Bridge/Extensions';
-import { loadExtensionModules } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import type Application from '../Application.ts';
 import type BaseScript from './private/BaseScript.ts';
 
 class ScriptManager extends BaseManager {
   readonly #scripts = new ExtensionRegistry<BaseScript>();
-  private loaded: boolean = false;
   constructor(readonly application: Application) {
     super();
-  }
-
-  async loadElements(): Promise<void> {
-    if (!this.loaded) {
-      const modules = await loadExtensionModules<BaseScript, ScriptManager>(
-        new URL('./scripts/', import.meta.url),
-        this
-      );
-      for (const { extension, source } of modules) this.registerScript(extension, source);
-      this.loaded = true;
-    }
-    console.scripts(`Successfully loaded ${this.#scripts.size} script(s).`);
   }
 
   override async start(): Promise<void> {

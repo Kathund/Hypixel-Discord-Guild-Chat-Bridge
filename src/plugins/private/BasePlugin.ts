@@ -3,9 +3,11 @@ import { BaseManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import type Application from '../../Application.ts';
 import type PluginMetadata from './PluginMetadata.ts';
 import type { BaseScript, ScriptManager } from 'Hypixel-Discord-Guild-Chat-Bridge/Scripts';
+import type { ContextMenuCommandInteraction } from 'discord.js';
 import type {
   DiscordButton,
   DiscordCommand,
+  DiscordContextMenu,
   DiscordModal,
   DiscordStringSelectMenu,
   DiscordUserSelectMenu
@@ -66,8 +68,18 @@ abstract class BasePlugin<Plugin extends BasePlugin<Plugin>> extends BaseManager
       discord: WithPlugin<DiscordManagerWithClient, Plugin>
     ) => DiscordCommand<WithPlugin<DiscordManagerWithClient, Plugin>>
   ): void {
-    this.application.discord.commandHandler.loadElementsGenericRegister(
-      'plugin',
+    this.application.discord.commandHandler.loadElement(
+      factory(this.createDiscordManagerWithPlugin(this as unknown as Plugin)),
+      this.metadata.id
+    );
+  }
+
+  protected registerDiscordContextMenu(
+    factory: (
+      discord: WithPlugin<DiscordManagerWithClient, Plugin>
+    ) => DiscordContextMenu<ContextMenuCommandInteraction, WithPlugin<DiscordManagerWithClient, Plugin>>
+  ): void {
+    this.application.discord.contextMenuHandler.loadElement(
       factory(this.createDiscordManagerWithPlugin(this as unknown as Plugin)),
       this.metadata.id
     );

@@ -1,22 +1,25 @@
-import BasicInteractionMetadata from '../private/interactions/basic/BasicInteractionMetadata.ts';
-import DiscordStringSelectMenu from '../private/interactions/DiscordStringSelectMenu.ts';
-import { CheckboxBuilder, type StringSelectMenuInteraction } from 'discord.js';
-import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import {
-  InteractionResponse,
-  type InteractionWithGuild,
-  PluginConfigValueType
-} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import {
+  BasicInteractionMetadata,
+  DiscordStringSelectMenu,
   PatchedChannelSelectMenuBuilder,
   PatchedLabelBuilder,
   PatchedModalBuilder,
   PatchedTextInputBuilder,
   PatchedUserSelectMenuBuilder
-} from '../private/ComponentHelper.ts';
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import { CheckboxBuilder, type StringSelectMenuInteraction } from 'discord.js';
+import {
+  type DiscordManagerWithClient,
+  InteractionResponse,
+  type InteractionWithGuild,
+  PluginConfigValueType,
+  type WithPlugin
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { titleCaseFromCamel } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
+import type PluginManagerPlugin from '../../../index.ts';
 
-class ConfigPluginSelect extends DiscordStringSelectMenu {
+class ConfigPluginSelect extends DiscordStringSelectMenu<WithPlugin<DiscordManagerWithClient, PluginManagerPlugin>> {
   override readonly metadata = new BasicInteractionMetadata('configPlugin')
     .setResponse(InteractionResponse.None)
     .setFetchGuildMember(false);

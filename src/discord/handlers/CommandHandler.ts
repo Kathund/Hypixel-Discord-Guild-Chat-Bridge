@@ -69,13 +69,8 @@ class CommandHandler extends BaseInteractionHandler<ChatInputCommandInteraction,
     }
   }
 
-  override loadElementsGenericRegister(_file: string, element: DiscordCommand, source: string = 'programmatic'): void {
+  protected override registerPluginElement(element: DiscordCommand, source: string): void {
     this.registerElement(element.metadata.name, element, [], source);
-  }
-
-  override async loadElements() {
-    await this.loadElementsGeneric('commands');
-    console.discord(`Successfully loaded ${this.elements.length} command(s).`);
   }
 
   async deployRegisteredCommands(): Promise<void> {

@@ -1,23 +1,28 @@
-import BasicInteractionMetadata from '../private/interactions/basic/BasicInteractionMetadata.ts';
-import DiscordButton from '../private/interactions/DiscordButton.ts';
-import InformationCommand from '../commands/information.ts';
+import { BasicInteractionMetadata, DiscordButton } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import {
   type ButtonInteraction,
   type InteractionReplyOptions,
   type MessageEditOptions,
   MessageFlags
 } from 'discord.js';
-import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import { CreditsComponent } from '../components.ts';
+import {
+  type DiscordManagerWithClient,
+  InteractionResponse,
+  type InteractionWithGuild,
+  type WithPlugin
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import type GeneralPlugin from '../../../index.ts';
 
-class ViewInformationButton extends DiscordButton {
-  override readonly metadata = new BasicInteractionMetadata('viewInformation')
+class ViewCreditsButton extends DiscordButton<WithPlugin<DiscordManagerWithClient, GeneralPlugin>> {
+  override readonly metadata = new BasicInteractionMetadata('viewCredits')
     .setResponse(InteractionResponse.None)
     .setFetchGuildMember(false);
 
   override async execute(interaction: InteractionWithGuild<ButtonInteraction>) {
     const [ownerId] = this.getArgs(interaction);
     const message: MessageEditOptions & InteractionReplyOptions = {
-      components: InformationCommand.InformationComponent(interaction.user.id),
+      components: CreditsComponent(interaction.user.id),
       flags: MessageFlags.IsComponentsV2 | MessageFlags.Ephemeral,
       allowedMentions: { parse: [] }
     };
@@ -26,4 +31,4 @@ class ViewInformationButton extends DiscordButton {
   }
 }
 
-export default ViewInformationButton;
+export default ViewCreditsButton;

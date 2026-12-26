@@ -1,5 +1,5 @@
 import { ESLintUtils } from '@typescript-eslint/utils';
-import { dirname, resolve, sep } from 'node:path';
+import { dirname, relative, resolve, sep } from 'node:path';
 
 const createRule = ESLintUtils.RuleCreator((name) => name);
 
@@ -15,6 +15,19 @@ export default createRule({
 
   create(context) {
     const sourceDirectory = resolve(context.cwd, 'src');
+    const pluginDirectories = [
+      resolve(context.cwd, 'src/plugins/inBuilt'),
+      resolve(context.cwd, 'examples/plugins'),
+      resolve(context.cwd, 'plugins')
+    ];
+    const pluginDirectory = pluginDirectories
+      .map((directory) => {
+        const relativeFilename = relative(directory, context.filename);
+        if (relativeFilename === '..' || relativeFilename.startsWith(`..${sep}`)) return undefined;
+        const [pluginName] = relativeFilename.split(sep);
+        return pluginName ? resolve(directory, pluginName) : undefined;
+      })
+      .find((directory) => directory !== undefined);
 
     return {
       /**
@@ -29,6 +42,12 @@ export default createRule({
           : resolve(context.cwd, importPath);
 
         if (importTarget === sourceDirectory || importTarget.startsWith(`${sourceDirectory}${sep}`)) {
+          if (
+            pluginDirectory &&
+            (importTarget === pluginDirectory || importTarget.startsWith(`${pluginDirectory}${sep}`))
+          ) {
+            return;
+          }
           return context.report({ node, messageId: 'usingSrc' });
         }
       }

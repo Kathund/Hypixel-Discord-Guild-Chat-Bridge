@@ -5,7 +5,6 @@ import {
   type APILabelComponent,
   type APITextDisplayComponent,
   type APITextInputComponent,
-  ActionRowBuilder,
   ButtonBuilder,
   ButtonStyle,
   ChannelSelectMenuBuilder,
@@ -18,9 +17,6 @@ import {
   ModalBuilder,
   type RGBTuple,
   type RestOrArray,
-  SeparatorBuilder,
-  StringSelectMenuBuilder,
-  StringSelectMenuOptionBuilder,
   TextDisplayBuilder,
   TextInputBuilder,
   TextInputStyle,
@@ -28,7 +24,7 @@ import {
 } from 'discord.js';
 import { ConfigDiscordEmbedsColors } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { EmbedStyles } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
-import { formatNumber, getDevData, hexToRgb, titleCaseFromCamel } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
+import { formatNumber, getDevData, hexToRgb } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 import { readFileSync } from 'node:fs';
 import type {
   BaseDatabaseItem,
@@ -39,8 +35,6 @@ import type {
   EmbedStyleName,
   PatchedEmbedBuilderField
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import type { BasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Plugins';
-import type { FullDatabasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Database';
 
 const config = JSON.parse(readFileSync(ConfigPath, 'utf-8'));
 
@@ -184,13 +178,6 @@ export class PatchedModalBuilder extends ModalBuilder {
   }
 }
 
-export function ViewSourceCodeButton(): ButtonBuilder {
-  return new ButtonBuilder()
-    .setStyle(ButtonStyle.Link)
-    .setLabel('View Source Code')
-    .setURL('https://github.com/Kathund/Hypixel-Discord-Guild-Chat-Bridge/');
-}
-
 export function CreateRefreshDataButton(type: DatabaseItemName, id: BaseDatabaseItem['id']): ButtonBuilder {
   return new ButtonBuilder()
     .setStyle(ButtonStyle.Secondary)
@@ -317,39 +304,4 @@ export class SuccessEmbed extends PatchedEmbedBuilder {
     super();
     this.setStyle('Success');
   }
-}
-
-export function CreatePluginConfigComponents(plugin: FullDatabasePlugin<BasePlugin<any>>) {
-  const configOptions = plugin.plugin.metadata.config ?? [];
-  const container = new PatchedContainerBuilder().addTextDisplayComponents(
-    new PatchedTextDisplayBuilder().setContent(`# Editing plugin config for ${plugin.plugin.metadata.name}`)
-  );
-  configOptions.forEach((option) =>
-    container
-      .addSeparatorComponents(new SeparatorBuilder())
-      .addTextDisplayComponents(
-        new PatchedTextDisplayBuilder().setContent([
-          `## ${titleCaseFromCamel(option.name)}`,
-          option.description ?? 'No description provided.',
-          `**Current value:** ${plugin.plugin.metadata.toHuman(option.name, plugin.getConfigValue(option))}`
-        ])
-      )
-  );
-
-  return [
-    container,
-    new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
-      new StringSelectMenuBuilder()
-        .setCustomId(`configPlugin:${plugin.plugin.metadata.id}`)
-        .setPlaceholder('Select an option')
-        .setOptions(
-          configOptions.map((option) =>
-            new StringSelectMenuOptionBuilder()
-              .setLabel(titleCaseFromCamel(option.name))
-              .setValue(option.name)
-              .setDescription(option.description ?? 'No description provided.')
-          )
-        )
-    )
-  ];
 }

@@ -19,11 +19,6 @@ class ModalHandler extends BaseInteractionHandler<ModalSubmitInteraction, Discor
       flags: element.metadata.response === InteractionResponse.Ephemeral ? MessageFlags.Ephemeral : undefined
     });
   }
-
-  async loadElements() {
-    await this.loadElementsGeneric('modals');
-    console.discord(`Successfully loaded ${this.elements.length} modal(s).`);
-  }
 }
 
 export default ModalHandler;

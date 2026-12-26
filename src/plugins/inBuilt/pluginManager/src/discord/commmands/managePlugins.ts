@@ -1,10 +1,15 @@
-import DiscordCommand from '../../private/interactions/commands/DiscordCommand.ts';
-import DiscordCommandMetadata from '../../private/interactions/commands/DiscordCommandMetadata.ts';
-import { type ChatInputCommandInteraction, PermissionFlagsBits } from 'discord.js';
+import { ChatInputCommandInteraction, PermissionFlagsBits } from 'discord.js';
+import { DiscordCommand, DiscordCommandMetadata } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import {
+  type DiscordManagerWithClient,
+  InteractionResponse,
+  type InteractionWithGuild,
+  type WithPlugin
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
-import { InteractionResponse, type InteractionWithGuild } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
+import type PluginManagerPlugin from '../../../index.ts';
 
-class ManagePluginsCommand extends DiscordCommand {
+class ManagePluginsCommand extends DiscordCommand<WithPlugin<DiscordManagerWithClient, PluginManagerPlugin>> {
   override readonly metadata = new DiscordCommandMetadata()
     .setName('manage-plugins')
     .setDescription('Manage the plugins loaded into the bot')

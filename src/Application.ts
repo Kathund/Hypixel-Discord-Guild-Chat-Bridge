@@ -61,15 +61,6 @@ class Application {
     try {
       await this.database.start();
       if (!this.extensionsLoaded) {
-        await Promise.all([
-          this.discord.buttonHandler.loadElements(),
-          this.discord.contextMenuHandler.loadElements(),
-          this.discord.commandHandler.loadElements(),
-          this.discord.modalHandler.loadElements(),
-          this.discord.stringSelectMenuHandler.loadElements(),
-          this.discord.userSelectMenuHandler.loadElements(),
-          this.scripts.loadElements()
-        ]);
         await this.pluginManager.loadElements();
         this.extensionsLoaded = true;
       }
