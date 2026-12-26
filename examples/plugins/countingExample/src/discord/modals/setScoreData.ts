@@ -1,5 +1,9 @@
-import { ActionRowBuilder, ButtonBuilder, type ModalMessageModalSubmitInteraction } from 'discord.js';
-import { BasicInteractionMetadata, DiscordModal } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import { ActionRowBuilder, type ModalMessageModalSubmitInteraction } from 'discord.js';
+import {
+  BasicInteractionMetadata,
+  DiscordModal,
+  type PatchedButtonBuilder
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import {
   type DiscordManagerWithClient,
   InteractionResponse,
@@ -16,7 +20,9 @@ class SetScoreDataModal extends DiscordModal<WithPlugin<DiscordManagerWithClient
     const currentScore = this.getNumberTextInputValue(interaction, 'currentScore', true);
     const changeAmount = this.getNumberTextInputValue(interaction, 'changeAmount', true);
     await interaction.editReply({
-      components: [new ActionRowBuilder<ButtonBuilder>().setComponents(getScoreButtons({ currentScore, changeAmount }))]
+      components: [
+        new ActionRowBuilder<PatchedButtonBuilder>().setComponents(getScoreButtons({ currentScore, changeAmount }))
+      ]
     });
   }
 }

@@ -1,13 +1,17 @@
-import { ButtonBuilder, ButtonStyle } from 'discord.js';
+import { ButtonStyle } from 'discord.js';
+import { PatchedButtonBuilder } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import type { ScoreData } from '../types/score.ts';
 
-export function getScoreButtons({ currentScore, changeAmount }: ScoreData): ButtonBuilder[] {
+export function getScoreButtons({ currentScore, changeAmount }: ScoreData): PatchedButtonBuilder[] {
   return [
-    new ButtonBuilder().setCustomId('modifyScore:decrement').setLabel(`-${changeAmount}`).setStyle(ButtonStyle.Danger),
-    new ButtonBuilder()
-      .setCustomId(`setScoreData:${currentScore}:${changeAmount}`)
-      .setLabel(`${currentScore}`)
-      .setStyle(ButtonStyle.Secondary),
-    new ButtonBuilder().setCustomId('modifyScore:increment').setLabel(`+${changeAmount}`).setStyle(ButtonStyle.Success)
+    new PatchedButtonBuilder()
+      .setCustomId('modifyScore:decrement')
+      .setLabel(`-${changeAmount}`)
+      .setStyle(ButtonStyle.Danger),
+    new PatchedButtonBuilder().setCustomId(`setScoreData:${currentScore}:${changeAmount}`).setLabel(`${currentScore}`),
+    new PatchedButtonBuilder()
+      .setCustomId('modifyScore:increment')
+      .setLabel(`+${changeAmount}`)
+      .setStyle(ButtonStyle.Success)
   ];
 }

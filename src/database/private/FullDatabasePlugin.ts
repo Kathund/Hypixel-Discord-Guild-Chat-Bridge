@@ -1,10 +1,10 @@
 import BaseParsedDatabaseItem from './BaseParsedDatabaseItem.ts';
-import { ActionRowBuilder, type BaseMessageOptions, ButtonBuilder, ButtonStyle } from 'discord.js';
+import { ActionRowBuilder, type BaseMessageOptions, ButtonStyle } from 'discord.js';
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
+import { PatchedButtonBuilder, type PatchedEmbedBuilder } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import type DatabaseManager from '../DatabaseManager.ts';
 import type { BasePlugin } from 'Hypixel-Discord-Guild-Chat-Bridge/Plugins';
 import type { DatabasePlugin, PluginConfigOptionJSON } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import type { PatchedEmbedBuilder } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 
 class FullDatabasePlugin<PluginType extends BasePlugin<PluginType>> extends BaseParsedDatabaseItem<DatabasePlugin> {
   readonly #enabled: DatabasePlugin['enabled'];
@@ -36,13 +36,13 @@ class FullDatabasePlugin<PluginType extends BasePlugin<PluginType>> extends Base
   }
 
   override toMessageData(): BaseMessageOptions {
-    const buttons: ButtonBuilder[] = [
-      new ButtonBuilder()
+    const buttons: PatchedButtonBuilder[] = [
+      new PatchedButtonBuilder()
         .setLabel(`${this.enabled ? 'Disable' : 'Enable'} Plugin`)
         .setStyle(this.enabled ? ButtonStyle.Danger : ButtonStyle.Success)
         .setCustomId(`${this.enabled ? 'disable' : 'enable'}Plugin:${this.id}`)
         .setDisabled(this.enabled && !this.plugin.metadata.canBeDisabled),
-      new ButtonBuilder()
+      new PatchedButtonBuilder()
         .setLabel('Configure Plugin')
         .setStyle(ButtonStyle.Danger)
         .setCustomId(`configPlugin:${this.id}`)
@@ -51,12 +51,18 @@ class FullDatabasePlugin<PluginType extends BasePlugin<PluginType>> extends Base
 
     if (this.plugin.metadata.link) {
       buttons.push(
-        new ButtonBuilder().setLabel('Plugin Source Code').setURL(this.plugin.metadata.link).setStyle(ButtonStyle.Link)
+        new PatchedButtonBuilder()
+          .setLabel('Plugin Source Code')
+          .setURL(this.plugin.metadata.link)
+          .setStyle(ButtonStyle.Link)
       );
     }
     return {
       embeds: [this.toEmbed()],
-      components: [new ActionRowBuilder<ButtonBuilder>().addComponents(buttons), this.getGeneralButtonsRow('plugin')]
+      components: [
+        new ActionRowBuilder<PatchedButtonBuilder>().addComponents(buttons),
+        this.getGeneralButtonsRow('plugin')
+      ]
     };
   }
 

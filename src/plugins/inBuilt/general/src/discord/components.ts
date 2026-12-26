@@ -1,12 +1,16 @@
 import Application from 'Hypixel-Discord-Guild-Chat-Bridge/Application';
-import { ActionRowBuilder, type BaseMessageOptions, ButtonBuilder, ButtonStyle } from 'discord.js';
+import { ActionRowBuilder, type BaseMessageOptions, ButtonStyle } from 'discord.js';
 import { CommonDevs, getParsedMiscCredits } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
 import { DevTypes } from 'Hypixel-Discord-Guild-Chat-Bridge/Types';
-import { PatchedContainerBuilder, PatchedTextDisplayBuilder } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import {
+  PatchedButtonBuilder,
+  PatchedContainerBuilder,
+  PatchedTextDisplayBuilder
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import { convertDevDataToName } from 'Hypixel-Discord-Guild-Chat-Bridge/Utils';
 
-export function ViewSourceCodeButton(): ButtonBuilder {
-  return new ButtonBuilder()
+export function ViewSourceCodeButton(): PatchedButtonBuilder {
+  return new PatchedButtonBuilder()
     .setStyle(ButtonStyle.Link)
     .setLabel('View Source Code')
     .setURL('https://github.com/Kathund/Hypixel-Discord-Guild-Chat-Bridge/');
@@ -38,11 +42,8 @@ export function CreditsComponent(ownerId: string): NonNullable<BaseMessageOption
         ])
       ),
 
-    new ActionRowBuilder<ButtonBuilder>().addComponents(
-      new ButtonBuilder()
-        .setStyle(ButtonStyle.Secondary)
-        .setLabel('View Information')
-        .setCustomId(`viewInformation:${ownerId}`),
+    new ActionRowBuilder<PatchedButtonBuilder>().addComponents(
+      new PatchedButtonBuilder().setLabel('View Information').setCustomId(`viewInformation:${ownerId}`),
       ViewSourceCodeButton()
     )
   ];
@@ -83,11 +84,8 @@ export function InformationComponent(ownerId: string): NonNullable<BaseMessageOp
           ].map((line) => formatInformation(line))
         ])
       ),
-    new ActionRowBuilder<ButtonBuilder>().addComponents(
-      new ButtonBuilder()
-        .setStyle(ButtonStyle.Secondary)
-        .setLabel('View Credits')
-        .setCustomId(`viewCredits:${ownerId}`),
+    new ActionRowBuilder<PatchedButtonBuilder>().addComponents(
+      new PatchedButtonBuilder().setLabel('View Credits').setCustomId(`viewCredits:${ownerId}`),
       ViewSourceCodeButton()
     )
   ];

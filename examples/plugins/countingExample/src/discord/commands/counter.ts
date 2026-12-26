@@ -1,5 +1,9 @@
-import { ActionRowBuilder, type ButtonBuilder, type ChatInputCommandInteraction } from 'discord.js';
-import { DiscordCommand, DiscordCommandMetadata } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import { ActionRowBuilder, type ChatInputCommandInteraction } from 'discord.js';
+import {
+  DiscordCommand,
+  DiscordCommandMetadata,
+  type PatchedButtonBuilder
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import { getScoreButtons } from '../../utils/scoreUtils.ts';
 import type CountingExamplePlugin from '../../../index.ts';
 import type {
@@ -21,7 +25,9 @@ class CounterCommand extends DiscordCommand<WithPlugin<DiscordManagerWithClient,
     const currentScore = interaction.options.getNumber('starting-score') ?? 0;
     const changeAmount = interaction.options.getNumber('change-amount') ?? 1;
     await interaction.followUp({
-      components: [new ActionRowBuilder<ButtonBuilder>().setComponents(getScoreButtons({ currentScore, changeAmount }))]
+      components: [
+        new ActionRowBuilder<PatchedButtonBuilder>().setComponents(getScoreButtons({ currentScore, changeAmount }))
+      ]
     });
   }
 }

@@ -1,5 +1,9 @@
-import { ActionRowBuilder, ButtonBuilder, type ButtonInteraction } from 'discord.js';
-import { BasicInteractionMetadata, DiscordButton } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
+import { ActionRowBuilder, type ButtonInteraction } from 'discord.js';
+import {
+  BasicInteractionMetadata,
+  DiscordButton,
+  PatchedButtonBuilder
+} from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import {
   type DiscordManagerWithClient,
   InteractionResponse,
@@ -25,7 +29,9 @@ class ModifyScoreButton extends DiscordButton<WithPlugin<DiscordManagerWithClien
     else if (type === 'increment') currentScore = currentScore + changeAmount;
     else throw new HypixelDiscordGuildChatBridgeError('Invalid score change type');
     await interaction.editReply({
-      components: [new ActionRowBuilder<ButtonBuilder>().setComponents(getScoreButtons({ currentScore, changeAmount }))]
+      components: [
+        new ActionRowBuilder<PatchedButtonBuilder>().setComponents(getScoreButtons({ currentScore, changeAmount }))
+      ]
     });
   }
 }

@@ -6,7 +6,7 @@ export interface PluginMetadataJSON {
   name: string;
   id: string;
   author: DevName | DevData;
-  description: string | null;
+  description: string;
   version: string | null;
   link: string | null;
   config: PluginConfigOptionJSON[] | null;
@@ -29,7 +29,7 @@ export enum PluginConfigValueType {
 
 export interface BasePluginConfigOptionJSON {
   name: string;
-  description: string | null;
+  description: string;
   required: boolean;
   type: PluginConfigValueType;
   defaultValue: string | boolean | null;

@@ -6,7 +6,7 @@ import type { PluginMetadataJSON } from 'Hypixel-Discord-Guild-Chat-Bridge/Types
 class PluginMetadata {
   #name: PluginMetadataJSON['name'] | null = null;
   #author: PluginMetadataJSON['author'] | null = null;
-  #description: PluginMetadataJSON['description'] = null;
+  #description: PluginMetadataJSON['description'] | null = null;
   #version: PluginMetadataJSON['version'] = null;
   #link: PluginMetadataJSON['link'] = null;
   #config: PluginConfigBuilder | null = null;
@@ -41,13 +41,13 @@ class PluginMetadata {
     return convertDevDataToName(getDevData(this.author));
   }
 
-  setDescription(description: PluginMetadataJSON['description']): this {
+  setDescription(description: PluginMetadataJSON['description'] | null = null): this {
     this.#description = description;
     return this;
   }
 
   get description(): PluginMetadataJSON['description'] {
-    return this.#description;
+    return this.#description ?? 'No description provided.';
   }
 
   setVersion(version: PluginMetadataJSON['version']): this {

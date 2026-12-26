@@ -1,7 +1,8 @@
-import { ActionRowBuilder, type BaseMessageOptions, type ButtonBuilder, type GuildMember, Role } from 'discord.js';
+import { ActionRowBuilder, type BaseMessageOptions, type GuildMember, Role } from 'discord.js';
 import {
   CreateRefreshDataButton,
   CreateViewJSONButton,
+  PatchedButtonBuilder,
   PatchedEmbedBuilder
 } from 'Hypixel-Discord-Guild-Chat-Bridge/Discord';
 import { HypixelDiscordGuildChatBridgeError } from 'Hypixel-Discord-Guild-Chat-Bridge/Core';
@@ -58,12 +59,12 @@ abstract class BaseParsedDatabaseItem<DatabaseType> {
       );
   }
 
-  protected getGeneralButtons(type: DatabaseItemName): ButtonBuilder[] {
+  protected getGeneralButtons(type: DatabaseItemName): PatchedButtonBuilder[] {
     return [CreateRefreshDataButton(type, this.id), CreateViewJSONButton(type, this.id)];
   }
 
-  protected getGeneralButtonsRow(type: DatabaseItemName): ActionRowBuilder<ButtonBuilder> {
-    return new ActionRowBuilder<ButtonBuilder>().setComponents(this.getGeneralButtons(type));
+  protected getGeneralButtonsRow(type: DatabaseItemName): ActionRowBuilder<PatchedButtonBuilder> {
+    return new ActionRowBuilder<PatchedButtonBuilder>().setComponents(this.getGeneralButtons(type));
   }
 
   abstract toMessageData(): BaseMessageOptions | Promise<BaseMessageOptions>;

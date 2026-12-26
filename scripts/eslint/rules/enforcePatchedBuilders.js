@@ -2,6 +2,7 @@ import { AST_NODE_TYPES, ESLintUtils } from '@typescript-eslint/utils';
 
 const createRule = ESLintUtils.RuleCreator((name) => name);
 const replacers = {
+  ButtonBuilder: 'PatchedButtonBuilder',
   ChannelSelectMenuBuilder: 'PatchedChannelSelectMenuBuilder',
   ContainerBuilder: 'PatchedContainerBuilder',
   EmbedBuilder: 'PatchedEmbedBuilder',

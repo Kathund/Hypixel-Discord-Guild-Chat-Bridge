@@ -73,9 +73,7 @@
     "docgen:docs:configuration": "pnpm exec tsx scripts/docs/Configuration.ts",
     "docgen:docs:config:schema": "pnpm exec tsx scripts/docs/config.schema.ts",
     "docgen:packages:database": "pnpm exec tsx scripts/packages/database.ts",
-    "docgen:packages:discord": "pnpm exec tsx scripts/packages/discord.ts",
     "docgen:packages:generic": "pnpm exec tsx scripts/packages/generic.ts",
-    "docgen:packages:scripts": "pnpm exec tsx scripts/packages/scripts.ts",
     "validate": "pnpm validate:config && pnpm validate:exampleConfig",
     "validate:config": "pnpm exec tsx scripts/validate/config.ts",
     "validate:exampleConfig": "pnpm exec tsx scripts/validate/exampleConfig.ts"

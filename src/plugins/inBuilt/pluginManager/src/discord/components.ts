@@ -15,7 +15,7 @@ export function CreatePluginConfigComponents(plugin: FullDatabasePlugin<BasePlug
       .addTextDisplayComponents(
         new PatchedTextDisplayBuilder().setContent([
           `## ${titleCaseFromCamel(option.name)}`,
-          option.description ?? 'No description provided.',
+          option.description,
           `**Current value:** ${plugin.plugin.metadata.toHuman(option.name, plugin.getConfigValue(option))}`
         ])
       )

@@ -6,7 +6,7 @@ abstract class BasePluginConfigOption<
   Value extends string | boolean = string | boolean
 > {
   #name: BasePluginConfigOptionJSON['name'] | null = null;
-  #description: BasePluginConfigOptionJSON['description'] = null;
+  #description: BasePluginConfigOptionJSON['description'] | null = null;
   #required: BasePluginConfigOptionJSON['required'] = false;
   #defaultValue: Value | null = null;
 
@@ -20,13 +20,13 @@ abstract class BasePluginConfigOption<
     return this.#name;
   }
 
-  setDescription(description: BasePluginConfigOptionJSON['description']): this {
+  setDescription(description: BasePluginConfigOptionJSON['description'] | null = null): this {
     this.#description = description;
     return this;
   }
 
   get description(): BasePluginConfigOptionJSON['description'] {
-    return this.#description;
+    return this.#description ?? 'No description provided.';
   }
 
   setRequired(required: BasePluginConfigOptionJSON['required'] = true): this {

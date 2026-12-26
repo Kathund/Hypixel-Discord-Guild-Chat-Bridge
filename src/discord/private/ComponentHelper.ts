@@ -1,5 +1,6 @@
 import ConfigPath from '../../configPath.ts';
 import {
+  type APIButtonComponent,
   type APIEmbed,
   type APIEmbedField,
   type APILabelComponent,
@@ -178,18 +179,11 @@ export class PatchedModalBuilder extends ModalBuilder {
   }
 }
 
-export function CreateRefreshDataButton(type: DatabaseItemName, id: BaseDatabaseItem['id']): ButtonBuilder {
-  return new ButtonBuilder()
-    .setStyle(ButtonStyle.Secondary)
-    .setLabel('Refresh')
-    .setCustomId(`refreshData:${type}:${id}`);
-}
-
-export function CreateViewJSONButton(type: DatabaseItemName, id: BaseDatabaseItem['id']): ButtonBuilder {
-  return new ButtonBuilder()
-    .setStyle(ButtonStyle.Secondary)
-    .setLabel('View JSON')
-    .setCustomId(`viewJSON:${type}:${id}`);
+export class PatchedButtonBuilder extends ButtonBuilder {
+  override toJSON(): APIButtonComponent {
+    if (this.data.style === undefined) this.setStyle(ButtonStyle.Secondary);
+    return super.toJSON();
+  }
 }
 
 export class PatchedEmbedBuilder extends EmbedBuilder {
@@ -304,4 +298,12 @@ export class SuccessEmbed extends PatchedEmbedBuilder {
     super();
     this.setStyle('Success');
   }
+}
+
+export function CreateRefreshDataButton(type: DatabaseItemName, id: BaseDatabaseItem['id']): PatchedButtonBuilder {
+  return new PatchedButtonBuilder().setLabel('Refresh').setCustomId(`refreshData:${type}:${id}`);
+}
+
+export function CreateViewJSONButton(type: DatabaseItemName, id: BaseDatabaseItem['id']): PatchedButtonBuilder {
+  return new PatchedButtonBuilder().setLabel('View JSON').setCustomId(`viewJSON:${type}:${id}`);
 }
